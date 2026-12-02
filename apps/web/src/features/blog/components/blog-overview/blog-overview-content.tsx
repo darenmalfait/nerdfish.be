@@ -8,8 +8,7 @@ import {
 	ArticleOverviewArticleCards,
 	ArticleOverviewContentGrid,
 	ArticleOverviewLoadMoreButton,
-	ArticleOverviewSearchInput,
-	ArticleOverviewTopics,
+	ArticleOverviewIndexHeader,
 	ArticlesOverviewEmptyState,
 } from '@repo/design-system/components/article-overview'
 import {
@@ -66,20 +65,14 @@ export function BlogOverviewContent({
 			})}
 		>
 			{searchEnabled ? (
-				<header className="mb-distant">
-					<h1 className="text-foreground-muted mb-best-friends text-sm font-medium tracking-wider uppercase">
-						{header?.title}
-					</h1>
-					<ArticleOverviewTopics
-						label={t('filterByTopic')}
-						allLabel={t('allTopics')}
-						className="max-w-5xl"
-					/>
-					<ArticleOverviewSearchInput
-						inputLabel={t('search')}
-						className="mt-casual w-full max-w-xl"
-					/>
-				</header>
+				<ArticleOverviewIndexHeader
+					title={header?.title}
+					labels={{
+						topics: t('filterByTopic'),
+						allTopics: t('allTopics'),
+						search: t('search'),
+					}}
+				/>
 			) : (
 				<SectionHeader
 					cta={{

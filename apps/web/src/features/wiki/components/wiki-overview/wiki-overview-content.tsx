@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 'use client'
 
 import { type ComponentProps, type ReactNode } from 'react'
@@ -14,11 +13,8 @@ import {
 	type Article,
 	ArticleOverview,
 	ArticleOverviewContentGrid,
-	ArticleOverviewFilter,
 	ArticleOverviewLoadMoreButton,
-	ArticleOverviewSearch,
-	ArticleOverviewSearchContent,
-	ArticleOverviewSearchImage,
+	ArticleOverviewIndexHeader,
 	ArticlesOverviewEmptyState,
 	useArticleOverview,
 } from '@repo/design-system/components/article-overview'
@@ -31,7 +27,6 @@ import { useTranslations } from '@repo/i18n/client'
 import { cn } from '@repo/lib/utils/class'
 
 import { Link } from '~/components/link'
-import { type ImageType } from '~/types/image'
 
 function Tag({ tag }: { tag: string }) {
 	const pathname = usePathname()
@@ -110,7 +105,6 @@ export interface WikiOverviewContentProps {
 	header?: {
 		title?: string
 		subtitle?: string
-		image?: ImageType
 		link?: string
 	} | null
 	children?: ReactNode
@@ -141,26 +135,16 @@ export function WikiOverviewContent({
 				title: header?.title ?? '',
 			})}
 		>
-			<ArticleOverviewSearch>
-				<ArticleOverviewSearchImage
-					image={{
-						src: header?.image?.src ?? undefined,
-						alt: header?.image?.alt ?? header?.title ?? '',
+			{searchEnabled ? (
+				<ArticleOverviewIndexHeader
+					title={header?.title}
+					labels={{
+						topics: t('filterByTopic'),
+						allTopics: t('allTopics'),
+						search: t('search'),
 					}}
 				/>
-				<ArticleOverviewSearchContent inputLabel={t('search')}>
-					<SectionHeader>
-						<h1 className="typography-heading mb-casual">{header?.title}</h1>
-						<SectionHeaderSubtitle>
-							{header?.subtitle ?? undefined}
-						</SectionHeaderSubtitle>
-					</SectionHeader>
-				</ArticleOverviewSearchContent>
-			</ArticleOverviewSearch>
-
-			<ArticleOverviewFilter title={t('filterByTopic')} />
-
-			{searchEnabled ? null : (
+			) : (
 				<SectionHeader
 					cta={{
 						title: t('seeAll'),

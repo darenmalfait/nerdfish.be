@@ -48,10 +48,6 @@ async function WikiPageContent() {
 				header={{
 					title: t('title'),
 					subtitle: t('subtitle'),
-					image: {
-						src: '/images/pages/wiki.png',
-						alt: t('image.alt'),
-					},
 				}}
 			/>
 		</Section>

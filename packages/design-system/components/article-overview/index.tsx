@@ -1,6 +1,6 @@
 'use client'
 
-import { type ComponentProps, type ReactNode, type ElementType } from 'react'
+import { type ComponentProps, type ElementType } from 'react'
 import { Button } from '@nerdfish/react/button'
 import {
 	Empty,
@@ -17,7 +17,6 @@ import {
 } from '@nerdfish/react/input-group'
 import { Toggle } from '@nerdfish/react/toggle'
 import { NewspaperIcon, SearchIcon } from 'lucide-react'
-import Image from 'next/image'
 
 import { nonNullable } from '@repo/lib/utils/array'
 import { cn } from '@repo/lib/utils/class'
@@ -39,7 +38,6 @@ import {
 	HighlightCardImage,
 	HighlightCardTitle,
 } from '../highlight-card'
-import { TagFilter, TagFilterTitle } from '../tag-filter'
 
 import {
 	ArticleOverviewProvider,
@@ -47,96 +45,8 @@ import {
 } from './article-overview-provider'
 
 export { useArticleOverview }
-import { type Article } from './types'
 
 export type * from './types'
-
-export interface ArticleOverviewSearchProps extends ComponentProps<'div'> {
-	children: ReactNode
-}
-
-export function ArticleOverviewSearch({
-	children,
-	className,
-	...props
-}: ArticleOverviewSearchProps) {
-	const {
-		meta: { searchEnabled },
-	} = useArticleOverview()
-
-	if (!searchEnabled) return null
-
-	return (
-		<div
-			className={cn(
-				'mb-distant gap-x-friends lg:pb-acquaintances relative mx-auto grid h-auto grid-cols-4 justify-center md:grid-cols-8 lg:mb-0 lg:grid-cols-12',
-				className,
-			)}
-			{...props}
-		>
-			{children}
-		</div>
-	)
-}
-
-export interface ArticleOverviewSearchImageProps extends ComponentProps<'div'> {
-	image?: Article['image'] | null
-}
-
-export function ArticleOverviewSearchImage({
-	children,
-	image,
-	className,
-	...props
-}: ArticleOverviewSearchImageProps) {
-	if (!image?.src) return null
-
-	return (
-		<div
-			className={cn(
-				'mb-casual px-casual col-span-full lg:col-span-5 lg:col-start-7 lg:mb-0',
-				className,
-			)}
-			{...props}
-		>
-			<Image
-				className="rounded-base"
-				src={image.src}
-				width={550}
-				height={550}
-				loading="eager"
-				alt={image.alt ?? ''}
-			/>
-			{children}
-		</div>
-	)
-}
-
-export interface ArticleOverviewSearchContentProps extends ComponentProps<'div'> {
-	inputLabel?: string
-}
-
-export function ArticleOverviewSearchContent({
-	children,
-	inputLabel,
-	className,
-	...props
-}: ArticleOverviewSearchContentProps) {
-	return (
-		<div
-			className={cn(
-				'col-span-5 lg:row-start-1 lg:flex lg:h-full lg:flex-col',
-				className,
-			)}
-			{...props}
-		>
-			<div className="flex flex-auto flex-col justify-center">
-				{children}
-				<ArticleOverviewSearchInput inputLabel={inputLabel} />
-			</div>
-		</div>
-	)
-}
 
 export interface ArticleOverviewSearchInputProps extends ComponentProps<'label'> {
 	inputLabel?: string
@@ -256,32 +166,36 @@ export function ArticleOverviewTopics({
 	)
 }
 
-export interface ArticleOverviewFilterProps extends ComponentProps<'div'> {
+export interface ArticleOverviewIndexHeaderProps extends ComponentProps<'header'> {
 	title?: string
+	labels: {
+		topics: string
+		allTopics: string
+		search: string
+	}
 }
 
-export function ArticleOverviewFilter({
-	children,
-	className,
+export function ArticleOverviewIndexHeader({
 	title,
+	labels,
+	className,
 	...props
-}: ArticleOverviewFilterProps) {
-	const { searchEnabled, tags, enabledTags, selectedTags, toggleFilter } =
-		useArticleOverviewTags()
-
-	if (!searchEnabled) return null
-
+}: ArticleOverviewIndexHeaderProps) {
 	return (
-		<div className={cn('mb-acquaintances', className)} {...props}>
-			<TagFilter
-				tags={tags}
-				enabledTags={enabledTags}
-				onToggleTag={toggleFilter}
-				selectedTags={selectedTags}
-			>
-				<TagFilterTitle>{title ?? 'Filter articles by topic'}</TagFilterTitle>
-			</TagFilter>
-		</div>
+		<header className={cn('mb-distant', className)} {...props}>
+			<h1 className="text-foreground-muted mb-best-friends text-sm font-medium tracking-wider uppercase">
+				{title}
+			</h1>
+			<ArticleOverviewTopics
+				label={labels.topics}
+				allLabel={labels.allTopics}
+				className="max-w-5xl"
+			/>
+			<ArticleOverviewSearchInput
+				inputLabel={labels.search}
+				className="mt-casual w-full max-w-xl"
+			/>
+		</header>
 	)
 }
 
