@@ -1,5 +1,4 @@
 import type * as React from 'react'
-import { Badge } from '@nerdfish/react/badge'
 import {
 	Breadcrumb,
 	BreadcrumbList,
@@ -8,50 +7,29 @@ import {
 	BreadcrumbSeparator,
 	BreadcrumbPage,
 } from '@nerdfish/react/breadcrumb'
-import { Skeleton } from '@nerdfish/react/skeleton'
 import { type Post } from 'content-collections'
 import { env } from 'env'
-import Image from 'next/image'
 import Link from 'next/link'
 
-import { DateFormatter } from '@repo/calendar/components/date-formatter'
 import { Section } from '@repo/design-system/components/section'
 import { type Locale } from '@repo/i18n/types'
-import { cn } from '@repo/lib/utils/class'
 import { type BlogPosting, JsonLd, type WithContext } from '@repo/seo/json-ld'
 import { author } from '@repo/seo/metadata'
 
+import {
+	ArticleBody,
+	ArticleDescription,
+	ArticleHeader,
+	ArticleImage,
+	ArticleMeta,
+	ArticleMetaItem,
+	ArticleTitle,
+} from '~/components/article'
 import { Body } from '~/components/body'
 import { ImageCredit } from '~/components/image-credit'
+import { formatArticleDate } from '~/utils/format-article-date'
 
 import { getBlogPath } from '../utils/get-blog-path'
-
-function BlogHeroImage({
-	heroImg,
-	imageBlur,
-}: Pick<Post, 'heroImg' | 'imageBlur'>) {
-	if (!heroImg.src) return null
-
-	return (
-		<div className="mb-acquaintances mx-auto">
-			<div className="rounded-container relative mx-auto aspect-4/3 max-w-7xl overflow-hidden shadow-md">
-				<Skeleton className="rounded-container absolute inset-0 size-full object-cover" />
-				{/* TODO: add aria description */}
-				<Image
-					aria-hidden
-					src={heroImg.src}
-					alt={heroImg.alt}
-					placeholder={imageBlur ? 'blur' : undefined}
-					blurDataURL={imageBlur}
-					className="rounded-container absolute inset-0 size-full object-cover"
-					width={900}
-					height={900}
-				/>
-			</div>
-			{heroImg.credit ? <ImageCredit credit={heroImg.credit} /> : null}
-		</div>
-	)
-}
 
 function BlogContent({
 	data,
@@ -62,7 +40,7 @@ function BlogContent({
 	children?: React.ReactNode
 	locale: Locale
 }) {
-	const { title, date, excerpt, heroImg, body, imageBlur } = data
+	const { title, date, excerpt, heroImg, body, imageBlur, category } = data
 
 	const jsonLd: WithContext<BlogPosting> = {
 		'@type': 'BlogPosting',
@@ -96,45 +74,46 @@ function BlogContent({
 			<JsonLd code={jsonLd} />
 			<article>
 				<Section>
-					<div className={cn('mb-casual', 'mx-auto max-w-4xl')}>
-						<Breadcrumb>
-							<BreadcrumbList>
-								<BreadcrumbItem>
-									<BreadcrumbLink render={<Link href="/">Nerdfish</Link>} />
-								</BreadcrumbItem>
-								<BreadcrumbSeparator />
+					<ArticleHeader>
+						<Breadcrumb className="mb-casual">
+							<BreadcrumbList className="text-foreground-muted text-sm">
 								<BreadcrumbItem>
 									<BreadcrumbLink render={<Link href="/blog">Blog</Link>} />
 								</BreadcrumbItem>
 								<BreadcrumbSeparator />
 								<BreadcrumbItem>
-									<BreadcrumbPage>{title}</BreadcrumbPage>
+									<BreadcrumbPage className="line-clamp-1">
+										{title}
+									</BreadcrumbPage>
 								</BreadcrumbItem>
 							</BreadcrumbList>
 						</Breadcrumb>
-					</div>
-					<header
-						className={cn(
-							'mb-acquaintances mx-auto flex flex-col',
-							'typography mx-auto max-w-4xl',
-						)}
-					>
-						{date ? (
-							<div className="mb-best-friends">
-								<Badge variant="muted">
-									<DateFormatter dateString={date} format="dd MMMM yyyy" />
-								</Badge>
-							</div>
-						) : null}
-						<h1 className="typography-heading mt-0! w-auto">{title}</h1>
-					</header>
+						<ArticleTitle>{title}</ArticleTitle>
+						<ArticleDescription>{excerpt}</ArticleDescription>
+						<ArticleMeta>
+							{date ? (
+								<ArticleMetaItem>
+									<time dateTime={date}>{formatArticleDate(date, locale)}</time>
+								</ArticleMetaItem>
+							) : null}
+							<ArticleMetaItem className="capitalize">
+								{category}
+							</ArticleMetaItem>
+						</ArticleMeta>
+					</ArticleHeader>
 
-					<BlogHeroImage heroImg={heroImg} imageBlur={imageBlur} />
+					<ArticleImage
+						src={heroImg.src}
+						alt={heroImg.alt}
+						blurDataURL={imageBlur}
+					>
+						{heroImg.credit ? <ImageCredit credit={heroImg.credit} /> : null}
+					</ArticleImage>
 
 					{body ? (
-						<div className="typography mx-auto max-w-4xl">
+						<ArticleBody>
 							<Body content={body} />
-						</div>
+						</ArticleBody>
 					) : null}
 				</Section>
 				{children}
