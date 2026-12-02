@@ -1,22 +1,16 @@
+import { ArrowRightIcon } from 'lucide-react'
+
 import { MagnetButton } from '@repo/design-system/components/magnet'
 import { Logo } from '@repo/design-system/icons'
 import { cn } from '@repo/lib/utils/class'
 
 import { Link } from '~/components/link'
 
-export function WelcomeHeroContactButton({ label }: { label: string }) {
-	return (
-		<MagnetButton
-			variant="accent"
-			size="xl"
-			render={<Link href="/contact">{label}</Link>}
-		/>
-	)
-}
-
 export type WelcomeHeroContentProps = {
+	title: string
 	subtitle: string
 	ctaLabel: string
+	secondaryCtaLabel: string
 	className?: string
 }
 
@@ -36,7 +30,7 @@ const BARS = [
 
 function LogoWithBars() {
 	return (
-		<div className="relative w-full max-w-7xl overflow-hidden">
+		<div className="relative w-full overflow-hidden">
 			<div className="animate-welcome-hero-logo motion-reduce:animate-none">
 				<Logo className="text-foreground h-auto w-full" aria-hidden />
 			</div>
@@ -56,48 +50,50 @@ function LogoWithBars() {
 }
 
 export function WelcomeHeroContent({
+	title,
 	subtitle,
 	ctaLabel,
+	secondaryCtaLabel,
 	className,
 }: WelcomeHeroContentProps) {
 	return (
 		<div
 			className={cn(
-				'bg-background-muted relative flex h-full w-full flex-1 flex-col items-center justify-center',
+				'bg-background-muted px-friends py-acquaintances flex h-full w-full flex-1 flex-col items-center justify-center',
 				className,
 			)}
 		>
-			<div
-				aria-hidden
-				className="pointer-events-none absolute inset-0 opacity-[0.05]"
-				style={{
-					backgroundImage:
-						'linear-gradient(to right, var(--color-foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--color-foreground) 1px, transparent 1px)',
-					backgroundSize: 'clamp(20px, 5vw, 60px) clamp(20px, 5vw, 60px)',
-				}}
-			/>
+			<div className="gap-acquaintances flex w-full max-w-7xl flex-col items-center text-center">
+				<LogoWithBars />
 
-			<div className="gap-acquaintances px-friends relative z-10 flex w-full translate-y-[-8vh] flex-col items-center">
-				<div className="flex w-full items-center justify-center">
-					<LogoWithBars />
-				</div>
-				<h1 className="text-foreground-muted px-friends typography-body-small max-w-lg text-center uppercase">
-					{subtitle}
+				<h1 className="space-y-casual">
+					<span className="typography-heading text-foreground mx-auto block max-w-4xl text-balance">
+						{title}
+					</span>
+					<span className="typography-body-large text-foreground-muted block">
+						{subtitle}
+					</span>
 				</h1>
-			</div>
 
-			<div className="bottom-acquaintances absolute z-20 flex justify-center">
-				<WelcomeHeroContactButton label={ctaLabel} />
+				<div className="gap-best-friends flex flex-wrap justify-center">
+					<MagnetButton
+						variant="accent"
+						size="lg"
+						render={<Link href="/contact">{ctaLabel}</Link>}
+					/>
+					<MagnetButton
+						variant="floating"
+						size="lg"
+						className="group"
+						render={
+							<Link href="/work">
+								{secondaryCtaLabel}
+								<ArrowRightIcon className="group-hover:translate-x-bff size-4 transition-transform motion-reduce:transition-none" />
+							</Link>
+						}
+					/>
+				</div>
 			</div>
-
-			<div
-				aria-hidden
-				className="border-border top-casual left-casual size-casual absolute border-t border-l"
-			/>
-			<div
-				aria-hidden
-				className="border-border right-casual bottom-casual size-casual absolute border-r border-b"
-			/>
 		</div>
 	)
 }

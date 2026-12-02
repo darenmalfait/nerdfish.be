@@ -7,8 +7,10 @@ export async function WelcomeHero() {
 
 	return (
 		<WelcomeHeroContent
+			title={t('hero.title')}
 			subtitle={t('hero.subtitle')}
 			ctaLabel={t('hero.cta')}
+			secondaryCtaLabel={t('hero.secondaryCta')}
 		/>
 	)
 }

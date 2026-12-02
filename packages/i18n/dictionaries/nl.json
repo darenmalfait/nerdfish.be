@@ -753,7 +753,9 @@
 			},
 			"hero": {
 				"cta": "Contacteer me",
-				"subtitle": "Freelance webdeveloper & designer in Harelbeke, België."
+				"secondaryCta": "Bekijk mijn werk",
+				"subtitle": "Freelance webdeveloper & designer in Harelbeke, België.",
+				"title": "Ik ontwerp & bouw voor het web, voor teams én lokale ondernemers."
 			},
 			"jsonLd": {
 				"areaServed": {
