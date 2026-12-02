@@ -11,6 +11,9 @@ import {
 
 import { useTranslations } from '@repo/i18n/client'
 
+// Contact doubles as the call to action, like Craft's "Try Craft Free" pill
+export const CALL_TO_ACTION_HREF = '/contact'
+
 export interface SubNavItem {
 	label: string
 	description: string

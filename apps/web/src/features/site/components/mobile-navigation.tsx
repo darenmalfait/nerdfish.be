@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Button } from '@nerdfish/react/button'
 import {
 	Drawer,
@@ -10,7 +10,7 @@ import {
 	DrawerTitle,
 	DrawerTrigger,
 } from '@nerdfish/react/drawer'
-import { ArrowLeftIcon, MenuIcon, XIcon } from 'lucide-react'
+import { MenuIcon, XIcon } from 'lucide-react'
 import { usePathname } from 'routing'
 
 import { Logo } from '@repo/design-system/icons'
@@ -24,80 +24,91 @@ import {
 	isTopLevelNavItemActive,
 } from '~/features/site/utils/navigation-active'
 
-import { useNavigation, type Navigation } from '../hooks/use-navigation'
+import {
+	CALL_TO_ACTION_HREF,
+	useNavigation,
+	type NavigationItem,
+	type SubNavItem,
+} from '../hooks/use-navigation'
 
-interface NavigationItemProps {
-	item: Navigation['main'][number]
-	topLevelHrefs: Set<string>
-	onClick: () => void
-}
-function NavigationItem({ item, topLevelHrefs, onClick }: NavigationItemProps) {
-	const pathname = usePathname()
-	if (!item.sub?.length && !item.href) return null
+import { LocaleSwitcher } from './locale-switcher'
 
-	if (!item.sub?.length) {
-		const isActive = isTopLevelNavItemActive(pathname, item.href)
-
-		return (
-			<Link
-				onClick={onClick}
-				className={cn(
-					'group/navigation-item gap-best-friends flex w-fit items-center text-[1.15rem]',
-				)}
-				href={item.href}
-				aria-current={isActive ? 'page' : undefined}
-			>
-				<span className={cn(isActive && 'border-accent border-b-2')}>
-					{item.label}
-				</span>
-				<div>
-					<ArrowLeftIcon className="text-accent size-4 opacity-0 transition-opacity duration-300 group-hover/navigation-item:opacity-100" />
-				</div>
-			</Link>
-		)
-	}
+function ExpertiseCard({
+	item,
+	isActive,
+	onNavigate,
+}: {
+	item: SubNavItem
+	isActive: boolean
+	onNavigate: () => void
+}) {
+	const { icon: Icon, label, href } = item
 
 	return (
-		<div>
-			<div className="mb-friends text-xl font-medium">{item.label}</div>
-			<ul className={cn('gap-best-friends flex flex-col')}>
-				{item.sub.map((subNavItem) => {
-					const isActive = isSubNavItemActive(
-						pathname,
-						subNavItem.href,
-						topLevelHrefs,
-					)
+		<li>
+			<Link
+				href={href}
+				onClick={onNavigate}
+				aria-current={isActive ? 'page' : undefined}
+				className={cn(
+					'rounded-container p-friends gap-best-friends text-foreground flex h-full items-center text-sm font-semibold transition-colors',
+					isActive
+						? 'bg-state-selected'
+						: 'bg-foreground/5 hover:bg-foreground/10',
+				)}
+			>
+				<Icon aria-hidden className="size-5 shrink-0" />
+				{label}
+			</Link>
+		</li>
+	)
+}
 
-					return (
-						<li key={subNavItem.label}>
-							<Link
-								onClick={onClick}
-								className={cn(
-									'group/navigation-item gap-best-friends text-foreground-muted hover:text-foreground flex w-fit items-center text-[1.15rem]',
-								)}
-								href={subNavItem.href}
-								aria-current={isActive ? 'page' : undefined}
-							>
-								<span className={cn(isActive && 'border-accent border-b-2')}>
-									{subNavItem.label}
-								</span>
-								<div>
-									<ArrowLeftIcon className="text-accent size-4 opacity-0 transition-opacity duration-300 group-hover/navigation-item:opacity-100" />
-								</div>
-							</Link>
-						</li>
-					)
-				})}
-			</ul>
-		</div>
+function PageLink({
+	item,
+	isActive,
+	onNavigate,
+}: {
+	item: NavigationItem
+	isActive: boolean
+	onNavigate: () => void
+}) {
+	return (
+		<li>
+			<Link
+				href={item.href}
+				onClick={onNavigate}
+				aria-current={isActive ? 'page' : undefined}
+				className={cn(
+					'px-friends py-best-friends text-foreground block rounded-full text-2xl font-medium transition-colors',
+					isActive ? 'bg-state-selected' : 'hover:bg-state-hover',
+				)}
+			>
+				{item.label}
+			</Link>
+		</li>
 	)
 }
 
 export function MobileNavigation({ className }: { className?: string }) {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 	const { main: navigation } = useNavigation()
-	const topLevelHrefs = getTopLevelNavHrefs(navigation)
+	const pathname = usePathname()
 	const t = useTranslations('global')
+	const expertiseHeadingId = useId()
+
+	const topLevelHrefs = getTopLevelNavHrefs(navigation)
+	const expertise = navigation.find((item) => item.sub?.length)
+	const pages = navigation.filter(
+		(item) => !item.sub?.length && item.href !== CALL_TO_ACTION_HREF,
+	)
+	const callToAction = navigation.find(
+		(item) => item.href === CALL_TO_ACTION_HREF,
+	)
+
+	function handleNavigate() {
+		setIsDrawerOpen(false)
+	}
 
 	return (
 		<Drawer direction="left" open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
@@ -114,41 +125,87 @@ export function MobileNavigation({ className }: { className?: string }) {
 					<MenuIcon className="size-4" aria-hidden />
 				</Button>
 			</DrawerTrigger>
-			<DrawerContent className="bg-background rounded-r-container! z-50 h-screen backdrop-blur-sm backdrop-saturate-150">
-				<DrawerHeader>
-					<DrawerTitle className="p-best-friends flex items-center justify-between">
-						<Link href="/" onClick={() => setIsDrawerOpen(false)}>
-							<Logo className="h-6 w-auto" />
-							<span className="sr-only">Navigation</span>
+			<DrawerContent className="bg-background rounded-r-container! z-50 flex h-dvh w-[90vw] max-w-sm flex-col">
+				<DrawerHeader className="p-casual pb-0">
+					<DrawerTitle className="flex items-center justify-between">
+						<Link
+							href="/"
+							onClick={handleNavigate}
+							aria-label={t('navigation.home')}
+						>
+							<Logo className="h-6 w-auto" aria-hidden />
 						</Link>
 						<Button
+							variant="ghost"
 							icon
-							variant="link"
-							className="p-0"
-							onClick={() => setIsDrawerOpen(false)}
+							className="rounded-full"
+							aria-label={t('navigation.closeMenu')}
+							onClick={handleNavigate}
 						>
-							<XIcon className="size-4" />
+							<XIcon className="size-4" aria-hidden />
 						</Button>
 					</DrawerTitle>
 					<DrawerDescription className="sr-only">
 						{t('navigation.pages')}
 					</DrawerDescription>
 				</DrawerHeader>
-				<div className="p-casual max-w-screen-xsm w-[90vw]">
-					<ul className="space-y-friends flex flex-col">
-						{navigation.map((mainNavItem) => {
-							return (
-								<li key={mainNavItem.label}>
-									<NavigationItem
-										item={mainNavItem}
-										topLevelHrefs={topLevelHrefs}
-										onClick={() => setIsDrawerOpen(false)}
+
+				<nav
+					aria-label={t('navigation.pages')}
+					className="p-casual gap-casual flex flex-1 flex-col overflow-y-auto"
+				>
+					{expertise?.sub?.length ? (
+						<section aria-labelledby={expertiseHeadingId}>
+							<h2
+								id={expertiseHeadingId}
+								className="text-foreground-muted mb-best-friends text-sm font-medium tracking-wider uppercase"
+							>
+								{expertise.label}
+							</h2>
+							<ul className="gap-best-friends grid grid-cols-2">
+								{expertise.sub.map((item) => (
+									<ExpertiseCard
+										key={item.href}
+										item={item}
+										isActive={isSubNavItemActive(
+											pathname,
+											item.href,
+											topLevelHrefs,
+										)}
+										onNavigate={handleNavigate}
 									/>
-								</li>
-							)
-						})}
+								))}
+							</ul>
+						</section>
+					) : null}
+
+					<ul className="gap-bff flex flex-col">
+						{pages.map((item) => (
+							<PageLink
+								key={item.href}
+								item={item}
+								isActive={isTopLevelNavItemActive(pathname, item.href)}
+								onNavigate={handleNavigate}
+							/>
+						))}
 					</ul>
-				</div>
+
+					{/* Contact sits at the bottom as the call to action, like the header's pill */}
+					<div className="gap-friends mt-auto flex flex-col">
+						{callToAction ? (
+							<Button
+								size="lg"
+								className="w-full rounded-full"
+								render={
+									<Link href={callToAction.href} onClick={handleNavigate}>
+										{callToAction.label}
+									</Link>
+								}
+							/>
+						) : null}
+						<LocaleSwitcher variant="ghost" className="self-start" />
+					</div>
+				</nav>
 			</DrawerContent>
 		</Drawer>
 	)

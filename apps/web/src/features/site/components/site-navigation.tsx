@@ -25,6 +25,7 @@ import { Link } from '~/components/link'
 import { getActiveMainNavLabel } from '~/features/site/utils/navigation-active'
 
 import {
+	CALL_TO_ACTION_HREF,
 	useNavigation,
 	type Navigation,
 	type SubNavItem,
@@ -71,9 +72,6 @@ function SubNavigationContactCard() {
 		/>
 	)
 }
-
-// Contact doubles as the header's call to action, like Craft's "Try Craft Free" pill
-const CALL_TO_ACTION_HREF = '/contact'
 
 const MAIN_ITEM_BASE_CLASS_NAME = cn(
 	buttonVariants({ variant: 'ghost', size: 'sm', className: 'h-full' }),
