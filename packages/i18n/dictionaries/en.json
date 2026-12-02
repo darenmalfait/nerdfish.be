@@ -77,7 +77,13 @@
 				"title": "About"
 			},
 			"my-toolbox": {
-				"clear-filter": "Clear filter",
+				"categories": {
+					"all": "All",
+					"backend": "Backend",
+					"design": "Design",
+					"frontend": "Frontend"
+				},
+				"filter": "Filter tools by category",
 				"subtitle": "HTML, CSS, JS, building small, medium, and big web applications with JavaScript libraries, frameworks, custom plugins, features, animations, and interactive layouts. I also have full-stack experience. I like learning, and I'm not scared of tackling new languages and challenges.",
 				"title": "My toolbox"
 			},

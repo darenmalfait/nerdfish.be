@@ -8,27 +8,23 @@ import {
 
 import { Body as BaseBody } from '~/components/body'
 import { ImageGrid } from '~/components/image-grid'
-import { SkillItem, Skills, type SkillItemProps } from '~/components/skills'
+import { SkillItem, Skills, type SkillName } from '~/components/skills'
 
-interface SkillsBlockProps extends ComponentProps<typeof Skills> {
+// Older case MDX still passes a `layout` prop; only these fields are used, so it never reaches the DOM
+interface SkillsBlockProps {
 	title: string
 	description: string
-	items: SkillItemProps['skill'][]
+	items: SkillName[]
 }
 
-function SkillsBlock({
-	title,
-	description,
-	items,
-	...props
-}: SkillsBlockProps) {
+function SkillsBlock({ title, description, items }: SkillsBlockProps) {
 	return (
 		<div>
 			<SectionHeader>
 				<SectionHeaderTitle>{title}</SectionHeaderTitle>
 				<SectionHeaderSubtitle>{description}</SectionHeaderSubtitle>
 			</SectionHeader>
-			<Skills {...props}>
+			<Skills>
 				{items.map((item) => (
 					<SkillItem key={item} skill={item} />
 				))}

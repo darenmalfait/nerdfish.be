@@ -1,9 +1,5 @@
-'use client'
-
 import type * as React from 'react'
 
-import { TagFilter } from '@repo/design-system/components/tag-filter'
-import { Tilt } from '@repo/design-system/components/tilt'
 import {
 	CSSIcon,
 	FigmaIcon,
@@ -24,156 +20,130 @@ import { cn } from '@repo/lib/utils/class'
 export const skills = [
 	{
 		name: 'javascript',
+		label: 'JavaScript',
 		category: ['frontend', 'backend'],
 		icon: JavascriptIcon,
 	},
 	{
 		name: 'typescript',
+		label: 'TypeScript',
 		category: ['frontend', 'backend'],
 		icon: TypescriptIcon,
 	},
 	{
 		name: 'node',
+		label: 'Node.js',
 		category: ['backend'],
 		icon: NodeIcon,
 	},
 	{
 		name: 'react',
+		label: 'React',
 		category: ['frontend'],
 		icon: ReactIcon,
 	},
 	{
 		name: 'sass',
+		label: 'Sass',
 		category: ['frontend'],
 		icon: SassIcon,
 	},
 	{
 		name: 'tailwind',
+		label: 'Tailwind CSS',
 		category: ['frontend'],
 		icon: TailwindIcon,
 	},
 	{
 		name: 'sanity',
+		label: 'Sanity',
 		category: ['frontend'],
 		icon: SanityIcon,
 	},
 	{
 		name: 'vscode',
+		label: 'VS Code',
 		category: ['frontend'],
 		icon: VSCodeIcon,
 	},
 	{
 		name: 'css',
+		label: 'CSS',
 		category: ['frontend'],
 		icon: CSSIcon,
 	},
 	{
 		name: 'html',
+		label: 'HTML',
 		category: ['frontend'],
 		icon: HTMLIcon,
 	},
 	{
 		name: 'git',
+		label: 'Git',
 		category: ['frontend', 'backend'],
 		icon: GitIcon,
 	},
 	{
 		name: 'figma',
+		label: 'Figma',
 		category: ['design'],
 		icon: FigmaIcon,
 	},
 	{
 		name: 'next',
+		label: 'Next.js',
 		category: ['frontend', 'backend'],
 		icon: NextJSIcon,
 	},
-]
+] as const
 
-const skillIconMap = Object.fromEntries(
-	skills.map(({ name, icon }) => [name, icon]),
-) as Record<string, React.ElementType>
+export type SkillName = (typeof skills)[number]['name']
+export type SkillCategory = (typeof skills)[number]['category'][number]
 
-export interface SkillItemProps extends React.ComponentProps<typeof Tilt> {
-	skill?: keyof typeof skillIconMap
+const SKILLS_BY_NAME = new Map<SkillName, (typeof skills)[number]>(
+	skills.map((skill) => [skill.name, skill]),
+)
+
+export interface SkillItemProps extends React.ComponentProps<'li'> {
+	skill?: SkillName
 }
 
 export function SkillItem({ skill, className, ...props }: SkillItemProps) {
-	if (!skill) return null
-	if (!Object.hasOwn(skillIconMap, skill)) return null
+	const item = skill ? SKILLS_BY_NAME.get(skill) : undefined
+	if (!item) return null
 
-	const SkillIcon = skillIconMap[skill]
-
-	if (!SkillIcon) return null
+	const { icon: SkillIcon, label } = item
 
 	return (
-		<Tilt
-			isReverse
-			as="li"
+		<li
 			className={cn(
-				'rounded-container bg-background-muted group/skill relative col-span-1 flex aspect-square w-full flex-col items-center justify-center overflow-hidden',
+				'rounded-container bg-background-muted p-friends gap-best-friends flex flex-col items-center text-center',
 				className,
 			)}
 			{...props}
 		>
-			<div
-				className={cn(
-					'flex flex-col items-center text-center',
-					'transition-opacity duration-300 group-hover/skill:opacity-100',
-				)}
-			>
-				<SkillIcon
-					className="mb-best-friends h-24 w-24 brightness-0 grayscale dark:invert"
-					aria-hidden
-				/>
-				<div className="group-hover/skill:motion-preset-fade absolute inset-0 hidden size-full backdrop-blur-2xl group-hover/skill:block" />
-			</div>
-			<div className="absolute inset-0 flex size-full items-center justify-center">
-				<span
-					className={cn(
-						'text-lg font-bold capitalize opacity-0 transition-opacity duration-300 group-hover/skill:opacity-100',
-					)}
-				>
-					{skill}
-				</span>
-			</div>
-		</Tilt>
+			<SkillIcon
+				className="size-10 brightness-0 grayscale dark:invert"
+				aria-hidden
+			/>
+			<span className="text-foreground text-sm font-medium">{label}</span>
+		</li>
 	)
-}
-
-export type SkillsFilterProps = Omit<
-	React.ComponentProps<typeof TagFilter>,
-	'tags'
->
-
-export function SkillsFilter({ ...props }: SkillsFilterProps) {
-	const tags = [...new Set(skills.map(({ category }) => category).flat())]
-
-	return <TagFilter {...props} tags={tags} />
-}
-
-export interface SkillsProps extends React.ComponentProps<'ul'> {
-	maxCols?: number
-	hideFilter?: boolean
 }
 
 export function Skills({
 	children,
-	maxCols = 5,
 	className,
-	hideFilter,
 	...props
-}: SkillsProps) {
+}: React.ComponentProps<'ul'>) {
 	if (!children) return null
 
 	return (
 		<ul
 			{...props}
 			className={cn(
-				'gap-friends grid grid-cols-2 md:grid-cols-3',
-				{
-					'lg:grid-cols-4': maxCols === 4,
-					'lg:grid-cols-5': maxCols === 5,
-				},
+				'gap-best-friends grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6',
 				className,
 			)}
 		>

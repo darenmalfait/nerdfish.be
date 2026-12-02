@@ -77,7 +77,13 @@
 				"title": "Over mij"
 			},
 			"my-toolbox": {
-				"clear-filter": "Verwijder filter",
+				"categories": {
+					"all": "Alles",
+					"backend": "Backend",
+					"design": "Design",
+					"frontend": "Frontend"
+				},
+				"filter": "Filter tools per categorie",
 				"subtitle": "HTML, CSS, JS, het bouwen van kleine, middelgrote en grote webapplicaties met JavaScript libraries, frameworks, aangepaste plugins, features, animaties en interactieve layouts. Ik heb ook full-stack ervaring. Ik leer graag, en ik ben niet bang voor nieuwe talen en uitdagingen.",
 				"title": "Mijn gereedschapskist"
 			},

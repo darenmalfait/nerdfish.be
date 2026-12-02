@@ -1,44 +1,62 @@
 'use client'
 
 import { useState } from 'react'
+import { Toggle } from '@nerdfish/react/toggle'
 
-import { TagFilterTitle } from '@repo/design-system/components/tag-filter'
 import { useTranslations } from '@repo/i18n/client'
 
-import { SkillsFilter, skills, SkillItem, Skills } from '~/components/skills'
+import {
+	type SkillCategory,
+	SkillItem,
+	Skills,
+	skills,
+} from '~/components/skills'
+
+const CATEGORIES = [
+	...new Set(skills.flatMap((skill) => skill.category)),
+] satisfies SkillCategory[]
+
+const PILL_CLASS_NAME = 'px-friends rounded-full'
 
 export function Toolbox() {
 	const t = useTranslations('about.page.my-toolbox')
+	const [category, setCategory] = useState<SkillCategory | null>(null)
 
-	const [selectedSkills, setSelectedSkills] = useState<string[]>([])
-
-	const filteredSkills =
-		selectedSkills.length > 0
-			? skills.filter((skill) =>
-					selectedSkills.some((selected) => skill.category.includes(selected)),
-				)
-			: skills
+	const visibleSkills = category
+		? skills.filter((skill) => skill.category.some((item) => item === category))
+		: skills
 
 	return (
-		<div className="gap-acquaintances flex flex-col">
-			<div>
-				<SkillsFilter
-					selectedTags={selectedSkills}
-					onToggleTag={(category) => setSelectedSkills([category])}
-					enabledTags={skills.map((skill) => skill.category).flat()}
-					onClear={() => setSelectedSkills([])}
-					clearLabel={t('clear-filter')}
+		<div className="gap-casual flex flex-col">
+			<div
+				role="group"
+				aria-label={t('filter')}
+				className="gap-bff flex flex-wrap"
+			>
+				<Toggle
+					pressed={!category}
+					onPressedChange={() => setCategory(null)}
+					className={PILL_CLASS_NAME}
 				>
-					<TagFilterTitle>Filter skills by category</TagFilterTitle>
-				</SkillsFilter>
+					{t('categories.all')}
+				</Toggle>
+				{CATEGORIES.map((item) => (
+					<Toggle
+						key={item}
+						pressed={category === item}
+						onPressedChange={() => setCategory(item)}
+						className={PILL_CLASS_NAME}
+					>
+						{t(`categories.${item}`)}
+					</Toggle>
+				))}
 			</div>
-			<div>
-				<Skills>
-					{filteredSkills.map((skill) => (
-						<SkillItem key={skill.name} skill={skill.name} />
-					))}
-				</Skills>
-			</div>
+
+			<Skills>
+				{visibleSkills.map((skill) => (
+					<SkillItem key={skill.name} skill={skill.name} />
+				))}
+			</Skills>
 		</div>
 	)
 }
