@@ -32,6 +32,7 @@ import {
 	Split,
 	SplitContent,
 	SplitImage,
+	SplitTitle,
 } from '~/features/site/components/split'
 import { Testimonials } from '~/features/testimonials/components/testimonials'
 
@@ -84,13 +85,14 @@ async function AboutProfessionalSection() {
 		<Section>
 			<Split>
 				<SplitContent>
-					<h2 className="typography-heading">{t('professional.title')}</h2>
-					<p className="typography-body">{t('professional.content.first')}</p>
+					<SplitTitle>{t('professional.title')}</SplitTitle>
+					<p>{t('professional.content.first')}</p>
 					<p>{t('professional.content.second')}</p>
 				</SplitContent>
 				<SplitImage
 					src="/images/about/avatar.jpg"
 					alt={t('professional.image.alt')}
+					className="bg-info-container"
 				/>
 			</Split>
 		</Section>
@@ -159,9 +161,10 @@ async function AboutPersonalSection() {
 				<SplitImage
 					src="/images/about/daren-cycling.jpg"
 					alt={t('personal.image.alt')}
+					className="bg-success-container"
 				/>
 				<SplitContent>
-					<h2 className="typography-heading">{t('personal.title')}</h2>
+					<SplitTitle>{t('personal.title')}</SplitTitle>
 					<p>{t('personal.content.first')}</p>
 					<p>{t('personal.content.second')}</p>
 				</SplitContent>
