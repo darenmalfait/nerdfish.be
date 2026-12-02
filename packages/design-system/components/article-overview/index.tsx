@@ -301,9 +301,9 @@ export function ArticleOverviewArticleCards() {
 
 	return visibleArticles.map((article) => (
 		<li key={article.id} className="col-span-1">
-			<ArticleCard href={article.href} title={article.title}>
+			<ArticleCard href={article.href}>
 				<ArticleCardImage
-					alt={article.title}
+					alt=""
 					src={article.image?.src}
 					readMoreLabel={readMoreLabel}
 					base64Placeholder={article.base64Placeholder}

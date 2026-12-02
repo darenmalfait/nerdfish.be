@@ -122,14 +122,14 @@ export function ProductContent({
 									<CarouselPrevious
 										variant="link"
 										className={cn(
-											'active:-translate-x-bff rounded-base focus-visible:outline-active group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!',
+											'active:-translate-x-bff rounded-base focus-visible:ring-ring group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2',
 											'[&_svg]:size-8!',
 										)}
 									/>
 									<CarouselNext
 										variant="link"
 										className={cn(
-											'rounded-base focus-visible:outline-active active:translate-x-bff group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!',
+											'rounded-base focus-visible:ring-ring active:translate-x-bff group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2',
 											'[&_svg]:size-8!',
 										)}
 									/>

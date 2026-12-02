@@ -30,7 +30,8 @@ function ReadMoreCursor({
 
 	return (
 		<Suspense fallback={null}>
-			<Cursor className="group fixed z-50 bg-transparent!">
+			{/* Purely visual: the card link already carries the accessible name */}
+			<Cursor aria-hidden className="group fixed z-50 bg-transparent!">
 				<Button
 					variant="default"
 					render={
@@ -190,14 +191,12 @@ export function ArticleCardCategory({
 	)
 }
 
-export interface ArticleCardProps extends ComponentProps<'div'> {
+export interface ArticleCardProps extends ComponentProps<'article'> {
 	href?: string
-	title?: string
 }
 
 export function ArticleCard({
 	href,
-	title,
 	children,
 	className,
 	...props
@@ -205,21 +204,12 @@ export function ArticleCard({
 	return (
 		<article className={cn('group relative w-full', className)} {...props}>
 			{href ? (
-				<Link
-					href={href}
-					className="group focus-visible:outline-none"
-					aria-label={title}
-				>
-					<div aria-hidden className="peer relative block w-full">
-						{children}
-					</div>
+				<Link href={href} className="group block focus-visible:outline-none">
+					{children}
 				</Link>
 			) : (
-				<div aria-hidden className="peer relative block w-full">
-					{children}
-				</div>
+				children
 			)}
-			<div className="sr-only">{children}</div>
 		</article>
 	)
 }

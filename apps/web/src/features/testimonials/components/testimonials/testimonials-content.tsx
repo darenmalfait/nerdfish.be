@@ -42,7 +42,7 @@ function TestimonialActions({
 				type="button"
 				aria-label="Previous testimonial"
 				onClick={onPrevious}
-				className="active:-translate-x-bff rounded-base focus-visible:outline-active group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!"
+				className="active:-translate-x-bff rounded-base focus-visible:ring-ring group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2"
 			>
 				<ArrowLeftIcon className="size-8" />
 			</button>
@@ -50,7 +50,7 @@ function TestimonialActions({
 				type="button"
 				aria-label="Next testimonial"
 				onClick={onNext}
-				className="rounded-base focus-visible:outline-active active:translate-x-bff group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!"
+				className="rounded-base focus-visible:ring-ring active:translate-x-bff group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2"
 			>
 				<ArrowRightIcon className="size-8" />
 			</button>

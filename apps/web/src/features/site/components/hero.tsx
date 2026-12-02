@@ -68,7 +68,7 @@ export function HeroCTA({
 			render={
 				<Link {...props} className={cn('flex items-center', className)}>
 					{children}
-					<ArrowRightIcon className="text-inverted ml-best-friends group-hover:translate-x-sm size-6 transition-transform" />
+					<ArrowRightIcon className="ml-best-friends group-hover:translate-x-bff size-6 transition-transform motion-reduce:transition-none" />
 				</Link>
 			}
 		/>

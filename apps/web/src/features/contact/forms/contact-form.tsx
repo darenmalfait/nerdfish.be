@@ -426,7 +426,7 @@ export function ContactForm() {
 															<FieldLabel
 																htmlFor={type}
 																aria-hidden
-																className="gap-best-friends rounded-container focus-within:outline-active flex items-center"
+																className="gap-best-friends rounded-container has-[:focus-visible]:ring-ring flex items-center has-[:focus-visible]:ring-2"
 															>
 																<Button
 																	render={<span>{type}</span>}
