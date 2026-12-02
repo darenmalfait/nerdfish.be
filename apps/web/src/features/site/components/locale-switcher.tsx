@@ -30,11 +30,16 @@ function getLocaleSwitchHref(pathname: string): SharedPathname {
 	return (section as SharedPathname | undefined) ?? '/'
 }
 
+export type LocaleSwitcherProps = ComponentProps<typeof Button> & {
+	display?: 'full' | 'icon'
+}
+
 export function LocaleSwitcher({
 	className,
 	variant = 'outline',
+	display = 'full',
 	...props
-}: ComponentProps<typeof Button>) {
+}: LocaleSwitcherProps) {
 	const t = useTranslations('global')
 	const currentLocale = useLocale()
 	const pathname = usePathname()
@@ -54,17 +59,22 @@ export function LocaleSwitcher({
 				render={
 					<Button
 						variant={variant}
+						icon={display === 'icon'}
 						aria-label={t('switchLanguage')}
 						className={cn('gap-best-friends', className)}
 						{...props}
 					>
 						<GlobeIcon className="size-4" />
-						<span aria-hidden className="hidden lg:flex">
-							{selectedLanguage?.label}
-						</span>
-						<span aria-hidden className="lg:hidden">
-							{selectedLanguage?.code}
-						</span>
+						{display === 'full' ? (
+							<>
+								<span aria-hidden className="hidden lg:flex">
+									{selectedLanguage?.label}
+								</span>
+								<span aria-hidden className="lg:hidden">
+									{selectedLanguage?.code}
+								</span>
+							</>
+						) : null}
 					</Button>
 				}
 			/>

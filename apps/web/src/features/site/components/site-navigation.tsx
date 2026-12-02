@@ -24,7 +24,7 @@ import { usePathname } from 'routing'
 import { AnimatedBackground } from '@repo/design-system/components/animated-background'
 import { socials } from '@repo/global-settings/socials'
 import { useTranslations } from '@repo/i18n/client'
-import { cva, cn } from '@repo/lib/utils/class'
+import { cn } from '@repo/lib/utils/class'
 import { stripPreSlash } from '@repo/lib/utils/string'
 
 import { Link } from '~/components/link'
@@ -65,20 +65,37 @@ function MainNavigationSubItem({
 	)
 }
 
-const getMainItemClassName = cva(
-	cn(
-		buttonVariants({ variant: 'secondary', size: 'sm', className: 'h-full' }),
-		'hover:text-foreground focus-visible:ring-ring relative flex h-full cursor-pointer items-center bg-transparent text-xs font-bold whitespace-nowrap capitalize transition outline-none focus:bg-transparent focus-visible:ring-2 active:bg-transparent lg:text-sm',
-	),
-	{
-		variants: {
-			variant: {
-				active: '!bg-transparent !text-on-inverse',
-				default: 'text-foreground',
-			},
-		},
-	},
+// Contact doubles as the header's call to action, like Craft's "Try Craft Free" pill
+const CALL_TO_ACTION_HREF = '/contact'
+
+const MAIN_ITEM_BASE_CLASS_NAME = cn(
+	buttonVariants({ variant: 'ghost', size: 'sm', className: 'h-full' }),
+	'text-foreground focus-visible:ring-ring relative flex h-full cursor-pointer items-center rounded-full bg-transparent text-sm font-medium whitespace-nowrap transition outline-none focus-within:ring-0 focus-visible:ring-2',
 )
+
+const MAIN_ITEM_VARIANT_CLASS_NAMES = {
+	active: '',
+	default: 'hover:bg-state-hover',
+	callToAction:
+		'bg-foreground text-background hover:bg-foreground/80 px-friends',
+} as const
+
+type MainItemVariant = keyof typeof MAIN_ITEM_VARIANT_CLASS_NAMES
+
+function getMainItemClassName(variant: MainItemVariant) {
+	return cn(MAIN_ITEM_BASE_CLASS_NAME, MAIN_ITEM_VARIANT_CLASS_NAMES[variant])
+}
+
+function getMainItemVariant({
+	href,
+	isActive,
+}: {
+	href: string
+	isActive: boolean
+}): MainItemVariant {
+	if (href === CALL_TO_ACTION_HREF) return 'callToAction'
+	return isActive ? 'active' : 'default'
+}
 
 function MainNavigationItem({
 	isActive,
@@ -96,11 +113,8 @@ function MainNavigationItem({
 				className="h-full"
 				render={
 					<NavigationMenuLink
-						className={cn(
-							getMainItemClassName({
-								variant: isActive ? 'active' : 'default',
-							}),
-							{ 'hover:bg-background-muted': !isActive },
+						className={getMainItemClassName(
+							getMainItemVariant({ href, isActive }),
 						)}
 						render={
 							<Link
@@ -124,12 +138,7 @@ function MainNavigationItem({
 				<span>
 					<NavigationMenuTrigger
 						aria-current={isActive ? 'page' : undefined}
-						className={cn(
-							getMainItemClassName({
-								variant: isActive ? 'active' : 'default',
-							}),
-							{ 'hover:bg-background-muted': !isActive },
-						)}
+						className={getMainItemClassName(isActive ? 'active' : 'default')}
 					>
 						{label}
 					</NavigationMenuTrigger>
@@ -224,7 +233,7 @@ export function SiteNavigation() {
 				>
 					<AnimatedBackground
 						value={activeId}
-						className="rounded-base bg-foreground h-full"
+						className="bg-state-selected h-full rounded-full"
 						transition={{
 							type: 'spring',
 							bounce: 0.2,
