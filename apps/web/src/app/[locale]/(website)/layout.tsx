@@ -13,6 +13,7 @@ import { SiteFooter } from '~/features/site/components/site-footer'
 import { SiteHeader } from '~/features/site/components/site-header'
 import { SkipLink } from '~/features/site/components/skip-link'
 import { AppProviders } from '~/providers/app-providers'
+import { ThemeScript } from '~/providers/theme-script'
 
 export async function generateStaticParams() {
 	return i18n.locales.map((locale) => ({ locale }))
@@ -33,6 +34,9 @@ export default async function RootLayout(props: {
 
 	return (
 		<html lang={params.locale} suppressHydrationWarning>
+			<head>
+				<ThemeScript />
+			</head>
 			<body className={fonts}>
 				<AppProviders>
 					<NextIntlClientProvider messages={messages} locale={params.locale}>

@@ -2,7 +2,6 @@
 
 import {
 	createContext,
-	memo,
 	type ReactNode,
 	useCallback,
 	use,
@@ -13,11 +12,14 @@ import {
 import { useLatest } from '@repo/lib/hooks/use-latest'
 import { useMountEffect } from '@repo/lib/hooks/use-mount-effect'
 
-const COLOR_SCHEMES = new Set(['light', 'dark'])
-const DEFAULT_THEMES = ['light', 'dark']
-const MEDIA = '(prefers-color-scheme: dark)'
+import {
+	DEFAULT_THEME,
+	DEFAULT_THEMES,
+	MEDIA,
+	STORAGE_KEY,
+} from './theme-script'
+
 const isServer = typeof window === 'undefined'
-const STORAGE_KEY = 'theme'
 
 function getSystemTheme(e?: MediaQueryList | MediaQueryListEvent) {
 	const media: MediaQueryList | MediaQueryListEvent =
@@ -51,6 +53,8 @@ interface ThemeContextProps {
 const ThemeContext = createContext<ThemeContextProps | null>(null)
 ThemeContext.displayName = 'ThemeContext'
 
+// Keep these in sync with <ThemeScript> in the root layouts: the script applies
+// the theme before React runs, so it can't read this provider's props.
 interface ThemeProviderProps {
 	forcedTheme?: string //  Forced theme name for the current page
 	defaultTheme?: string
@@ -58,85 +62,12 @@ interface ThemeProviderProps {
 	children?: ReactNode
 }
 
-const ThemeScript = memo(
-	function getThemeScript({
-		forcedTheme,
-		defaultTheme,
-		themes,
-	}: Omit<ThemeProviderProps, 'children'> & {
-		themes: string[]
-		defaultTheme: string
-	}) {
-		const isDefaultSystem = defaultTheme === 'system'
-
-		// Code-golfing the amount of characters in the script
-		const optimization = (() => {
-			const removeClasses = `c.remove(${themes
-				.map((t: string) => `'${t}'`)
-				.join(',')})`
-
-			return `var d=document.documentElement,c=d.classList;${removeClasses};`
-		})()
-
-		const fallbackColorScheme = (() => {
-			const fallback = COLOR_SCHEMES.has(defaultTheme) ? defaultTheme : null
-
-			if (fallback) {
-				return `if(e==='light'||e==='dark'||!e)d.style.colorScheme=e||'${defaultTheme}'`
-			}
-
-			return `if(e==='light'||e==='dark')d.style.colorScheme=e`
-		})()
-
-		const updateDom = (
-			name: string,
-			literal = false,
-			setColorScheme = true,
-		) => {
-			const resolvedName = name
-			const val = literal ? `${name}|| ''` : `'${resolvedName}'`
-			let text = ''
-
-			// MUCH faster to set colorScheme alongside HTML attribute/class
-			// as it only incurs 1 style recalculation rather than 2
-			// This can save over 250ms of work for pages with big DOM
-			if (setColorScheme && !literal && COLOR_SCHEMES.has(name)) {
-				text += `d.style.colorScheme = '${name}';`
-			}
-
-			if (literal || resolvedName) {
-				text += `c.add(${val})`
-			} else {
-				text += 'null'
-			}
-
-			return text
-		}
-
-		const scriptSrc = (() => {
-			if (forcedTheme) {
-				return `!function(){${optimization}${updateDom(forcedTheme)}}()`
-			}
-
-			return `!function(){try{${optimization}var e=localStorage.getItem('${STORAGE_KEY}');if('system'===e||(!e&&${isDefaultSystem})){var t='${MEDIA}',m=window.matchMedia(t);if(m.media!==t||m.matches){${updateDom(
-				'dark',
-			)}}else{${updateDom('light')}}}else if(e)${updateDom('e', true)};${
-				isDefaultSystem ? '' : `else{${updateDom(defaultTheme, false, false)}}`
-			}${fallbackColorScheme}}catch(e){console.error(e.message);}}()`
-		})()
-
-		return <script dangerouslySetInnerHTML={{ __html: scriptSrc }} />
-	},
-	// Never re-render this component
-	() => true,
-)
-
 // import { ThemeProvider } from "path-to-context/ThemeContext"
 // use <ThemeProvider> as a wrapper around the part you need the context for
 function ThemeProvider({
 	forcedTheme,
 	themes = DEFAULT_THEMES,
-	defaultTheme = 'system',
+	defaultTheme = DEFAULT_THEME,
 	children,
 }: ThemeProviderProps) {
 	const [theme, setThemeState] = useState(() =>
@@ -230,19 +161,7 @@ function ThemeProvider({
 		[theme, setTheme, forcedTheme, resolvedTheme, themes],
 	)
 
-	return (
-		<ThemeContext value={providerValue}>
-			<ThemeScript
-				{...{
-					forcedTheme,
-					storageKey: STORAGE_KEY,
-					themes,
-					defaultTheme,
-				}}
-			/>
-			{children}
-		</ThemeContext>
-	)
+	return <ThemeContext value={providerValue}>{children}</ThemeContext>
 }
 
 // import { useTheme } fron "path-to-context/ThemeContext"

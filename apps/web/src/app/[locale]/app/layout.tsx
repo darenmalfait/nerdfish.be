@@ -11,6 +11,7 @@ import { getMessages, setRequestLocale } from '@repo/i18n/server'
 import { type WithLocale } from '@repo/i18n/types'
 
 import { AppProviders } from '~/providers/app-providers'
+import { ThemeScript } from '~/providers/theme-script'
 
 export async function generateStaticParams() {
 	return i18n.locales.map((locale) => ({ locale }))
@@ -31,6 +32,9 @@ export default async function DashboardLayout(props: {
 
 	return (
 		<html lang={params.locale} suppressHydrationWarning>
+			<head>
+				<ThemeScript />
+			</head>
 			<body className={fonts}>
 				<AppProviders>
 					<NextIntlClientProvider messages={messages} locale={params.locale}>
