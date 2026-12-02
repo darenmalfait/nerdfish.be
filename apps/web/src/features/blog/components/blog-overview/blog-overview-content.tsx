@@ -60,9 +60,6 @@ export function BlogOverviewContent({
 			customFilterFunction={customFilterFunction}
 			formatDate={formatDate}
 			readMoreLabel={t('readMore')}
-			readMoreAriaLabel={t('readMoreAbout', {
-				title: header?.title ?? '',
-			})}
 		>
 			{searchEnabled ? (
 				<ArticleOverviewIndexHeader

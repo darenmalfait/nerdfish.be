@@ -25,19 +25,10 @@ import {
 	ArticleCard,
 	ArticleCardContent,
 	ArticleCardDate,
+	ArticleCardDescription,
 	ArticleCardImage,
 	ArticleCardTitle,
 } from '../article-card'
-import { getCategoryBackground } from '../category-indicator'
-import {
-	HighlightCard,
-	HighlightCardCTA,
-	HighlightCardCategory,
-	HighlightCardContent,
-	HighlightCardDescription,
-	HighlightCardImage,
-	HighlightCardTitle,
-} from '../highlight-card'
 
 import {
 	ArticleOverviewProvider,
@@ -227,36 +218,46 @@ export function ArticleOverviewLoadMoreButton({
 	)
 }
 
+// Searchable overviews are index pages: their header owns the page h1, so
+// cards are h2. Elsewhere the overview sits under a section h2.
+export function getCardHeadingLevel(searchEnabled: boolean) {
+	return searchEnabled ? 'h2' : 'h3'
+}
+
 function FeaturedArticle() {
 	const {
 		state: { featuredArticle: article },
-		meta: { readMoreLabel, readMoreAriaLabel },
+		meta: { readMoreLabel, formatDate, searchEnabled },
 	} = useArticleOverview()
 
 	if (!article) return null
 
 	return (
-		<HighlightCard
-			className={cn(
-				'mb-acquaintances',
-				getCategoryBackground(article.category),
-			)}
-		>
-			<HighlightCardContent>
-				<HighlightCardCategory value={article.category} />
-				<HighlightCardTitle>{article.title}</HighlightCardTitle>
-				<HighlightCardDescription>
-					{article.description}
-				</HighlightCardDescription>
-				<HighlightCardCTA href={article.href} aria-label={readMoreAriaLabel}>
-					{readMoreLabel}
-				</HighlightCardCTA>
-			</HighlightCardContent>
-			<HighlightCardImage
+		<ArticleCard href={article.href} className="mb-acquaintances">
+			<ArticleCardImage
+				alt=""
 				src={article.image?.src}
-				alt={article.image?.alt ?? article.title}
+				readMoreLabel={readMoreLabel}
+				base64Placeholder={article.base64Placeholder}
+				className="aspect-video md:aspect-21/9"
 			/>
-		</HighlightCard>
+			<ArticleCardContent>
+				{article.date && formatDate ? (
+					<ArticleCardDate>
+						<time dateTime={article.date}>{formatDate(article.date)}</time>
+					</ArticleCardDate>
+				) : null}
+				<ArticleCardTitle
+					as={getCardHeadingLevel(searchEnabled)}
+					className="line-clamp-none max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-4xl"
+				>
+					{article.title}
+				</ArticleCardTitle>
+				<ArticleCardDescription className="mt-friends max-w-2xl text-lg">
+					{article.description}
+				</ArticleCardDescription>
+			</ArticleCardContent>
+		</ArticleCard>
 	)
 }
 
@@ -290,7 +291,7 @@ export function ArticleOverviewContentGrid({
 export function ArticleOverviewArticleCards() {
 	const {
 		state: { visibleArticles },
-		meta: { readMoreLabel, formatDate },
+		meta: { readMoreLabel, formatDate, searchEnabled },
 	} = useArticleOverview()
 
 	return visibleArticles.map((article) => (
@@ -308,7 +309,9 @@ export function ArticleOverviewArticleCards() {
 							<time dateTime={article.date}>{formatDate(article.date)}</time>
 						</ArticleCardDate>
 					) : null}
-					<ArticleCardTitle>{article.title}</ArticleCardTitle>
+					<ArticleCardTitle as={getCardHeadingLevel(searchEnabled)}>
+						{article.title}
+					</ArticleCardTitle>
 				</ArticleCardContent>
 			</ArticleCard>
 		</li>

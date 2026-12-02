@@ -131,7 +131,6 @@
 			"filterByTopic": "Filter blog posts by topic",
 			"loadMore": "Load more",
 			"readMore": "Read blog post",
-			"readMoreAbout": "Read blog: {title}",
 			"search": "Search blog articles",
 			"seeAll": "See all blog posts"
 		},
@@ -862,7 +861,6 @@
 			"filterByTopic": "Filter knowledge base by topic",
 			"loadMore": "Load more articles",
 			"readMore": "Read article",
-			"readMoreAbout": "Read more about {title}",
 			"search": "Search knowledge base",
 			"seeAll": "See knowledge base"
 		},
@@ -889,7 +887,6 @@
 			"filterByTopic": "Filter projects by topic",
 			"loadMore": "Load more",
 			"readMore": "Explore project",
-			"readMoreAbout": "Read more about {title}",
 			"search": "Search projects",
 			"seeAll": "See all projects"
 		},

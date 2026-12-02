@@ -34,7 +34,6 @@ interface ArticleOverviewContextProps {
 		searchEnabled: boolean
 		featuredArticleEnabled: boolean
 		readMoreLabel: string
-		readMoreAriaLabel: string
 		formatDate?: (date: string) => string
 	}
 }
@@ -64,7 +63,6 @@ export interface ArticleOverviewProviderProps {
 	featuredArticleEnabled?: boolean
 	customFilterFunction?: (articles: Article[], filter: string) => Article[]
 	readMoreLabel?: string
-	readMoreAriaLabel?: string
 	formatDate?: (date: string) => string
 }
 
@@ -86,7 +84,6 @@ function useArticleOverviewValue({
 	featuredArticleEnabled = false,
 	customFilterFunction,
 	readMoreLabel = 'Read more',
-	readMoreAriaLabel = 'Read more about',
 	formatDate,
 	searchEnabled,
 	filter,
@@ -128,7 +125,6 @@ function useArticleOverviewValue({
 				searchEnabled,
 				featuredArticleEnabled,
 				readMoreLabel,
-				readMoreAriaLabel,
 				formatDate,
 			},
 		}
@@ -139,7 +135,6 @@ function useArticleOverviewValue({
 		filter,
 		formatDate,
 		itemsToShow,
-		readMoreAriaLabel,
 		readMoreLabel,
 		searchEnabled,
 		setFilter,

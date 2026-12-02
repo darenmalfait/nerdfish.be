@@ -53,6 +53,7 @@ export interface ArticleCardImageProps {
 	alt: string | null
 	readMoreLabel?: string
 	base64Placeholder?: string
+	className?: string
 }
 
 export function ArticleCardImage({
@@ -60,6 +61,7 @@ export function ArticleCardImage({
 	alt,
 	readMoreLabel,
 	base64Placeholder,
+	className,
 }: ArticleCardImageProps) {
 	const [isHovering, setIsHovering] = useState(false)
 
@@ -67,7 +69,10 @@ export function ArticleCardImage({
 		<div
 			onMouseLeave={() => setIsHovering(false)}
 			onMouseEnter={() => setIsHovering(true)}
-			className="rounded-container bg-background-muted shadow-hairline ring-ring ring-offset-background group-hover:shadow-floating relative aspect-5/3 w-full overflow-hidden ring-offset-2 transition-shadow duration-300 group-focus-visible:ring-2 motion-reduce:transition-none"
+			className={cn(
+				'rounded-container bg-background-muted shadow-hairline ring-ring ring-offset-background group-hover:shadow-floating relative aspect-5/3 w-full overflow-hidden ring-offset-2 transition-shadow duration-300 group-focus-visible:ring-2 motion-reduce:transition-none',
+				className,
+			)}
 		>
 			<div className="absolute inset-0">
 				<Skeleton className="rounded-container absolute inset-0 size-full" />
@@ -108,15 +113,18 @@ export function ArticleCardContent({
 	)
 }
 
-export type ArticleCardTitleProps = ComponentProps<'h3'>
+export interface ArticleCardTitleProps extends ComponentProps<'h3'> {
+	as?: 'h2' | 'h3'
+}
 
 export function ArticleCardTitle({
+	as: Heading = 'h3',
 	children,
 	className,
 	...props
 }: ArticleCardTitleProps) {
 	return (
-		<h3
+		<Heading
 			{...props}
 			className={cn(
 				'text-foreground line-clamp-2 text-lg leading-snug font-medium',
@@ -124,7 +132,7 @@ export function ArticleCardTitle({
 			)}
 		>
 			{children}
-		</h3>
+		</Heading>
 	)
 }
 

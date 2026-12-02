@@ -8,6 +8,7 @@ import {
 	ArticleCard,
 	ArticleCardDescription,
 	ArticleCardTitle,
+	type ArticleCardTitleProps,
 } from '@repo/design-system/components/article-card'
 import {
 	type Article,
@@ -16,6 +17,7 @@ import {
 	ArticleOverviewLoadMoreButton,
 	ArticleOverviewIndexHeader,
 	ArticlesOverviewEmptyState,
+	getCardHeadingLevel,
 	useArticleOverview,
 } from '@repo/design-system/components/article-overview'
 import {
@@ -75,19 +77,33 @@ export function ArticleCardTags({
 function WikiOverviewArticleCards() {
 	const {
 		state: { visibleArticles },
+		meta: { searchEnabled },
 	} = useArticleOverview()
 
 	return visibleArticles.map((article) => (
-		<WikiOverviewArticleCard key={article.id} article={article} />
+		<WikiOverviewArticleCard
+			key={article.id}
+			article={article}
+			headingLevel={getCardHeadingLevel(searchEnabled)}
+		/>
 	))
 }
 
-function WikiOverviewArticleCard({ article }: { article: Article }) {
+function WikiOverviewArticleCard({
+	article,
+	headingLevel,
+}: {
+	article: Article
+	headingLevel: ArticleCardTitleProps['as']
+}) {
 	return (
 		<li className="gap-best-friends mb-casual flex flex-col">
 			<ArticleCardTags tags={article.tags} />
 			<ArticleCard href={article.href} className="group/article-card">
-				<ArticleCardTitle className="group-hover/article-card:text-accent line-clamp-2 max-w-3xl transition-colors">
+				<ArticleCardTitle
+					as={headingLevel}
+					className="group-hover/article-card:text-accent line-clamp-2 max-w-3xl transition-colors"
+				>
 					{article.title}
 				</ArticleCardTitle>
 				<ArticleCardDescription className="line-clamp-3 max-w-3xl">
@@ -131,9 +147,6 @@ export function WikiOverviewContent({
 			featuredArticleEnabled={featuredEnabled}
 			customFilterFunction={customFilterFunction}
 			readMoreLabel={t('readMore')}
-			readMoreAriaLabel={t('readMoreAbout', {
-				title: header?.title ?? '',
-			})}
 		>
 			{searchEnabled ? (
 				<ArticleOverviewIndexHeader
