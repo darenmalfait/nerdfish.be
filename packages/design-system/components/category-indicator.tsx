@@ -16,17 +16,17 @@ const CATEGORY_COLOR_MAP: Record<string, CategoryColors> = {
 		ring: 'group-hover:ring-current',
 	},
 	wiki: {
-		background: 'bg-warning-background',
+		background: 'bg-warning-container',
 		foreground: 'text-blog-wiki',
 		ring: 'group-hover:ring-current',
 	},
 	technical: {
-		background: 'bg-success-background',
+		background: 'bg-success-container',
 		foreground: 'text-blog-technical',
 		ring: 'group-hover:ring-current',
 	},
 	coaching: {
-		background: 'bg-destructive-background',
+		background: 'bg-destructive-container',
 		foreground: 'text-blog-coaching',
 		ring: 'group-hover:ring-current',
 	},
@@ -36,29 +36,29 @@ const CATEGORY_COLOR_MAP: Record<string, CategoryColors> = {
 		ring: 'group-hover:ring-current',
 	},
 	blog: {
-		background: 'bg-info-background',
+		background: 'bg-info-container',
 		foreground: 'text-blog',
 		ring: 'group-hover:ring-current',
 	},
 
 	// Work
 	webdesign: {
-		background: 'bg-destructive-background',
+		background: 'bg-destructive-container',
 		foreground: 'text-work-webdesign',
 		ring: 'group-hover:ring-current',
 	},
 	branding: {
-		background: 'bg-success-background',
+		background: 'bg-success-container',
 		foreground: 'text-work-branding',
 		ring: 'group-hover:ring-current',
 	},
 	print: {
-		background: 'bg-info-background',
+		background: 'bg-info-container',
 		foreground: 'text-work-print',
 		ring: 'group-hover:ring-current',
 	},
 	product: {
-		background: 'bg-warning-background',
+		background: 'bg-warning-container',
 		foreground: 'text-work',
 		ring: 'group-hover:ring-current',
 	},

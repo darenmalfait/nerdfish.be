@@ -124,7 +124,7 @@ export function PriceCardDescription({
 			className={cn(
 				'text-foreground-muted text-lg',
 				{
-					'text-foreground-inverted/80': isPopular,
+					'text-on-inverse/80': isPopular,
 				},
 				className,
 			)}
@@ -202,7 +202,7 @@ export function PriceCard({
 			<Card
 				className={cn(
 					{
-						'bg-background-inverted text-foreground-inverted': isPopular,
+						'bg-inverse text-on-inverse': isPopular,
 						'bg-background-muted': !isPopular,
 					},
 					className,

@@ -40,7 +40,7 @@ export function ReadingProgress({ offset = 0, title }: ReadingProgressProps) {
 		<div aria-hidden className="fixed inset-x-0 bottom-8 z-40 container">
 			<div
 				className={cn(
-					'gap-best-friends rounded-container bg-popover p-best-friends mx-auto flex w-fit max-w-full items-center text-sm font-bold md:text-base',
+					'gap-best-friends rounded-container bg-surface p-best-friends mx-auto flex w-fit max-w-full items-center text-sm font-bold md:text-base',
 					'before:empty-content before:rounded-container before:absolute before:inset-0',
 				)}
 			>

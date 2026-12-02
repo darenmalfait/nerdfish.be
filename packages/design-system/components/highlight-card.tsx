@@ -28,7 +28,7 @@ export function HighlightCardImage({
 		<div
 			{...props}
 			className={cn(
-				'mt-casual pointer-events-none relative col-span-full aspect-3/4 w-full overflow-hidden rounded-[calc(var(--radius-container)-var(--spacing-best-friends))] lg:col-span-4 lg:col-start-9 lg:mt-0 lg:h-full lg:w-auto',
+				'mt-casual rounded-inner pointer-events-none relative col-span-full aspect-3/4 w-full overflow-hidden lg:col-span-4 lg:col-start-9 lg:mt-0 lg:h-full lg:w-auto',
 				className,
 			)}
 		>
@@ -223,7 +223,7 @@ export function HighlightCard({
 			{...props}
 		>
 			<div className="rounded-container block no-underline lg:bg-transparent">
-				<div className="rounded-container p-friends relative grid w-full grid-cols-4 items-center md:grid-cols-8 lg:grid-cols-12">
+				<div className="rounded-container p-friends nest-radius-container nest-inset-best-friends relative grid w-full grid-cols-4 items-center md:grid-cols-8 lg:grid-cols-12">
 					{children}
 				</div>
 			</div>

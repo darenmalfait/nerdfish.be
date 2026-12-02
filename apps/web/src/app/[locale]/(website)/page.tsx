@@ -219,7 +219,7 @@ export default async function HomePage(props: PageProps) {
 				<HomeBlogSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<InViewBackground className="bg-info-background-muted">
+				<InViewBackground className="bg-info-container/50">
 					<Section>
 						<Testimonials />
 					</Section>

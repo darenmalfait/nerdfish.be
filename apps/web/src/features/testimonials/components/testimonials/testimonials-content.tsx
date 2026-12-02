@@ -37,12 +37,12 @@ function TestimonialActions({
 	if (!onNext || !onPrevious) return null
 
 	return (
-		<div className="gap-friends rounded-base p-friends md:hover:bg-background-inverted group flex transition duration-300 hover:scale-110">
+		<div className="gap-friends rounded-base p-friends md:hover:bg-inverse group flex transition duration-300 hover:scale-110">
 			<button
 				type="button"
 				aria-label="Previous testimonial"
 				onClick={onPrevious}
-				className="active:-translate-x-bff rounded-base focus-visible:outline-active group-hover:text-foreground-inverted transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!"
+				className="active:-translate-x-bff rounded-base focus-visible:outline-active group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!"
 			>
 				<ArrowLeftIcon className="size-8" />
 			</button>
@@ -50,7 +50,7 @@ function TestimonialActions({
 				type="button"
 				aria-label="Next testimonial"
 				onClick={onNext}
-				className="rounded-base focus-visible:outline-active active:translate-x-bff group-hover:text-foreground-inverted transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!"
+				className="rounded-base focus-visible:outline-active active:translate-x-bff group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!"
 			>
 				<ArrowRightIcon className="size-8" />
 			</button>

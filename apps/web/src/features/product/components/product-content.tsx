@@ -118,18 +118,18 @@ export function ProductContent({
 						</CarouselContent>
 						<div className="container">
 							<div className="flex w-auto items-center justify-end">
-								<div className="gap-friends rounded-base p-friends md:hover:bg-background-inverted group flex transition duration-300 hover:scale-110">
+								<div className="gap-friends rounded-base p-friends md:hover:bg-inverse group flex transition duration-300 hover:scale-110">
 									<CarouselPrevious
 										variant="link"
 										className={cn(
-											'active:-translate-x-bff rounded-base focus-visible:outline-active group-hover:text-foreground-inverted! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!',
+											'active:-translate-x-bff rounded-base focus-visible:outline-active group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!',
 											'[&_svg]:size-8!',
 										)}
 									/>
 									<CarouselNext
 										variant="link"
 										className={cn(
-											'rounded-base focus-visible:outline-active active:translate-x-bff group-hover:text-foreground-inverted! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!',
+											'rounded-base focus-visible:outline-active active:translate-x-bff group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100!',
 											'[&_svg]:size-8!',
 										)}
 									/>

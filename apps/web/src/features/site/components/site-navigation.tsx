@@ -73,7 +73,7 @@ const getMainItemClassName = cva(
 	{
 		variants: {
 			variant: {
-				active: '!bg-transparent !text-foreground-inverted',
+				active: '!bg-transparent !text-on-inverse',
 				default: 'text-foreground',
 			},
 		},

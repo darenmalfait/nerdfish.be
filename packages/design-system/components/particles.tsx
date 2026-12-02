@@ -15,7 +15,7 @@ export function Particles() {
 			{PARTICLES.map((particle) => (
 				<motion.div
 					key={`${particle.left}-${particle.top}`}
-					className="bg-background-inverted/60 absolute h-1 w-1 rounded-full"
+					className="bg-inverse/60 absolute h-1 w-1 rounded-full"
 					style={{
 						left: `${particle.left}%`,
 						top: `${particle.top}%`,

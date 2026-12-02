@@ -57,7 +57,7 @@ export function AppSidebar({ children }: AppSidebarProps) {
 
 	return (
 		<>
-			<Sidebar variant="inset" className="bg-background-muted print:hidden">
+			<Sidebar variant="inset" className="print:hidden">
 				<SidebarHeader className="bg-background-muted justify-start">
 					<Button
 						render={

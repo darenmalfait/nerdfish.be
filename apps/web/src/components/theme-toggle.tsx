@@ -38,7 +38,7 @@ function ThemeToggleItem({
 			variant={isActive ? 'default' : 'ghost'}
 			className={cn(
 				{
-					'rounded-[calc(var(--radius-base)-theme(padding.bff))]!': !!border,
+					'rounded-inner!': !!border,
 					'opacity-60 hover:opacity-100': !isActive,
 				},
 				className,
@@ -54,7 +54,7 @@ const themeToggleVariants = cva(
 	{
 		variants: {
 			border: {
-				true: 'border p-bff',
+				true: 'border p-bff nest-radius-base nest-inset-bff',
 				false: 'border-none',
 			},
 		},
