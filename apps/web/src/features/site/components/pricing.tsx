@@ -1,7 +1,5 @@
 'use client'
 
-import type * as React from 'react'
-
 import {
 	PriceCard,
 	PriceCardAction,
@@ -9,7 +7,6 @@ import {
 	PriceCardFeature,
 	PriceCardFeatures,
 	PriceCardHeader,
-	type PriceCardProps,
 	PriceCardTitle,
 } from '@repo/design-system/components/price-card'
 import { useTranslations } from '@repo/i18n/client'
@@ -17,8 +14,11 @@ import { cn } from '@repo/lib/utils/class'
 
 import { Link } from '~/components/link'
 
-interface Price extends PriceCardProps {
+interface Price {
+	title: string
 	description: string
+	price?: string
+	isPopular?: boolean
 	features?: string[]
 	href?: string
 	buttonText?: string
@@ -37,15 +37,15 @@ export function Pricing(props: PricingProps) {
 	return (
 		<>
 			<div
-				className={cn('grid grid-cols-1 gap-4 md:grid-cols-2', {
+				className={cn('gap-casual grid grid-cols-1 md:grid-cols-2', {
 					'lg:grid-cols-3': plans.length > 2,
 				})}
 			>
 				{plans.map((item) => (
 					<PriceCard
-						isPopular={item.isPopular ?? false}
 						key={item.title}
-						price={item.price ?? undefined}
+						variant={item.isPopular ? 'featured' : 'default'}
+						price={item.price}
 					>
 						<PriceCardHeader>
 							<PriceCardTitle>{item.title}</PriceCardTitle>
@@ -56,13 +56,15 @@ export function Pricing(props: PricingProps) {
 								<PriceCardFeature key={feature}>{feature}</PriceCardFeature>
 							))}
 						</PriceCardFeatures>
-						<PriceCardAction as={Link} href={item.href ?? ''}>
-							{item.buttonText}
-						</PriceCardAction>
+						{item.href ? (
+							<PriceCardAction as={Link} href={item.href}>
+								{item.buttonText}
+							</PriceCardAction>
+						) : null}
 					</PriceCard>
 				))}
 			</div>
-			<p className="mt-friends text-foreground-muted text-center text-sm">
+			<p className="mt-casual text-foreground-muted text-center text-sm">
 				{t('vat')}
 			</p>
 		</>

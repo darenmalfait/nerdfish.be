@@ -8,22 +8,15 @@ import {
 	useMemo,
 } from 'react'
 import { Button } from '@nerdfish/react/button'
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle,
-} from '@nerdfish/react/card'
-import { Separator } from '@nerdfish/react/separator'
 import { CheckIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { cn } from '@repo/lib/utils/class'
 
+export type PriceCardVariant = 'default' | 'featured'
+
 interface PriceCardContextProps {
-	isPopular?: boolean
+	variant: PriceCardVariant
 	price?: string
 }
 
@@ -34,7 +27,7 @@ function usePriceCard(): PriceCardContextProps {
 	const context = use(PriceCardContext)
 
 	if (!context) {
-		throw new Error('You should use usePriceCard within an PriceCardContext')
+		throw new Error('PriceCard parts must be rendered inside <PriceCard>')
 	}
 
 	return context
@@ -47,47 +40,73 @@ export function PriceCardHeader({
 	className,
 	...props
 }: PriceCardHeaderProps) {
-	const { isPopular } = usePriceCard()
 	return (
-		<CardHeader className={cn('bg-transparent', className)} {...props}>
+		<div className={cn('gap-best-friends flex flex-col', className)} {...props}>
 			{children}
-			<Separator
-				className={cn('my-best-friends', {
-					'bg-background/20': isPopular,
-				})}
-			/>
-		</CardHeader>
+		</div>
 	)
 }
 
-export type PriceCardTitleProps = ComponentProps<typeof CardTitle>
+export type PriceCardTitleProps = ComponentProps<'h3'>
 
-export function PriceCardTitle({ children, ...props }: PriceCardTitleProps) {
+export function PriceCardTitle({
+	children,
+	className,
+	...props
+}: PriceCardTitleProps) {
 	if (!children) return null
 
-	return <CardTitle {...props}>{children}</CardTitle>
+	return (
+		<h3
+			className={cn(
+				'text-2xl font-semibold tracking-tight lg:text-3xl',
+				className,
+			)}
+			{...props}
+		>
+			{children}
+		</h3>
+	)
 }
 
-export type PriceCardFeaturesProps = ComponentProps<typeof CardContent>
+export type PriceCardDescriptionProps = ComponentProps<'p'>
+
+export function PriceCardDescription({
+	children,
+	className,
+	...props
+}: PriceCardDescriptionProps) {
+	const { variant } = usePriceCard()
+	if (!children) return null
+
+	return (
+		<p
+			className={cn(
+				'leading-relaxed text-pretty',
+				variant === 'featured' ? 'text-on-inverse/70' : 'text-foreground-muted',
+				className,
+			)}
+			{...props}
+		>
+			{children}
+		</p>
+	)
+}
+
+export type PriceCardFeaturesProps = ComponentProps<'ul'>
 
 export function PriceCardFeatures({
 	children,
 	className,
 	...props
 }: PriceCardFeaturesProps) {
-	const { isPopular } = usePriceCard()
 	return (
-		<CardContent
-			className={cn(
-				{
-					'dark:light dark': isPopular,
-				},
-				className,
-			)}
+		<ul
+			className={cn('gap-best-friends mt-friends flex flex-col', className)}
 			{...props}
 		>
-			<ul>{children}</ul>
-		</CardContent>
+			{children}
+		</ul>
 	)
 }
 
@@ -100,55 +119,28 @@ export function PriceCardFeature({
 }: PriceCardFeatureProps) {
 	return (
 		<li
-			className={cn('gap-best-friends flex items-center', className)}
+			className={cn('gap-best-friends flex items-start', className)}
 			{...props}
 		>
-			<CheckIcon className="text-success-foreground size-3" />
-			<span className="font-medium">{children}</span>
+			<CheckIcon aria-hidden className="text-success mt-1 size-4 shrink-0" />
+			<span>{children}</span>
 		</li>
-	)
-}
-
-export type PriceCardDescriptionProps = ComponentProps<typeof CardDescription>
-
-export function PriceCardDescription({
-	children,
-	className,
-	...props
-}: PriceCardDescriptionProps) {
-	const { isPopular } = usePriceCard()
-	if (!children) return null
-
-	return (
-		<CardDescription
-			className={cn(
-				'text-foreground-muted text-lg',
-				{
-					'text-on-inverse/80': isPopular,
-				},
-				className,
-			)}
-			{...props}
-		>
-			{children}
-		</CardDescription>
 	)
 }
 
 export type PriceCardPriceProps = ComponentProps<'p'>
 
-export function PriceCardPrice({
-	children,
-	className,
-	...props
-}: PriceCardPriceProps) {
+export function PriceCardPrice({ className, ...props }: PriceCardPriceProps) {
 	const { price } = usePriceCard()
 
 	if (!price) return null
 
 	return (
-		<p className={cn('p-friends', className)} {...props}>
-			<span className="inline text-4xl leading-7 font-semibold">{price}</span>
+		<p
+			className={cn('text-4xl font-semibold tracking-tight', className)}
+			{...props}
+		>
+			{price}
 		</p>
 	)
 }
@@ -163,54 +155,54 @@ export function PriceCardAction({
 	as,
 	...props
 }: PriceCardActionProps) {
-	const { isPopular } = usePriceCard()
+	const { variant } = usePriceCard()
 
 	const LinkElement = as ?? Link
 
 	return (
-		<CardFooter className="mt-casual flex-1 items-end">
+		<div className="pt-casual mt-auto">
 			<Button
 				size="lg"
-				className="w-full"
-				variant={isPopular ? 'accent' : 'default'}
+				className="rounded-full"
+				variant={variant === 'featured' ? 'floating' : 'default'}
 				render={
 					<LinkElement href={href} {...props}>
 						{children}
 					</LinkElement>
 				}
 			/>
-		</CardFooter>
+		</div>
 	)
 }
 
-export interface PriceCardProps extends ComponentProps<typeof Card> {
-	isPopular?: boolean
+export interface PriceCardProps extends ComponentProps<'div'> {
+	variant?: PriceCardVariant
 	price?: string
 }
 
 export function PriceCard({
 	children,
-	isPopular,
+	variant = 'default',
 	price,
 	className,
 	...props
 }: PriceCardProps) {
 	return (
 		<PriceCardContext
-			value={useMemo(() => ({ isPopular, price }), [isPopular, price])}
+			value={useMemo(() => ({ variant, price }), [variant, price])}
 		>
-			<Card
+			<div
 				className={cn(
-					{
-						'bg-inverse text-on-inverse': isPopular,
-						'bg-background-muted': !isPopular,
-					},
+					'rounded-container p-proximity-2 flex h-full flex-col',
+					variant === 'featured'
+						? 'bg-inverse text-on-inverse shadow-floating'
+						: 'bg-background-muted text-foreground',
 					className,
 				)}
 				{...props}
 			>
 				{children}
-			</Card>
+			</div>
 		</PriceCardContext>
 	)
 }

@@ -169,6 +169,7 @@ async function UxUiDesignPricingSection() {
 					},
 					{
 						title: t('pricing.items.1.title'),
+						isPopular: true,
 						description: t('pricing.items.1.description'),
 						price: 'TBD',
 						features: [
