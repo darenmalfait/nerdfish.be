@@ -1,27 +1,27 @@
-import { type ComponentProps, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@nerdfish/react/avatar'
 import { Button } from '@nerdfish/react/button'
 import { Skeleton } from '@nerdfish/react/skeleton'
 import { type Product } from 'content-collections'
-import { GlobeIcon } from 'lucide-react'
-import Image from 'next/image'
-import Link from 'next/link'
+import { ArrowUpRightIcon } from 'lucide-react'
 
-import {
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
-} from '@repo/design-system/components/carousel'
 import { Section } from '@repo/design-system/components/section'
 import { GithubIcon } from '@repo/design-system/icons'
-import { cn } from '@repo/lib/utils/class'
 
+import {
+	ArticleBody,
+	ArticleBreadcrumb,
+	ArticleDescription,
+	ArticleHeader,
+	ArticleMeta,
+	ArticleTitle,
+} from '~/components/article'
 import { Body } from '~/components/body'
+import { ImageGrid } from '~/components/image-grid'
+import { Link } from '~/components/link'
 
 type ProductContentLabels = {
-	about: string
+	breadcrumb: string
 	open: string
 	source: string
 }
@@ -32,21 +32,17 @@ function ProductLinkButton({
 	children,
 }: {
 	href?: string
-	variant?: ComponentProps<typeof Button>['variant']
+	variant?: 'default' | 'secondary'
 	children: ReactNode
 }) {
 	if (!href) return null
 
 	return (
 		<Button
+			size="sm"
 			variant={variant}
-			size="lg"
-			render={
-				<Link target="_blank" href={href}>
-					{children}
-				</Link>
-			}
-			className="gap-best-friends flex w-full"
+			className="group gap-best-friends rounded-full"
+			render={<Link href={href}>{children}</Link>}
 		/>
 	)
 }
@@ -58,87 +54,50 @@ export function ProductContent({
 	product: Product
 	labels: ProductContentLabels
 }) {
+	const { title, description, icon, url, sourceUrl, body, images } = product
+
 	return (
-		<>
-			<Section className="mx-auto max-w-4xl">
-				<div className="gap-x-friends mb-acquaintances flex w-full items-center">
-					<Avatar className="text-foreground rounded-subtle size-20 overflow-hidden">
-						<AvatarImage
-							src={product.icon.src}
-							className="object-cover"
-							alt={product.icon.alt}
-						/>
+		<article>
+			<Section>
+				<ArticleHeader>
+					<ArticleBreadcrumb
+						parent={{ href: '/work', label: labels.breadcrumb }}
+						current={title}
+					/>
+					<Avatar className="mb-casual rounded-base shadow-raised size-16 overflow-hidden">
+						{/* Decorative: the title below already names the product */}
+						<AvatarImage src={icon.src} alt="" className="object-cover" />
 						<AvatarFallback>
 							<Skeleton className="size-full" />
 						</AvatarFallback>
 					</Avatar>
-					<div className="min-w-0">
-						<h2 className="typography-heading">{product.title}</h2>
-						<p>{product.description}</p>
-					</div>
-				</div>
-				<div className="gap-casual flex flex-col justify-between md:flex-row">
-					<div className="shrink grow-2 basis-0">
-						<h2 className="typography-heading-sm mb-casual">{labels.about}</h2>
-						<div className="typography mx-auto max-w-4xl">
-							<Body content={product.body} />
-						</div>
-					</div>
-					<div className="flex-1 items-stretch">
-						<div className="gap-best-friends flex flex-col">
-							<ProductLinkButton href={product.url}>
-								<GlobeIcon className="size-4" />
+					<ArticleTitle>{title}</ArticleTitle>
+					<ArticleDescription>{description}</ArticleDescription>
+					{url || sourceUrl ? (
+						<ArticleMeta>
+							<ProductLinkButton href={url}>
 								{labels.open}
+								<ArrowUpRightIcon className="group-hover:translate-x-bff group-hover:-translate-y-bff size-4 transition-transform motion-reduce:transition-none" />
 							</ProductLinkButton>
-							<ProductLinkButton href={product.sourceUrl} variant="secondary">
+							<ProductLinkButton href={sourceUrl} variant="secondary">
 								<GithubIcon className="size-4" />
 								{labels.source}
 							</ProductLinkButton>
-						</div>
-					</div>
-				</div>
+						</ArticleMeta>
+					) : null}
+				</ArticleHeader>
+
+				<ArticleBody>
+					<Body content={body} />
+				</ArticleBody>
+
+				{images?.length ? (
+					<ImageGrid
+						className="mt-acquaintances"
+						items={images.map((image) => ({ image }))}
+					/>
+				) : null}
 			</Section>
-			{product.images?.length ? (
-				<Section className="max-w-none px-0">
-					<Carousel opts={{ loop: true, align: 'center' }}>
-						<CarouselContent className="p-bff">
-							{product.images.map((image, index) => (
-								<CarouselItem index={index} key={image.src}>
-									<div className="border-border/20 rounded-base relative aspect-3/4 w-full overflow-hidden border shadow-md">
-										<Image
-											src={image.src}
-											alt={image.alt}
-											className="absolute inset-0 size-full object-cover"
-											width={500}
-											height={500}
-										/>
-									</div>
-								</CarouselItem>
-							))}
-						</CarouselContent>
-						<div className="container">
-							<div className="flex w-auto items-center justify-end">
-								<div className="gap-friends rounded-base p-friends md:hover:bg-inverse group flex transition duration-300 hover:scale-110">
-									<CarouselPrevious
-										variant="link"
-										className={cn(
-											'active:-translate-x-bff rounded-base focus-visible:ring-ring group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2',
-											'[&_svg]:size-8!',
-										)}
-									/>
-									<CarouselNext
-										variant="link"
-										className={cn(
-											'rounded-base focus-visible:ring-ring active:translate-x-bff group-hover:text-on-inverse! transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2',
-											'[&_svg]:size-8!',
-										)}
-									/>
-								</div>
-							</div>
-						</div>
-					</Carousel>
-				</Section>
-			) : null}
-		</>
+		</article>
 	)
 }

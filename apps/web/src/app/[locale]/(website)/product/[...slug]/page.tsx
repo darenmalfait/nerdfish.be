@@ -61,16 +61,17 @@ export async function generateMetadata(
 export default async function ProductDetailPage(props: PageProps) {
 	const { slug, locale } = await props.params
 
-	const [{ product }, t] = await Promise.all([
+	const [{ product }, t, tNavigation] = await Promise.all([
 		getPageData(slug.join('/'), locale),
 		getTranslations('product.content'),
+		getTranslations('global.navigation.main'),
 	])
 
 	return (
 		<ProductContent
 			product={product}
 			labels={{
-				about: t('about'),
+				breadcrumb: tNavigation('work.label'),
 				open: t('open'),
 				source: t('source'),
 			}}
