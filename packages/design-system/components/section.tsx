@@ -87,13 +87,13 @@ export function SectionHeaderLabel({
 
 	return (
 		<div
-			className={cn('border-border mb-casual flex border-b', className)}
+			className={cn(
+				'typography-body-small text-foreground-muted mb-best-friends font-medium tracking-wide uppercase',
+				className,
+			)}
 			{...props}
 		>
-			<span className="border-border gap-best-friends px-best-friends py-bff text-foreground flex items-center border border-b-0 font-mono text-xs tracking-wide uppercase">
-				<span aria-hidden className="bg-accent size-1.5 rounded-full" />
-				{children}
-			</span>
+			{children}
 		</div>
 	)
 }
