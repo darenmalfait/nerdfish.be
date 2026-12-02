@@ -213,13 +213,7 @@ export default async function HomePage(props: PageProps) {
 				<HomeFeaturesSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<HomeCtaSection />
-			</Suspense>
-			<Suspense fallback={null}>
 				<HomeHighlightsSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<HomeBlogSection />
 			</Suspense>
 			<Suspense fallback={null}>
 				<Section>
@@ -227,7 +221,13 @@ export default async function HomePage(props: PageProps) {
 				</Section>
 			</Suspense>
 			<Suspense fallback={null}>
+				<HomeBlogSection />
+			</Suspense>
+			<Suspense fallback={null}>
 				<HomeCaseStudySection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<HomeCtaSection />
 			</Suspense>
 		</>
 	)
