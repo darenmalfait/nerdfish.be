@@ -222,8 +222,6 @@
 				"title": "Let's work together"
 			},
 			"content": {
-				"body": "Email, call, or visit. Details below.",
-				"title": "Direct",
 				"vat": "VAT"
 			},
 			"copyEmailButton": {
@@ -234,6 +232,9 @@
 				"openFormLabel": "Write to me",
 				"subtitle": "Fill this in. I'll get back to you.",
 				"title": "Tell me about your project"
+			},
+			"image": {
+				"alt": "Portrait of Daren Malfait"
 			},
 			"title": "Contact"
 		},

@@ -222,8 +222,6 @@
 				"title": "Laten we samenwerken"
 			},
 			"content": {
-				"body": "Mail, bel, of kom langs. Gegevens hieronder.",
-				"title": "Direct",
 				"vat": "BTW"
 			},
 			"copyEmailButton": {
@@ -234,6 +232,9 @@
 				"openFormLabel": "Schrijf me",
 				"subtitle": "Vul dit in. Ik neem contact op.",
 				"title": "Vertel me over jouw project"
+			},
+			"image": {
+				"alt": "Portret van Daren Malfait"
 			},
 			"title": "Contact"
 		},

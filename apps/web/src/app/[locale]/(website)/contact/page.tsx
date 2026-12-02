@@ -1,23 +1,24 @@
 import { Suspense } from 'react'
+import { Building2Icon, ReceiptIcon } from 'lucide-react'
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
-import { Section } from '@repo/design-system/components/section'
+import {
+	Section,
+	SectionHeader,
+	SectionHeaderLabel,
+	SectionHeaderSubtitle,
+	SectionHeaderTitle,
+} from '@repo/design-system/components/section'
 import { companyInfo } from '@repo/global-settings/company-info'
 import { getTranslations } from '@repo/i18n/server'
 import { type WithLocale } from '@repo/i18n/types'
 import { pageParams } from '@repo/og-utils/zod-params'
 import { createMetadata } from '@repo/seo/metadata'
 
-import { Link } from '~/components/link'
 import { ContactCopyEmailButton } from '~/features/contact/components/contact-copy-email-button'
 import { ContactFormViaButton } from '~/features/contact/components/contact-form-drawer'
-import {
-	Hero,
-	HeroContent,
-	HeroSubtitle,
-	HeroTitle,
-} from '~/features/site/components/hero'
+import { SplitImage } from '~/features/site/components/split'
 
 type PageProps = {
 	params: Promise<WithLocale>
@@ -50,39 +51,41 @@ async function ContactHero() {
 	const t = await getTranslations('contact.page')
 
 	return (
-		<Hero>
-			<h1 className="sr-only">{t('title')}</h1>
-			<HeroContent>
-				<HeroTitle title={t('contact.title')} />
-				<HeroSubtitle>{t('contact.subtitle')}</HeroSubtitle>
-				<div className="md:item-center gap-friends flex flex-col items-center justify-center md:flex-row md:items-start md:justify-start">
-					<ContactFormViaButton />
-					<ContactCopyEmailButton />
-				</div>
-			</HeroContent>
-		</Hero>
-	)
-}
-
-async function ContactContentSection() {
-	const t = await getTranslations('contact.page')
-
-	return (
 		<Section>
-			<div className="typography mx-auto max-w-3xl">
-				<h2>{t('content.title')}</h2>
-				<p>{t('content.body')}</p>
-				<div className="gap-best-friends mt-casual flex flex-col">
-					<div className="font-bold">{companyInfo.companyName}</div>
-					<div>
-						<Link href={`mailto:${companyInfo.email}`}>
-							{companyInfo.email}
-						</Link>
+			<div className="rounded-page bg-info-container shadow-floating p-casual gap-proximity-3 lg:p-acquaintances grid items-center lg:grid-cols-12">
+				<div className="lg:col-span-7">
+					<SectionHeader eager align="start" className="mb-0">
+						<SectionHeaderLabel>{t('title')}</SectionHeaderLabel>
+						<SectionHeaderTitle as="h1" className="lg:text-6xl">
+							{t('contact.title')}
+						</SectionHeaderTitle>
+						<SectionHeaderSubtitle className="text-xl lg:text-2xl">
+							{t('contact.subtitle')}
+						</SectionHeaderSubtitle>
+					</SectionHeader>
+
+					<div className="mt-proximity-2 gap-friends flex flex-col items-start md:flex-row md:items-center">
+						<ContactFormViaButton />
+						<ContactCopyEmailButton />
 					</div>
-					<div>
-						{t('content.vat')}: {companyInfo.vat}
-					</div>
+
+					<ul className="mt-casual gap-x-casual gap-y-best-friends text-foreground-muted flex flex-wrap text-sm">
+						<li className="gap-best-friends flex items-center">
+							<Building2Icon aria-hidden className="size-4" />
+							{companyInfo.companyName}
+						</li>
+						<li className="gap-best-friends flex items-center">
+							<ReceiptIcon aria-hidden className="size-4" />
+							{t('content.vat')} {companyInfo.vat}
+						</li>
+					</ul>
 				</div>
+
+				<SplitImage
+					src="/images/about/avatar.jpg"
+					alt={t('image.alt')}
+					className="bg-surface lg:col-span-5"
+				/>
 			</div>
 		</Section>
 	)
@@ -92,13 +95,8 @@ export default async function ContactPage(props: PageProps) {
 	await props.params
 
 	return (
-		<>
-			<Suspense fallback={null}>
-				<ContactHero />
-			</Suspense>
-			<Suspense fallback={null}>
-				<ContactContentSection />
-			</Suspense>
-		</>
+		<Suspense fallback={null}>
+			<ContactHero />
+		</Suspense>
 	)
 }

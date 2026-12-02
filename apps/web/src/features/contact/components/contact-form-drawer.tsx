@@ -30,7 +30,7 @@ export function ContactFormViaButton() {
 		<>
 			<MagnetButton
 				size="xl"
-				className="mt-acquaintances group flex items-center"
+				className="group flex items-center"
 				onClick={() => setContactFormOpen(true)}
 			>
 				{t('openFormLabel')}

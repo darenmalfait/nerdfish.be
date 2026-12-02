@@ -27,7 +27,7 @@ export function ContactCopyEmailButton() {
 							size="xl"
 							variant="ghost"
 							className={cn(
-								'mt-acquaintances group flex items-center',
+								'group flex items-center',
 								copiedText && 'text-success',
 							)}
 							onClick={() => handleCopy(companyInfo.email, 3000)}
