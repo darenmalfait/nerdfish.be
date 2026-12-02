@@ -14,6 +14,7 @@ import { type WithLocale } from '@repo/i18n/types'
 import { pageParams } from '@repo/og-utils/zod-params'
 import { createMetadata } from '@repo/seo/metadata'
 
+import { ExpertiseTabs } from '~/features/site/components/expertise-tabs'
 import { Features } from '~/features/site/components/features'
 import {
 	Hero,
@@ -58,6 +59,7 @@ async function BrandingHero() {
 				<HeroTitle title={t('hero.title')} />
 				<HeroSubtitle>{t('hero.subtitle')}</HeroSubtitle>
 			</HeroContent>
+			<ExpertiseTabs current="/expertise/branding" />
 		</Hero>
 	)
 }

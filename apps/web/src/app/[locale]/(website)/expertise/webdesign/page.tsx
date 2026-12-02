@@ -17,6 +17,7 @@ import { createMetadata } from '@repo/seo/metadata'
 
 import { BlogOverview } from '~/features/blog/components/blog-overview'
 import { Cta } from '~/features/site/components/cta'
+import { ExpertiseTabs } from '~/features/site/components/expertise-tabs'
 import { Faq, FaqItem } from '~/features/site/components/faq'
 import { Features } from '~/features/site/components/features'
 import {
@@ -66,6 +67,7 @@ async function WebDesignHero() {
 				<HeroTitle title={t('hero.title')} />
 				<HeroSubtitle>{t('hero.subtitle')}</HeroSubtitle>
 			</HeroContent>
+			<ExpertiseTabs current="/expertise/webdesign" />
 		</Hero>
 	)
 }
