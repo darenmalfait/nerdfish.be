@@ -1,6 +1,7 @@
 import { type ComponentProps } from 'react'
 
 import { type Article } from '@repo/design-system/components/article-overview'
+import { getCategoryBackground } from '@repo/design-system/components/category-indicator'
 import {
 	HighlightCard,
 	HighlightCardCTA,
@@ -23,15 +24,15 @@ export async function Highlights(props: HighlightsProps) {
 	const t = await getTranslations('global')
 
 	return (
-		<div className="gap-acquaintances flex flex-col">
+		<div className="gap-proximity-2 flex flex-col">
 			{items.map((item) => {
-				const { title, category, description, image, href } = item
+				const { id, title, category, description, image, href } = item
 
 				return (
 					<HighlightCard
 						key={title}
-						title={title}
-						className="bg-background-muted"
+						// Expertise items share one category label, so tint by topic id instead
+						className={getCategoryBackground(id)}
 					>
 						<HighlightCardContent>
 							<HighlightCardCategory value={category} />
@@ -40,7 +41,6 @@ export async function Highlights(props: HighlightsProps) {
 							{href ? (
 								<HighlightCardCTA
 									as={Link}
-									category={category}
 									href={href}
 									aria-label={t('readMoreAbout', { topic: title })}
 								>

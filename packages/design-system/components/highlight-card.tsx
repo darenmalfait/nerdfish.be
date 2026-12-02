@@ -1,7 +1,6 @@
 'use client'
 
 import { type ElementType, type ReactNode, type ComponentProps } from 'react'
-import { Badge } from '@nerdfish/react/badge'
 import { Button } from '@nerdfish/react/button'
 import { ArrowRightIcon } from 'lucide-react'
 import Image from 'next/image'
@@ -28,7 +27,7 @@ export function HighlightCardImage({
 		<div
 			{...props}
 			className={cn(
-				'mt-casual rounded-inner pointer-events-none relative col-span-full aspect-3/4 w-full overflow-hidden lg:col-span-4 lg:col-start-9 lg:mt-0 lg:h-full lg:w-auto',
+				'rounded-container shadow-floating pointer-events-none relative aspect-4/3 w-full overflow-hidden lg:order-first lg:col-span-6',
 				className,
 			)}
 		>
@@ -36,8 +35,8 @@ export function HighlightCardImage({
 				<Image
 					className="absolute inset-0 size-full object-cover"
 					src={src}
-					width={550}
-					height={550}
+					width={720}
+					height={540}
 					alt={alt ?? ''}
 					placeholder={base64Placeholder ? 'blur' : undefined}
 					blurDataURL={base64Placeholder}
@@ -57,13 +56,7 @@ export function HighlightCardContent({
 	if (!children) return null
 
 	return (
-		<div
-			{...props}
-			className={cn(
-				'p-friends col-span-4 flex h-full flex-col md:col-span-6 lg:col-span-7 lg:justify-start',
-				className,
-			)}
-		>
+		<div {...props} className={cn('flex flex-col lg:col-span-6', className)}>
 			{children}
 		</div>
 	)
@@ -79,8 +72,15 @@ export function HighlightCardTitle({
 	if (!children) return null
 
 	return (
-		<h2 className={cn('typography-heading-sm mt-0', className)} {...props}>
-			<span className="leading-[1.1]">{children}</span>
+		<h2
+			// One step below SplitTitle: this heads a card in a list, not a page section
+			className={cn(
+				'text-foreground mt-0 text-3xl leading-[1.1] font-semibold tracking-tight text-balance lg:text-4xl',
+				className,
+			)}
+			{...props}
+		>
+			{children}
 		</h2>
 	)
 }
@@ -117,18 +117,14 @@ export function HighlightCardCategory({
 	if (!value) return null
 
 	return (
-		<div>
-			<Badge
-				variant="default"
-				{...props}
-				className={cn(
-					'mb-friends bg-foreground/10 px-best-friends py-best-friends text-foreground w-auto text-base',
-					className,
-				)}
-			>
-				<span className="sr-only">Category: </span>
-				{value}
-			</Badge>
+		<div
+			{...props}
+			className={cn(
+				'typography-body-small text-foreground-muted mb-best-friends leading-none font-medium tracking-wide uppercase',
+				className,
+			)}
+		>
+			{value}
 		</div>
 	)
 }
@@ -146,7 +142,7 @@ export function HighlightCardDescription({
 		<p
 			{...props}
 			className={cn(
-				'mt-casual text-foreground/80 typography-subtitle line-clamp-3',
+				'mt-friends text-foreground-muted line-clamp-3 text-base leading-relaxed lg:text-lg',
 				className,
 			)}
 		>
@@ -161,14 +157,12 @@ export interface HighlightCardCTAProps extends Omit<
 > {
 	href: string
 	children: ReactNode
-	category?: string | null
 	as?: ElementType
 }
 
 export function HighlightCardCTA({
 	href,
 	children,
-	category,
 	className,
 	as,
 	...props
@@ -179,23 +173,17 @@ export function HighlightCardCTA({
 
 	return (
 		<div
-			className={cn(
-				'mt-acquaintances flex flex-1 items-end justify-start',
-				className,
-			)}
+			className={cn('mt-proximity-2 flex items-end justify-start', className)}
 		>
 			<Button
+				variant="floating"
 				size="lg"
-				className="group"
+				className="group rounded-full"
 				render={
 					<LinkElement href={href} {...props}>
 						{children}{' '}
 						<span>
-							<ArrowRightIcon
-								className={cn(
-									'ml-best-friends group-hover:translate-x-bff size-4 transition-transform',
-								)}
-							/>
+							<ArrowRightIcon className="ml-best-friends group-hover:translate-x-bff size-4 transition-transform motion-reduce:transition-none" />
 						</span>
 					</LinkElement>
 				}
@@ -204,29 +192,22 @@ export function HighlightCardCTA({
 	)
 }
 
-export interface HighlightCardProps extends ComponentProps<'div'> {
-	title: string
-}
+export type HighlightCardProps = ComponentProps<'div'>
 
 export function HighlightCard({
 	children,
-	title,
 	className,
 	...props
 }: HighlightCardProps) {
 	return (
 		<div
 			className={cn(
-				'rounded-container bg-background-muted relative w-full max-w-full overflow-hidden',
+				'rounded-page bg-background-muted shadow-floating p-casual gap-proximity-3 lg:p-proximity-3 grid w-full max-w-full items-start lg:grid-cols-12',
 				className,
 			)}
 			{...props}
 		>
-			<div className="rounded-container block no-underline lg:bg-transparent">
-				<div className="rounded-container p-friends nest-radius-container nest-inset-best-friends relative grid w-full grid-cols-4 items-center md:grid-cols-8 lg:grid-cols-12">
-					{children}
-				</div>
-			</div>
+			{children}
 		</div>
 	)
 }

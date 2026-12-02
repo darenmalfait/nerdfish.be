@@ -29,6 +29,7 @@ import {
 	ArticleCardImage,
 	ArticleCardTitle,
 } from '../article-card'
+import { getCategoryBackground } from '../category-indicator'
 import {
 	HighlightCard,
 	HighlightCardCTA,
@@ -242,18 +243,19 @@ function FeaturedArticle() {
 	if (!article) return null
 
 	return (
-		<HighlightCard className="mb-acquaintances" title={article.title}>
+		<HighlightCard
+			className={cn(
+				'mb-acquaintances',
+				getCategoryBackground(article.category),
+			)}
+		>
 			<HighlightCardContent>
 				<HighlightCardCategory value={article.category} />
 				<HighlightCardTitle>{article.title}</HighlightCardTitle>
 				<HighlightCardDescription>
 					{article.description}
 				</HighlightCardDescription>
-				<HighlightCardCTA
-					category={article.category}
-					href={article.href}
-					aria-label={readMoreAriaLabel}
-				>
+				<HighlightCardCTA href={article.href} aria-label={readMoreAriaLabel}>
 					{readMoreLabel}
 				</HighlightCardCTA>
 			</HighlightCardContent>
