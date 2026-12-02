@@ -15,8 +15,6 @@ import Link from 'next/link'
 
 import { cn } from '@repo/lib/utils/class'
 
-import { getCategoryBackground } from './category-indicator'
-
 const Cursor = lazy(() =>
 	import('motion-cursor').then((mod) => ({ default: mod.Cursor })),
 )
@@ -52,7 +50,6 @@ function ReadMoreCursor({
 export interface ArticleCardImageProps {
 	src?: string | null
 	alt: string | null
-	category?: string | null
 	readMoreLabel?: string
 	base64Placeholder?: string
 }
@@ -60,7 +57,6 @@ export interface ArticleCardImageProps {
 export function ArticleCardImage({
 	src,
 	alt,
-	category,
 	readMoreLabel,
 	base64Placeholder,
 }: ArticleCardImageProps) {
@@ -70,12 +66,9 @@ export function ArticleCardImage({
 		<div
 			onMouseLeave={() => setIsHovering(false)}
 			onMouseEnter={() => setIsHovering(true)}
-			className={cn(
-				'rounded-page bg-background-muted p-friends shadow-floating ring-ring ring-offset-background w-full ring-offset-2 group-focus-visible:ring-2',
-				getCategoryBackground(category ?? undefined),
-			)}
+			className="rounded-container bg-background-muted shadow-hairline ring-ring ring-offset-background group-hover:shadow-floating relative aspect-5/3 w-full overflow-hidden ring-offset-2 transition-shadow duration-300 group-focus-visible:ring-2 motion-reduce:transition-none"
 		>
-			<div className="rounded-container relative aspect-4/3 w-full overflow-hidden">
+			<div className="absolute inset-0">
 				<Skeleton className="rounded-container absolute inset-0 size-full" />
 
 				{src ? (
@@ -83,7 +76,7 @@ export function ArticleCardImage({
 						className="rounded-container absolute inset-0 size-full object-cover"
 						src={src}
 						width={640}
-						height={480}
+						height={384}
 						alt={alt ?? ''}
 						placeholder={base64Placeholder ? 'blur' : undefined}
 						blurDataURL={base64Placeholder}
@@ -125,7 +118,7 @@ export function ArticleCardTitle({
 		<h3
 			{...props}
 			className={cn(
-				'text-foreground mb-friends line-clamp-2 text-xl leading-snug font-semibold tracking-tight lg:text-2xl',
+				'text-foreground line-clamp-2 text-lg leading-snug font-medium',
 				className,
 			)}
 		>
@@ -146,10 +139,7 @@ export function ArticleCardDate({
 	return (
 		<div
 			{...props}
-			className={cn(
-				'mb-best-friends text-foreground-muted text-xl font-bold',
-				className,
-			)}
+			className={cn('mb-best-friends text-foreground-muted text-sm', className)}
 		>
 			{children}
 		</div>

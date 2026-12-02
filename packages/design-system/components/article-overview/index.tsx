@@ -23,9 +23,8 @@ import { cn } from '@repo/lib/utils/class'
 
 import {
 	ArticleCard,
-	ArticleCardCategory,
 	ArticleCardContent,
-	ArticleCardDescription,
+	ArticleCardDate,
 	ArticleCardImage,
 	ArticleCardTitle,
 } from '../article-card'
@@ -282,7 +281,7 @@ export function ArticleOverviewContentGrid({
 
 			<ul
 				className={cn(
-					'gap-x-casual gap-y-proximity-3 grid grid-cols-1',
+					'gap-x-proximity-2 gap-y-proximity-3 grid grid-cols-1',
 					maxColumns > 1 && 'md:grid-cols-2',
 					maxColumns > 2 && 'lg:grid-cols-3',
 					maxColumns > 3 && 'xl:grid-cols-4',
@@ -297,7 +296,7 @@ export function ArticleOverviewContentGrid({
 export function ArticleOverviewArticleCards() {
 	const {
 		state: { visibleArticles },
-		meta: { readMoreLabel },
+		meta: { readMoreLabel, formatDate },
 	} = useArticleOverview()
 
 	return visibleArticles.map((article) => (
@@ -306,15 +305,16 @@ export function ArticleOverviewArticleCards() {
 				<ArticleCardImage
 					alt={article.title}
 					src={article.image?.src}
-					category={article.category}
 					readMoreLabel={readMoreLabel}
 					base64Placeholder={article.base64Placeholder}
 				/>
 				<ArticleCardContent>
-					<ArticleCardCategory>{article.category}</ArticleCardCategory>
+					{article.date && formatDate ? (
+						<ArticleCardDate>
+							<time dateTime={article.date}>{formatDate(article.date)}</time>
+						</ArticleCardDate>
+					) : null}
 					<ArticleCardTitle>{article.title}</ArticleCardTitle>
-
-					<ArticleCardDescription>{article.description}</ArticleCardDescription>
 				</ArticleCardContent>
 			</ArticleCard>
 		</li>

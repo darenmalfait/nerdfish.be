@@ -4,8 +4,8 @@ import { type Post } from 'content-collections'
 
 import {
 	ArticleCard,
-	ArticleCardCategory,
 	ArticleCardContent,
+	ArticleCardDate,
 	ArticleCardImage,
 	ArticleCardTitle,
 } from '@repo/design-system/components/article-card'
@@ -123,9 +123,9 @@ export async function BlogOverview(props: BlogOverviewProps) {
 									<ArticleCard>
 										<ArticleCardImage alt="" />
 										<ArticleCardContent>
-											<ArticleCardCategory className="w-16">
-												<Skeleton className="bg-transparent" />
-											</ArticleCardCategory>
+											<ArticleCardDate className="w-24">
+												<Skeleton />
+											</ArticleCardDate>
 											<ArticleCardTitle>
 												<Skeleton count={2} />
 											</ArticleCardTitle>

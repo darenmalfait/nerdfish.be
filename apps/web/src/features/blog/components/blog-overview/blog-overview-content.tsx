@@ -1,7 +1,7 @@
 /* eslint-disable complexity */
 'use client'
 
-import { type ReactNode } from 'react'
+import { type ReactNode, useCallback } from 'react'
 
 import {
 	type Article,
@@ -20,9 +20,10 @@ import {
 	SectionHeaderSubtitle,
 	SectionHeaderTitle,
 } from '@repo/design-system/components/section'
-import { useTranslations } from '@repo/i18n/client'
+import { useLocale, useTranslations } from '@repo/i18n/client'
 
 import { type ImageType } from '~/types/image'
+import { formatArticleDate } from '~/utils/format-article-date'
 
 export interface BlogOverviewContentProps {
 	searchEnabled?: boolean
@@ -51,12 +52,19 @@ export function BlogOverviewContent({
 }: BlogOverviewContentProps) {
 	const t = useTranslations('blog.overview')
 
+	const locale = useLocale()
+	const formatDate = useCallback(
+		(date: string) => formatArticleDate(date, locale),
+		[locale],
+	)
+
 	return (
 		<ArticleOverview
 			allArticles={items}
 			searchEnabled={searchEnabled}
 			featuredArticleEnabled={featuredEnabled}
 			customFilterFunction={customFilterFunction}
+			formatDate={formatDate}
 			readMoreLabel={t('readMore')}
 			readMoreAriaLabel={t('readMoreAbout', {
 				title: header?.title ?? '',
