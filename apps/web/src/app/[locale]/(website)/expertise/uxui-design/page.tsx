@@ -79,7 +79,6 @@ async function UxUiDesignFeaturesSection() {
 			<Features
 				layout={{
 					maxCols: '3',
-					variant: 'default',
 				}}
 				items={[
 					{

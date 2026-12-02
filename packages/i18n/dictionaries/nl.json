@@ -641,8 +641,8 @@
 		}
 	},
 	"features": {
-		"readMoreAbout": "Lees meer over {subject}",
-		"viewMore": "Bekijk {subject}"
+		"readMore": "Lees meer",
+		"readMoreAbout": "Lees meer over {subject}"
 	},
 	"footer": {
 		"follow-us": "volg ons",

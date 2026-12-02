@@ -641,8 +641,8 @@
 		}
 	},
 	"features": {
-		"readMoreAbout": "Read more about {subject}",
-		"viewMore": "View {subject}"
+		"readMore": "Read more",
+		"readMoreAbout": "Read more about {subject}"
 	},
 	"footer": {
 		"follow-us": "follow us",
