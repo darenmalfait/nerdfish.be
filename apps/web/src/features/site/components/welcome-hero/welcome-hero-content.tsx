@@ -59,7 +59,7 @@ export function WelcomeHeroContent({
 	return (
 		<div
 			className={cn(
-				'bg-background-muted px-friends py-acquaintances flex h-full w-full flex-1 flex-col items-center justify-center',
+				'px-friends py-acquaintances flex h-full w-full flex-1 flex-col items-center justify-center',
 				className,
 			)}
 		>

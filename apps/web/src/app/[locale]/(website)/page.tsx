@@ -199,14 +199,13 @@ export default async function HomePage(props: PageProps) {
 		<>
 			<HomeJsonLd />
 			{/* Hero chrome paints first; Suspense lets hero i18n + below-fold sections resolve in parallel */}
-			<div className="-mt-site-header pt-site-header bg-background-muted relative flex min-h-dvh flex-col justify-center">
-				<Suspense
-					fallback={
-						<div className="bg-background-muted min-h-dvh" aria-hidden />
-					}
-				>
-					<WelcomeHero />
-				</Suspense>
+			{/* Inset rounded panel like Craft's hero; the floating header sits over its top edge */}
+			<div className="-mt-site-header p-best-friends md:p-friends flex min-h-dvh flex-col">
+				<div className="rounded-page bg-background-muted pt-site-header relative flex flex-1 flex-col justify-center overflow-hidden">
+					<Suspense fallback={<div className="flex-1" aria-hidden />}>
+						<WelcomeHero />
+					</Suspense>
+				</div>
 			</div>
 
 			<Suspense fallback={null}>

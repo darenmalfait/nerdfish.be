@@ -2,8 +2,9 @@
 @source '../**/*.{ts,tsx}';
 
 @theme inline {
+	/* Fixed height of the sticky header area, so pages can tuck content under it exactly */
 	--spacing-site-header: calc(
-		var(--spacing-friends) * 6 + var(--spacing-best-friends)
+		var(--spacing-acquaintances) + var(--spacing-friends)
 	);
 
 	--animate-welcome-hero-logo: welcome-hero-logo 0.8s ease-out 0.3s both;

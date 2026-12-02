@@ -25,7 +25,7 @@ function HeaderLogo() {
 
 export function SiteHeader() {
 	return (
-		<div className="py-friends px-best-friends sticky top-0 z-10 w-full print:hidden">
+		<div className="h-site-header px-best-friends sticky top-0 z-10 flex w-full items-center print:hidden">
 			<header className="bg-surface/85 dark:bg-surface-muted/85 shadow-floating gap-friends py-bff pr-bff pl-friends mx-auto flex w-full items-center rounded-full backdrop-blur-md backdrop-saturate-150 lg:w-fit">
 				<HeaderLogo />
 				<SiteNavigation />
