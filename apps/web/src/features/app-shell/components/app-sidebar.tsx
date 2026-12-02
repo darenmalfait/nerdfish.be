@@ -44,10 +44,6 @@ const data = {
 			isActive: true,
 			items: [
 				{
-					title: 'Timesheets',
-					url: '/app/timesheets',
-				},
-				{
 					title: 'Resume',
 					url: '/app/resume',
 				},

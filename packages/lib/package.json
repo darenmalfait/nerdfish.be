@@ -10,9 +10,7 @@
   "dependencies": {
     "@nerdfish/react": "^1.4.2",
     "@nerdfish/utils": "^3.0.1",
-    "@uidotdev/usehooks": "^2.4.1",
-    "lodash": "^4.18.1",
-    "react-hotkeys-hook": "^5.3.3"
+    "lodash": "^4.18.1"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*"
