@@ -60,6 +60,7 @@ export function WorkOverviewContent({
 			featuredArticleEnabled={featuredEnabled}
 			customFilterFunction={customFilterFunction}
 			formatTag={formatTag}
+			cardImageVariant="framed"
 			formatDate={formatDate}
 			readMoreLabel={t('readMore')}
 		>

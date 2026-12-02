@@ -12,6 +12,8 @@ import { parseAsString, useQueryStates } from 'nuqs'
 
 import { nonNullable } from '@repo/lib/utils/array'
 
+import { type ArticleCardImageVariant } from '../article-card'
+
 import { type Article } from './types'
 import { filterArticles } from './utils'
 
@@ -36,6 +38,7 @@ interface ArticleOverviewContextProps {
 		readMoreLabel: string
 		formatDate?: (date: string) => string
 		formatTag?: (tag: string) => string
+		cardImageVariant: ArticleCardImageVariant
 	}
 }
 
@@ -66,6 +69,7 @@ export interface ArticleOverviewProviderProps {
 	readMoreLabel?: string
 	formatDate?: (date: string) => string
 	formatTag?: (tag: string) => string
+	cardImageVariant?: ArticleCardImageVariant
 }
 
 type ArticleOverviewSourceProps = Omit<
@@ -88,6 +92,7 @@ function useArticleOverviewValue({
 	readMoreLabel = 'Read more',
 	formatDate,
 	formatTag,
+	cardImageVariant = 'plain',
 	searchEnabled,
 	filter,
 	setFilter,
@@ -130,6 +135,7 @@ function useArticleOverviewValue({
 				readMoreLabel,
 				formatDate,
 				formatTag,
+				cardImageVariant,
 			},
 		}
 	}, [
@@ -139,6 +145,7 @@ function useArticleOverviewValue({
 		filter,
 		formatDate,
 		formatTag,
+		cardImageVariant,
 		itemsToShow,
 		readMoreLabel,
 		searchEnabled,

@@ -228,7 +228,7 @@ export function getCardHeadingLevel(searchEnabled: boolean) {
 function FeaturedArticle() {
 	const {
 		state: { featuredArticle: article },
-		meta: { readMoreLabel, formatDate, searchEnabled },
+		meta: { readMoreLabel, formatDate, searchEnabled, cardImageVariant },
 	} = useArticleOverview()
 
 	if (!article) return null
@@ -240,6 +240,7 @@ function FeaturedArticle() {
 				src={article.image?.src}
 				readMoreLabel={readMoreLabel}
 				base64Placeholder={article.base64Placeholder}
+				variant={cardImageVariant}
 				className="aspect-video md:aspect-21/9"
 			/>
 			<ArticleCardContent>
@@ -292,7 +293,7 @@ export function ArticleOverviewContentGrid({
 export function ArticleOverviewArticleCards() {
 	const {
 		state: { visibleArticles },
-		meta: { readMoreLabel, formatDate, searchEnabled },
+		meta: { readMoreLabel, formatDate, searchEnabled, cardImageVariant },
 	} = useArticleOverview()
 
 	return visibleArticles.map((article) => (
@@ -303,6 +304,7 @@ export function ArticleOverviewArticleCards() {
 					src={article.image?.src}
 					readMoreLabel={readMoreLabel}
 					base64Placeholder={article.base64Placeholder}
+					variant={cardImageVariant}
 				/>
 				<ArticleCardContent>
 					{article.date && formatDate ? (

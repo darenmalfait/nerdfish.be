@@ -53,14 +53,27 @@ export interface ArticleCardImageProps {
 	alt: string | null
 	readMoreLabel?: string
 	base64Placeholder?: string
+	/** `framed` sets the image in a soft grey frame, so project screenshots read differently from blog photos */
+	variant?: ArticleCardImageVariant
 	className?: string
 }
+
+export type ArticleCardImageVariant = 'plain' | 'framed'
+
+const IMAGE_VARIANT_CLASS_NAMES = {
+	plain: { frame: 'rounded-container shadow-hairline', image: 'inset-0' },
+	framed: { frame: 'rounded-page shadow-raised', image: 'inset-friends' },
+} as const satisfies Record<
+	ArticleCardImageVariant,
+	{ frame: string; image: string }
+>
 
 export function ArticleCardImage({
 	src,
 	alt,
 	readMoreLabel,
 	base64Placeholder,
+	variant = 'plain',
 	className,
 }: ArticleCardImageProps) {
 	const [isHovering, setIsHovering] = useState(false)
@@ -70,11 +83,12 @@ export function ArticleCardImage({
 			onMouseLeave={() => setIsHovering(false)}
 			onMouseEnter={() => setIsHovering(true)}
 			className={cn(
-				'rounded-container bg-background-muted shadow-hairline ring-ring ring-offset-background group-hover:shadow-floating relative aspect-5/3 w-full overflow-hidden ring-offset-2 transition-shadow duration-300 group-focus-visible:ring-2 motion-reduce:transition-none',
+				'bg-background-muted ring-ring ring-offset-background group-hover:shadow-floating relative aspect-5/3 w-full overflow-hidden ring-offset-2 transition-shadow duration-300 group-focus-visible:ring-2 motion-reduce:transition-none',
+				IMAGE_VARIANT_CLASS_NAMES[variant].frame,
 				className,
 			)}
 		>
-			<div className="absolute inset-0">
+			<div className={cn('absolute', IMAGE_VARIANT_CLASS_NAMES[variant].image)}>
 				<Skeleton className="rounded-container absolute inset-0 size-full" />
 
 				{src ? (

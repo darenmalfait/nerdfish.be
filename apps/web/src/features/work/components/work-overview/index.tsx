@@ -110,7 +110,7 @@ export async function WorkOverview(props: WorkOverviewProps) {
 							{SKELETON_KEYS.map((key) => (
 								<li key={key} className="col-span-4">
 									<ArticleCard>
-										<ArticleCardImage alt="" />
+										<ArticleCardImage alt="" variant="framed" />
 										<ArticleCardContent>
 											<ArticleCardDate className="w-24">
 												<Skeleton />
