@@ -25,7 +25,6 @@ import {
 	HeroSubtitle,
 	HeroTitle,
 } from '~/features/site/components/hero'
-import { Keyword, KeywordList } from '~/features/site/components/keyword-list'
 import { Pricing } from '~/features/site/components/pricing'
 import { Testimonials } from '~/features/testimonials/components/testimonials'
 import { WorkOverview } from '~/features/work/components/work-overview'
@@ -118,21 +117,6 @@ async function WebDesignBlogSection() {
 				<SectionHeaderSubtitle>{t('blog.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
 			<BlogOverview count={2} tags={['webdesign']} />
-		</Section>
-	)
-}
-
-function WebDesignKeywordsSection() {
-	return (
-		<Section>
-			<KeywordList>
-				<Keyword>Strategy</Keyword>
-				<Keyword>Web</Keyword>
-				<Keyword>Design</Keyword>
-				<Keyword>UX/UI</Keyword>
-				<Keyword>Accessibility</Keyword>
-				<Keyword>Performance</Keyword>
-			</KeywordList>
 		</Section>
 	)
 }
@@ -269,19 +253,7 @@ export default async function WebDesignPage(props: PageProps) {
 				<WebDesignFeaturesSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<WebDesignBlogSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<WebDesignKeywordsSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<WebDesignCtaSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<WebDesignPricingSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<WebDesignFaqSection />
+				<WebDesignWorkSection />
 			</Suspense>
 			<Suspense fallback={null}>
 				<Section>
@@ -293,7 +265,16 @@ export default async function WebDesignPage(props: PageProps) {
 				</Section>
 			</Suspense>
 			<Suspense fallback={null}>
-				<WebDesignWorkSection />
+				<WebDesignPricingSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<WebDesignFaqSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<WebDesignBlogSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<WebDesignCtaSection />
 			</Suspense>
 		</>
 	)
