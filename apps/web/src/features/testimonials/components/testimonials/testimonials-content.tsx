@@ -121,7 +121,7 @@ export function TestimonialsContent({
 						>
 							<blockquote
 								className={cn(
-									'text-foreground relative max-w-2xl leading-relaxed text-balance italic',
+									'text-foreground relative max-w-2xl font-serif leading-snug text-balance italic',
 									// Hanging opening quote mark on desktop keeps the left text edge straight
 									'md:before:pr-bff before:content-["“"] after:content-["”"] md:before:absolute md:before:right-full',
 									layout?.variant === 'secondary'

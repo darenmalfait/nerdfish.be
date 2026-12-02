@@ -19,6 +19,7 @@
 @theme inline {
 	--font-sans: var(--font-nebula-sans), sans-serif;
 	--font-mono: var(--font-geist-mono), monospace;
+	--font-serif: var(--font-instrument-serif), serif;
 
 	--color-blog-unknown: var(--blog-unknown);
 	--color-blog-technical: var(--blog-technical);
