@@ -694,6 +694,17 @@
 			"pages": "Pagina's",
 			"skipToContent": "Ga naar de hoofdinhoud"
 		},
+		"notFound": {
+			"action": "Terug naar home",
+			"links": {
+				"blog": "Notities over design, code en projecten.",
+				"contact": "Vertel me over je project.",
+				"work": "Websites en merken die ik maakte."
+			},
+			"nextPages": "Waar naartoe",
+			"subtitle": "De pagina die je zoekt bestaat niet of is verplaatst.",
+			"title": "Deze pagina kreeg een schok."
+		},
 		"readMoreAbout": "Lees meer over {topic}",
 		"switchLanguage": "Wijzig taal",
 		"vat": "Prijzen zijn exclusief BTW.",

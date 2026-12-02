@@ -7,7 +7,7 @@ export class BlogDetailPage extends BasePage {
 	getBreadcrumbBlogLink = () =>
 		this.page.locator('[data-slot="breadcrumb-link"]', { hasText: 'Blog' })
 	getNotFoundHeading = () =>
-		this.page.getByRole('heading', { name: "404 - Page doesn't exist" })
+		this.page.getByRole('heading', { level: 1, name: 'This page got fried.' })
 	getRelatedPostLinks = () =>
 		this.page
 			.locator('article')

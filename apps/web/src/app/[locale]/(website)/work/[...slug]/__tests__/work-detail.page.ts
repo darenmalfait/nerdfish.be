@@ -7,7 +7,7 @@ export class WorkDetailPage extends BasePage {
 	getVisitWebsiteLink = () =>
 		this.page.getByRole('link', { name: 'Visit website' })
 	getNotFoundHeading = () =>
-		this.page.getByRole('heading', { name: "404 - Page doesn't exist" })
+		this.page.getByRole('heading', { level: 1, name: 'This page got fried.' })
 	getRelatedProjectLinks = () =>
 		this.page.locator('main').locator('a[href^="/work/"]:not([href="/work"])')
 

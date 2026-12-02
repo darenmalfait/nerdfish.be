@@ -694,6 +694,17 @@
 			"pages": "Pages",
 			"skipToContent": "Skip to main content"
 		},
+		"notFound": {
+			"action": "Back to home",
+			"links": {
+				"blog": "Notes on design, code and projects.",
+				"contact": "Tell me about your project.",
+				"work": "Websites and brands I made."
+			},
+			"nextPages": "Where to next",
+			"subtitle": "The page you are looking for does not exist or has moved.",
+			"title": "This page got fried."
+		},
 		"readMoreAbout": "read more about {topic}",
 		"switchLanguage": "Switch Language",
 		"vat": "Any prices indicated are exclusive of VAT.",
