@@ -3,6 +3,7 @@ import { type Post } from 'content-collections'
 import { env } from 'env'
 
 import { Section } from '@repo/design-system/components/section'
+import { getTranslations } from '@repo/i18n/server'
 import { type Locale } from '@repo/i18n/types'
 import { type BlogPosting, JsonLd, type WithContext } from '@repo/seo/json-ld'
 import { author } from '@repo/seo/metadata'
@@ -23,7 +24,7 @@ import { formatArticleDate } from '~/utils/format-article-date'
 
 import { getBlogPath } from '../utils/get-blog-path'
 
-function BlogContent({
+async function BlogContent({
 	data,
 	children,
 	locale,
@@ -33,6 +34,7 @@ function BlogContent({
 	locale: Locale
 }) {
 	const { title, date, excerpt, heroImg, body, imageBlur, category } = data
+	const tCategories = await getTranslations('global.categories')
 
 	const jsonLd: WithContext<BlogPosting> = {
 		'@type': 'BlogPosting',
@@ -79,9 +81,7 @@ function BlogContent({
 									<time dateTime={date}>{formatArticleDate(date, locale)}</time>
 								</ArticleMetaItem>
 							) : null}
-							<ArticleMetaItem className="capitalize">
-								{category}
-							</ArticleMetaItem>
+							<ArticleMetaItem>{tCategories(category)}</ArticleMetaItem>
 						</ArticleMeta>
 					</ArticleHeader>
 

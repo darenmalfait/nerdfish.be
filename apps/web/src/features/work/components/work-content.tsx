@@ -36,10 +36,11 @@ async function WorkContent({
 	children,
 }: WorkContentProps) {
 	const { title, excerpt, category, date, url, heroImg, summary, body } = data
-	const [locale, t, tNavigation] = await Promise.all([
+	const [locale, t, tNavigation, tCategories] = await Promise.all([
 		getLocale(),
 		getTranslations('work.content'),
 		getTranslations('global.navigation.main'),
+		getTranslations('global.categories'),
 	])
 
 	// Web design cases show their screens in the body's image grids instead of a hero
@@ -59,7 +60,7 @@ async function WorkContent({
 						<ArticleMetaItem>
 							<time dateTime={date}>{formatArticleDate(date, locale)}</time>
 						</ArticleMetaItem>
-						<ArticleMetaItem className="capitalize">{category}</ArticleMetaItem>
+						<ArticleMetaItem>{tCategories(category)}</ArticleMetaItem>
 						{url ? (
 							<Button
 								size="sm"

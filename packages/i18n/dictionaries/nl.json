@@ -655,6 +655,16 @@
 			"onSource": "op {source}",
 			"photoBy": "Foto door"
 		},
+		"categories": {
+			"blog": "Blog",
+			"branding": "Branding",
+			"coaching": "Coaching",
+			"print": "Drukwerk",
+			"product": "Product",
+			"project": "Project",
+			"technical": "Technisch",
+			"webdesign": "Webdesign"
+		},
 		"navigation": {
 			"home": "Home",
 			"main": {
