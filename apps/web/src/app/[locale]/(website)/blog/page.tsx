@@ -49,10 +49,6 @@ async function BlogPageContent() {
 				header={{
 					title: t('title'),
 					subtitle: t('subtitle'),
-					image: {
-						src: '/images/pages/blog.png',
-						alt: t('image.alt'),
-					},
 				}}
 			/>
 		</Section>

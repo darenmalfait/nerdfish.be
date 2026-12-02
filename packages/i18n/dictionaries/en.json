@@ -127,6 +127,7 @@
 			}
 		},
 		"overview": {
+			"allTopics": "All",
 			"filterByTopic": "Filter blog posts by topic",
 			"loadMore": "Load more",
 			"readMore": "Read blog post",
@@ -138,9 +139,6 @@
 			"_meta": {
 				"description": "Web design and development articles: React, TypeScript, UX/UI and project notes. Tips from a freelance developer based in Belgium.",
 				"title": "Web design & development blog"
-			},
-			"image": {
-				"alt": "Typewriter"
 			},
 			"subtitle": "Design, development, and project notes.",
 			"title": "Blog"

@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 'use client'
 
 import { type ReactNode, useCallback } from 'react'
@@ -8,11 +7,9 @@ import {
 	ArticleOverview,
 	ArticleOverviewArticleCards,
 	ArticleOverviewContentGrid,
-	ArticleOverviewFilter,
 	ArticleOverviewLoadMoreButton,
-	ArticleOverviewSearch,
-	ArticleOverviewSearchContent,
-	ArticleOverviewSearchImage,
+	ArticleOverviewSearchInput,
+	ArticleOverviewTopics,
 	ArticlesOverviewEmptyState,
 } from '@repo/design-system/components/article-overview'
 import {
@@ -22,7 +19,6 @@ import {
 } from '@repo/design-system/components/section'
 import { useLocale, useTranslations } from '@repo/i18n/client'
 
-import { type ImageType } from '~/types/image'
 import { formatArticleDate } from '~/utils/format-article-date'
 
 export interface BlogOverviewContentProps {
@@ -32,7 +28,6 @@ export interface BlogOverviewContentProps {
 	header?: {
 		title?: string
 		subtitle?: string
-		image?: ImageType
 		link?: string
 	} | null
 	children?: ReactNode
@@ -70,26 +65,22 @@ export function BlogOverviewContent({
 				title: header?.title ?? '',
 			})}
 		>
-			<ArticleOverviewSearch>
-				<ArticleOverviewSearchImage
-					image={{
-						src: header?.image?.src ?? '',
-						alt: header?.image?.alt ?? header?.title ?? '',
-					}}
-				/>
-				<ArticleOverviewSearchContent inputLabel={t('search')}>
-					<SectionHeader>
-						<h1 className="typography-heading mb-casual">{header?.title}</h1>
-						<SectionHeaderSubtitle>
-							{header?.subtitle ?? undefined}
-						</SectionHeaderSubtitle>
-					</SectionHeader>
-				</ArticleOverviewSearchContent>
-			</ArticleOverviewSearch>
-
-			<ArticleOverviewFilter title={t('filterByTopic')} />
-
-			{searchEnabled ? null : (
+			{searchEnabled ? (
+				<header className="mb-distant">
+					<h1 className="text-foreground-muted mb-best-friends text-sm font-medium tracking-wider uppercase">
+						{header?.title}
+					</h1>
+					<ArticleOverviewTopics
+						label={t('filterByTopic')}
+						allLabel={t('allTopics')}
+						className="max-w-5xl"
+					/>
+					<ArticleOverviewSearchInput
+						inputLabel={t('search')}
+						className="mt-casual w-full max-w-xl"
+					/>
+				</header>
+			) : (
 				<SectionHeader
 					cta={{
 						title: t('seeAll'),

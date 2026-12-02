@@ -15,6 +15,7 @@ import {
 	InputGroupAddon,
 	InputGroupInput,
 } from '@nerdfish/react/input-group'
+import { Toggle } from '@nerdfish/react/toggle'
 import { NewspaperIcon, SearchIcon } from 'lucide-react'
 import Image from 'next/image'
 
@@ -121,11 +122,6 @@ export function ArticleOverviewSearchContent({
 	className,
 	...props
 }: ArticleOverviewSearchContentProps) {
-	const {
-		state: { filter },
-		actions: { setFilter },
-	} = useArticleOverview()
-
 	return (
 		<div
 			className={cn(
@@ -136,28 +132,126 @@ export function ArticleOverviewSearchContent({
 		>
 			<div className="flex flex-auto flex-col justify-center">
 				{children}
-
-				<label>
-					<span className="sr-only">{inputLabel ?? 'Search'}</span>
-
-					<InputGroup>
-						<InputGroupInput
-							type="search"
-							value={filter}
-							onChange={(event) => {
-								return setFilter(event.currentTarget.value.toLowerCase())
-							}}
-							className="border-border text-lg"
-							name="q"
-							placeholder={inputLabel ?? 'Search'}
-							size="xl"
-						/>
-						<InputGroupAddon>
-							<SearchIcon className="size-6" />
-						</InputGroupAddon>
-					</InputGroup>
-				</label>
+				<ArticleOverviewSearchInput inputLabel={inputLabel} />
 			</div>
+		</div>
+	)
+}
+
+export interface ArticleOverviewSearchInputProps extends ComponentProps<'label'> {
+	inputLabel?: string
+}
+
+export function ArticleOverviewSearchInput({
+	inputLabel,
+	className,
+	...props
+}: ArticleOverviewSearchInputProps) {
+	const {
+		state: { filter },
+		actions: { setFilter },
+	} = useArticleOverview()
+
+	return (
+		<label className={cn('block', className)} {...props}>
+			<span className="sr-only">{inputLabel ?? 'Search'}</span>
+
+			<InputGroup>
+				<InputGroupInput
+					type="search"
+					value={filter}
+					onChange={(event) => {
+						return setFilter(event.currentTarget.value.toLowerCase())
+					}}
+					className="border-border text-lg"
+					name="q"
+					placeholder={inputLabel ?? 'Search'}
+					size="xl"
+				/>
+				<InputGroupAddon>
+					<SearchIcon className="size-6" />
+				</InputGroupAddon>
+			</InputGroup>
+		</label>
+	)
+}
+
+function useArticleOverviewTags() {
+	const {
+		state: { articles, filter, tags },
+		actions: { toggleFilter },
+		meta: { searchEnabled, featuredArticleEnabled },
+	} = useArticleOverview()
+
+	const isSearching = filter.length > 0
+
+	const enabledTags =
+		isSearching || !featuredArticleEnabled
+			? nonNullable([...new Set(articles.flatMap((article) => article.tags))])
+			: tags
+
+	const selectedTags = tags.filter((tag) =>
+		filter.split(' ').some((term) => term.toLowerCase() === tag.toLowerCase()),
+	)
+
+	return { searchEnabled, tags, enabledTags, selectedTags, toggleFilter }
+}
+
+export interface ArticleOverviewTopicsProps extends ComponentProps<'div'> {
+	label: string
+	allLabel: string
+}
+
+// Topics as large words, like Craft's blog index; colour (not a fill) marks the selection
+const TOPIC_CLASS_NAME =
+	'text-foreground-muted hover:text-foreground data-pressed:text-foreground h-auto min-w-0 bg-transparent px-0 text-3xl font-medium tracking-tight capitalize hover:bg-transparent data-pressed:bg-transparent data-pressed:hover:bg-transparent md:text-4xl'
+
+export function ArticleOverviewTopics({
+	label,
+	allLabel,
+	className,
+	...props
+}: ArticleOverviewTopicsProps) {
+	const {
+		state: { filter },
+		actions: { resetFilter },
+	} = useArticleOverview()
+	const { searchEnabled, tags, enabledTags, selectedTags, toggleFilter } =
+		useArticleOverviewTags()
+
+	if (!searchEnabled || !tags.length) return null
+
+	return (
+		// A ToggleGroup owns its toggles' pressed state; these mirror the overview filter instead
+		<div
+			role="group"
+			aria-label={label}
+			className={cn('gap-x-casual gap-y-bff flex flex-wrap', className)}
+			{...props}
+		>
+			<Toggle
+				pressed={!filter}
+				onPressedChange={() => void resetFilter()}
+				className={TOPIC_CLASS_NAME}
+			>
+				{allLabel}
+			</Toggle>
+			{tags.map((tag) => {
+				const isSelected = selectedTags.includes(tag)
+				const isDisabled = !isSelected && !enabledTags.includes(tag)
+
+				return (
+					<Toggle
+						key={tag}
+						pressed={isSelected}
+						disabled={isDisabled}
+						onPressedChange={() => toggleFilter(tag)}
+						className={TOPIC_CLASS_NAME}
+					>
+						{tag}
+					</Toggle>
+				)
+			})}
 		</div>
 	)
 }
@@ -172,24 +266,10 @@ export function ArticleOverviewFilter({
 	title,
 	...props
 }: ArticleOverviewFilterProps) {
-	const {
-		state: { articles, filter, tags },
-		actions: { toggleFilter },
-		meta: { searchEnabled, featuredArticleEnabled },
-	} = useArticleOverview()
+	const { searchEnabled, tags, enabledTags, selectedTags, toggleFilter } =
+		useArticleOverviewTags()
 
 	if (!searchEnabled) return null
-
-	const isSearching = filter.length > 0
-
-	const enabledTags =
-		isSearching || !featuredArticleEnabled
-			? nonNullable([...new Set(articles.flatMap((article) => article.tags))])
-			: tags
-
-	const selectedTags = tags.filter((tag) =>
-		filter.split(' ').some((term) => term.toLowerCase() === tag.toLowerCase()),
-	)
 
 	return (
 		<div className={cn('mb-acquaintances', className)} {...props}>

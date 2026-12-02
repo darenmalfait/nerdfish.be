@@ -127,6 +127,7 @@
 			}
 		},
 		"overview": {
+			"allTopics": "Alles",
 			"filterByTopic": "Filter blogposts op onderwerp",
 			"loadMore": "Laad meer",
 			"readMore": "Lees blogpost",
@@ -138,9 +139,6 @@
 			"_meta": {
 				"description": "Artikelen over webdesign en development: React, TypeScript, UX/UI en projecten. Tips van een freelance developer uit België.",
 				"title": "Webdesign & development blog"
-			},
-			"image": {
-				"alt": "Typmachine"
 			},
 			"subtitle": "Design, development, en notities uit projecten.",
 			"title": "Blog"
