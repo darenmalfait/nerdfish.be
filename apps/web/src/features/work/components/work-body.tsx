@@ -1,7 +1,6 @@
 import { type ComponentProps, type ComponentType } from 'react'
 
 import {
-	Section,
 	SectionHeader,
 	SectionHeaderSubtitle,
 	SectionHeaderTitle,
@@ -24,7 +23,7 @@ function SkillsBlock({
 	...props
 }: SkillsBlockProps) {
 	return (
-		<Section compact>
+		<div>
 			<SectionHeader>
 				<SectionHeaderTitle>{title}</SectionHeaderTitle>
 				<SectionHeaderSubtitle>{description}</SectionHeaderSubtitle>
@@ -34,7 +33,7 @@ function SkillsBlock({
 					<SkillItem key={item} skill={item} />
 				))}
 			</Skills>
-		</Section>
+		</div>
 	)
 }
 
@@ -49,11 +48,7 @@ export function Body({
 		<BaseBody
 			{...props}
 			components={{
-				ImageGrid: (rest: ComponentProps<typeof ImageGrid>) => (
-					<Section compact>
-						<ImageGrid {...rest} />
-					</Section>
-				),
+				ImageGrid,
 				Skills: SkillsBlock,
 				...components,
 			}}

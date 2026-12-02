@@ -3,7 +3,7 @@ import { BasePage } from 'playwright/utils/page-object'
 import { INVALID_WORK_PROJECT_PATH } from './work-detail.builders'
 
 export class WorkDetailPage extends BasePage {
-	getProjectTitle = () => this.page.getByRole('heading', { level: 4 })
+	getProjectTitle = () => this.page.getByRole('heading', { level: 1 })
 	getVisitWebsiteLink = () =>
 		this.page.getByRole('link', { name: 'Visit website' })
 	getNotFoundHeading = () =>

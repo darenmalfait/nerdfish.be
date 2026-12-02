@@ -1,4 +1,4 @@
-import { type ComponentProps, Suspense } from 'react'
+import { Suspense } from 'react'
 import { type Project } from 'content-collections'
 import { type Metadata } from 'next'
 
@@ -23,11 +23,7 @@ import { getContentLanguageAlternates } from '~/utils/get-content-language-alter
 import { getRouteData } from './route-data'
 
 const WORK_BODY_COMPONENTS = {
-	Testimonials: (props: ComponentProps<typeof Testimonials>) => (
-		<Section compact>
-			<Testimonials {...props} />
-		</Section>
-	),
+	Testimonials,
 }
 
 export async function generateStaticParams({
