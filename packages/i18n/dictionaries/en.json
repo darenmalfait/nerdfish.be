@@ -842,6 +842,10 @@
 			"source": "Source"
 		}
 	},
+	"testimonials": {
+		"next": "Next testimonial",
+		"previous": "Previous testimonial"
+	},
 	"theme": {
 		"changeTheme": "Change site color theme",
 		"dark": "Dark",

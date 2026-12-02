@@ -3,7 +3,6 @@ import { EyeIcon, MessageSquare, Smartphone, Zap } from 'lucide-react'
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
-import { InViewBackground } from '@repo/design-system/components/in-view-background'
 import {
 	Section,
 	SectionHeader,
@@ -285,15 +284,13 @@ export default async function WebDesignPage(props: PageProps) {
 				<WebDesignFaqSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<InViewBackground className="bg-blog/20">
-					<Section>
-						<Testimonials
-							filter={{
-								type: ['project', 'client'],
-							}}
-						/>
-					</Section>
-				</InViewBackground>
+				<Section>
+					<Testimonials
+						filter={{
+							type: ['project', 'client'],
+						}}
+					/>
+				</Section>
 			</Suspense>
 			<Suspense fallback={null}>
 				<WebDesignWorkSection />

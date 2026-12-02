@@ -39,7 +39,7 @@ async function TestimonialsData({
 			if (!filter?.tags) return true
 			return item.tags && filter.tags.every((tag) => item.tags?.includes(tag))
 		})
-		// only fields the client carousel needs (drop MDX content / meta)
+		// only fields the client component needs (drop MDX content / meta)
 		.map(({ quote, author }) => ({ quote, author }))
 
 	return (
@@ -52,10 +52,10 @@ export function Testimonials(props: TestimonialsProps) {
 		<Suspense
 			fallback={
 				<TestimonialsContent {...props} testimonials={[]}>
-					<div className="relative flex w-full flex-col justify-center">
-						<h1 className="typography-heading">
+					<div className="mx-auto max-w-5xl">
+						<div className="max-w-2xl text-2xl lg:text-3xl">
 							<Skeleton count={3} />
-						</h1>
+						</div>
 					</div>
 				</TestimonialsContent>
 			}

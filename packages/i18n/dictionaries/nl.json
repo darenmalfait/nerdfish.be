@@ -842,6 +842,10 @@
 			"source": "Broncode"
 		}
 	},
+	"testimonials": {
+		"next": "Volgende getuigenis",
+		"previous": "Vorige getuigenis"
+	},
 	"theme": {
 		"changeTheme": "Verander kleurschema van de website",
 		"dark": "Donker",

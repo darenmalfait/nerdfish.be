@@ -8,7 +8,6 @@ import {
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
-import { InViewBackground } from '@repo/design-system/components/in-view-background'
 import {
 	Section,
 	SectionHeader,
@@ -223,11 +222,9 @@ export default async function HomePage(props: PageProps) {
 				<HomeBlogSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<InViewBackground className="bg-info-container/50">
-					<Section>
-						<Testimonials />
-					</Section>
-				</InViewBackground>
+				<Section>
+					<Testimonials />
+				</Section>
 			</Suspense>
 			<Suspense fallback={null}>
 				<HomeCaseStudySection />

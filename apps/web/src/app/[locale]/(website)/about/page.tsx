@@ -3,7 +3,6 @@ import { Code, Handshake, Monitor, Rocket } from 'lucide-react'
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
-import { InViewBackground } from '@repo/design-system/components/in-view-background'
 import {
 	Section,
 	SectionHeader,
@@ -281,15 +280,13 @@ export default async function AboutPage(props: PageProps) {
 				<AboutBlogSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<InViewBackground className="bg-blog/20">
-					<Section>
-						<Testimonials
-							filter={{
-								type: ['colleague', 'client'],
-							}}
-						/>
-					</Section>
-				</InViewBackground>
+				<Section>
+					<Testimonials
+						filter={{
+							type: ['colleague', 'client'],
+						}}
+					/>
+				</Section>
 			</Suspense>
 		</>
 	)

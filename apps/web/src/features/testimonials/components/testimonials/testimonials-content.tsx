@@ -1,9 +1,10 @@
 'use client'
 
-import { type ComponentType, type ReactNode, useState } from 'react'
+import { type ReactNode, useState } from 'react'
+import { Button } from '@nerdfish/react/button'
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
 
-import { useMountEffect } from '@repo/lib/hooks/use-mount-effect'
+import { useTranslations } from '@repo/i18n/client'
 import { cn } from '@repo/lib/utils/class'
 
 export type TestimonialCard = {
@@ -18,106 +19,59 @@ function Author({ author }: { author: TestimonialCard['author'] }) {
 	if (!author?.name) return null
 
 	return (
-		<div className="gap-bff flex flex-col justify-center">
-			<span className="before:bg-foreground flex items-center font-medium before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:content-['']">
-				{author.name}
+		<figcaption className="gap-friends order-first flex items-center md:order-none">
+			{/* Short accent line before the name on desktop, as in Craft's quotes */}
+			<span
+				aria-hidden
+				className="bg-border-strong w-acquaintances hidden h-px md:block"
+			/>
+			<span className="flex flex-col text-left md:text-right">
+				<span className="text-foreground-muted">{author.name}</span>
+				<span className="text-foreground-muted text-sm">{author.company}</span>
 			</span>
-			<span className="text-foreground/80 text-sm">{author.company}</span>
-		</div>
+			<span
+				aria-hidden
+				className="bg-warning-container text-foreground shadow-raised order-first flex size-12 shrink-0 items-center justify-center rounded-full font-semibold md:order-none"
+			>
+				{author.name.charAt(0)}
+			</span>
+		</figcaption>
 	)
 }
 
-function TestimonialActions({
-	onNext,
+function TestimonialControls({
 	onPrevious,
+	onNext,
 }: {
-	onNext?: () => void
-	onPrevious?: () => void
+	onPrevious: () => void
+	onNext: () => void
 }) {
-	if (!onNext || !onPrevious) return null
+	const t = useTranslations('testimonials')
 
 	return (
-		<div className="gap-friends rounded-base p-friends md:hover:bg-inverse group flex transition duration-300 hover:scale-110">
-			<button
-				type="button"
-				aria-label="Previous testimonial"
+		<div className="gap-best-friends mt-friends flex justify-center md:justify-end">
+			<Button
+				variant="ghost"
+				size="sm"
+				icon
+				className="rounded-full"
+				aria-label={t('previous')}
 				onClick={onPrevious}
-				className="active:-translate-x-bff rounded-base focus-visible:ring-ring group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2"
 			>
-				<ArrowLeftIcon className="size-8" />
-			</button>
-			<button
-				type="button"
-				aria-label="Next testimonial"
+				<ArrowLeftIcon />
+			</Button>
+			<Button
+				variant="ghost"
+				size="sm"
+				icon
+				className="rounded-full"
+				aria-label={t('next')}
 				onClick={onNext}
-				className="rounded-base focus-visible:ring-ring active:translate-x-bff group-hover:text-on-inverse transition duration-300 outline-none group-hover:opacity-25 hover:opacity-100! focus-visible:ring-2"
 			>
-				<ArrowRightIcon className="size-8" />
-			</button>
+				<ArrowRightIcon />
+			</Button>
 		</div>
 	)
-}
-
-function TestimonialItem({
-	layout,
-	testimonial,
-	onNext,
-	onPrevious,
-}: {
-	layout?: {
-		variant?: 'primary' | 'secondary'
-	}
-	testimonial?: TestimonialCard
-	onNext?: () => void
-	onPrevious?: () => void
-}) {
-	if (!testimonial) return null
-
-	return (
-		<div className="gap-acquaintances relative flex flex-col justify-center">
-			<blockquote
-				className={cn(
-					layout?.variant === 'secondary'
-						? 'typography-title'
-						: 'typography-heading-sm',
-					'text-foreground font-bold before:content-["“"] after:content-["”"]',
-				)}
-			>
-				{testimonial.quote}
-			</blockquote>
-
-			<div className="gap-acquaintances flex flex-col justify-between md:flex-row md:items-center">
-				<Author author={testimonial.author} />
-				<div className="flex w-auto items-center justify-end">
-					<TestimonialActions onNext={onNext} onPrevious={onPrevious} />
-				</div>
-			</div>
-		</div>
-	)
-}
-
-type MotionFrame = ComponentType<{
-	itemKey: number
-	variant?: 'primary' | 'secondary'
-	children: ReactNode
-}>
-
-function prefersReducedMotion() {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
-function scheduleIdle(callback: () => void) {
-	if (typeof window.requestIdleCallback === 'function') {
-		const id = window.requestIdleCallback(callback, { timeout: 2000 })
-		return () => window.cancelIdleCallback(id)
-	}
-
-	const id = window.setTimeout(callback, 200)
-	return () => window.clearTimeout(id)
-}
-
-function preloadMotionFrame() {
-	return import('./testimonials-motion-frame')
 }
 
 export interface TestimonialsContentProps {
@@ -133,72 +87,62 @@ export function TestimonialsContent({
 	testimonials,
 	children,
 }: TestimonialsContentProps) {
-	const [currentTestimonial, setCurrentTestimonial] = useState(
-		testimonials.length ? testimonials.length - 1 : 0,
-	)
-	const [MotionFrame, setMotionFrame] = useState<MotionFrame | null>(null)
+	const [current, setCurrent] = useState(0)
 
-	useMountEffect(() => {
-		if (prefersReducedMotion()) return
+	if (!testimonials.length) return children ?? null
 
-		return scheduleIdle(() => {
-			void preloadMotionFrame().then((mod) => {
-				setMotionFrame(() => mod.TestimonialsMotionFrame)
-			})
-		})
-	})
-
-	function loadMotion() {
-		if (MotionFrame || prefersReducedMotion()) return
-		void preloadMotionFrame().then((mod) => {
-			setMotionFrame(() => mod.TestimonialsMotionFrame)
-		})
-	}
-
-	function onNext() {
-		loadMotion()
-		setCurrentTestimonial((current) =>
-			current + 1 >= testimonials.length ? 0 : current + 1,
+	function handleShowPrevious() {
+		setCurrent(
+			(index) => (index - 1 + testimonials.length) % testimonials.length,
 		)
 	}
 
-	function onPrevious() {
-		loadMotion()
-		setCurrentTestimonial((current) =>
-			current - 1 < 0 ? testimonials.length - 1 : current - 1,
-		)
+	function handleShowNext() {
+		setCurrent((index) => (index + 1) % testimonials.length)
 	}
-
-	const testimonial = testimonials[currentTestimonial]
-	if (!testimonial && !children) return null
-
-	const body = (
-		<>
-			<TestimonialItem
-				layout={layout ?? undefined}
-				testimonial={testimonial}
-				onNext={testimonials.length > 1 ? onNext : undefined}
-				onPrevious={testimonials.length > 1 ? onPrevious : undefined}
-			/>
-			{children}
-		</>
-	)
 
 	return (
-		<div className="relative">
-			{MotionFrame ? (
-				<MotionFrame itemKey={currentTestimonial} variant={layout?.variant}>
-					{body}
-				</MotionFrame>
-			) : (
-				<div
-					className={cn('flex w-full flex-col items-center justify-center', {
-						'min-h-[80vh]': layout?.variant !== 'secondary',
-					})}
-				>
-					{body}
-				</div>
-			)}
+		<div className="mx-auto max-w-5xl">
+			{/* All quotes share one grid cell so the height never jumps between short and long quotes */}
+			<div aria-live="polite" className="grid">
+				{testimonials.map((testimonial, index) => {
+					const isCurrent = index === current
+
+					return (
+						<figure
+							key={testimonial.quote}
+							aria-hidden={!isCurrent}
+							className={cn(
+								'gap-casual md:gap-acquaintances col-start-1 row-start-1 flex flex-col items-center text-center md:flex-row md:items-start md:justify-between md:text-left',
+								isCurrent
+									? 'animate-in fade-in duration-500 motion-reduce:animate-none'
+									: 'invisible',
+							)}
+						>
+							<blockquote
+								className={cn(
+									'text-foreground relative max-w-2xl leading-relaxed text-balance italic',
+									// Hanging opening quote mark on desktop keeps the left text edge straight
+									'md:before:pr-bff before:content-["“"] after:content-["”"] md:before:absolute md:before:right-full',
+									layout?.variant === 'secondary'
+										? 'text-xl lg:text-2xl'
+										: 'text-2xl lg:text-3xl',
+								)}
+							>
+								{testimonial.quote}
+							</blockquote>
+							<Author author={testimonial.author} />
+						</figure>
+					)
+				})}
+			</div>
+
+			{testimonials.length > 1 ? (
+				<TestimonialControls
+					onPrevious={handleShowPrevious}
+					onNext={handleShowNext}
+				/>
+			) : null}
 		</div>
 	)
 }
