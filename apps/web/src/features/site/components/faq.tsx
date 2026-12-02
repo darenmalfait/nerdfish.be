@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, type ComponentProps, type ReactNode } from 'react'
+import { useId, type ComponentProps } from 'react'
 import {
 	Accordion,
 	AccordionContent,
@@ -16,16 +16,12 @@ export interface FaqItemProps extends Omit<
 > {
 	question: string
 	answer: string
-	icon?: ReactNode
-	iconPosition?: 'left' | 'right'
 }
 
 export function FaqItem({
 	question,
 	answer,
-	icon,
 	id: idProp,
-	iconPosition,
 	className,
 	...props
 }: FaqItemProps) {
@@ -36,33 +32,18 @@ export function FaqItem({
 			{...props}
 			value={idProp ?? id}
 			className={cn(
-				'group/accordion-item border-border bg-background-muted rounded-container mx-auto p-0!',
+				'bg-background-muted rounded-container border-0',
 				className,
 			)}
 		>
-			<AccordionTrigger className={cn('p-acquaintances md:p-proximity-3!')}>
-				<div className={cn('typography-title relative')}>
-					{icon ? (
-						<span
-							className={cn(
-								'absolute bottom-6',
-								iconPosition === 'right' ? 'right-0' : 'left-0',
-							)}
-							style={{
-								transform:
-									iconPosition === 'right' ? 'rotate(7deg)' : 'rotate(-4deg)',
-							}}
-						>
-							{icon}
-						</span>
-					) : null}
-					<span>{question}</span>
-				</div>
+			<AccordionTrigger className="px-friends py-casual rounded-container text-foreground text-lg font-semibold tracking-tight md:text-xl">
+				{question}
 			</AccordionTrigger>
-			<AccordionContent className="typography text-foreground md:px-proximity-2! pb-friends! max-w-none p-0 pt-0">
-				<div className={cn('typography-body-large relative max-w-none')}>
+			{/* The panel's own inner wrapper already pads px/pb-friends; this tops the bottom up to match the question's py-casual */}
+			<AccordionContent className="pb-best-friends">
+				<p className="text-foreground-muted max-w-2xl text-base leading-relaxed md:text-lg">
 					{answer}
-				</div>
+				</p>
 			</AccordionContent>
 		</AccordionItem>
 	)
@@ -72,10 +53,11 @@ export type FaqProps = ComponentProps<typeof Accordion>
 
 export function Faq({ className, children, ...props }: FaqProps) {
 	return (
-		<div className="relative">
-			<Accordion {...props} className={cn('space-y-bff', className)}>
-				{children}
-			</Accordion>
-		</div>
+		<Accordion
+			{...props}
+			className={cn('space-y-best-friends mx-auto max-w-3xl', className)}
+		>
+			{children}
+		</Accordion>
 	)
 }
