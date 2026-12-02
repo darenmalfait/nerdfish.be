@@ -692,11 +692,19 @@
 						"description": "Logo's, huisstijl en digitale assets.",
 						"title": "Branding"
 					},
+					"contact": {
+						"action": "Laten we het over je project hebben.",
+						"prompt": "Niet zeker wat je nodig hebt?"
+					},
 					"freelance": {
 						"description": "Hulp bij JavaScript-projecten, van architectuur tot implementatie.",
 						"title": "Freelance diensten"
 					},
 					"label": "Expertise",
+					"uxui": {
+						"description": "Interfaces die mensen begrijpen.",
+						"title": "UX/UI-design"
+					},
 					"webdesign": {
 						"description": "Websites die bezoekers kunnen gebruiken.",
 						"title": "Websites"

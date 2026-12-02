@@ -1,11 +1,21 @@
 'use client'
 
+import {
+	BoxIcon,
+	CodeIcon,
+	type LucideIcon,
+	MonitorSmartphoneIcon,
+	PaletteIcon,
+	PenToolIcon,
+} from 'lucide-react'
+
 import { useTranslations } from '@repo/i18n/client'
 
 export interface SubNavItem {
 	label: string
 	description: string
 	href: string
+	icon: LucideIcon
 }
 
 export interface NavigationItem {
@@ -30,21 +40,31 @@ export function useNavigation(): Navigation {
 					label: t('main.expertise.webdesign.title'),
 					description: t('main.expertise.webdesign.description'),
 					href: '/expertise/webdesign',
+					icon: MonitorSmartphoneIcon,
+				},
+				{
+					label: t('main.expertise.uxui.title'),
+					description: t('main.expertise.uxui.description'),
+					href: '/expertise/uxui-design',
+					icon: PenToolIcon,
 				},
 				{
 					label: t('main.expertise.freelance.title'),
 					description: t('main.expertise.freelance.description'),
 					href: '/about',
+					icon: CodeIcon,
 				},
 				{
 					label: t('main.expertise.branding.title'),
 					description: t('main.expertise.branding.description'),
 					href: '/expertise/branding',
+					icon: PaletteIcon,
 				},
 				{
 					label: t('main.expertise.3dprinting.title'),
 					description: t('main.expertise.3dprinting.description'),
 					href: '/expertise/3d-printing',
+					icon: BoxIcon,
 				},
 			],
 		},

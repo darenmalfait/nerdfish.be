@@ -692,11 +692,19 @@
 						"description": "Logos, guidelines, and digital assets.",
 						"title": "Branding"
 					},
+					"contact": {
+						"action": "Let’s talk about your project.",
+						"prompt": "Not sure what you need?"
+					},
 					"freelance": {
 						"description": "Help with JavaScript projects, from architecture to implementation.",
 						"title": "Freelance services"
 					},
 					"label": "Expertise",
+					"uxui": {
+						"description": "Interfaces people understand.",
+						"title": "UX/UI design"
+					},
 					"webdesign": {
 						"description": "Websites that visitors can use.",
 						"title": "Websites"

@@ -3,14 +3,7 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useRef } from 'react'
 import { Button, buttonVariants } from '@nerdfish/react/button'
 import {
-	Item,
-	ItemContent,
-	ItemDescription,
-	ItemTitle,
-} from '@nerdfish/react/item'
-import {
 	NavigationMenu,
-	NavigationMenuArrow,
 	NavigationMenuContent,
 	NavigationMenuItem,
 	NavigationMenuLink,
@@ -19,6 +12,7 @@ import {
 	NavigationMenuPositioner,
 	NavigationMenuTrigger,
 } from '@nerdfish/react/navigation-menu'
+import { MessageCircleIcon } from 'lucide-react'
 import { usePathname } from 'routing'
 
 import { AnimatedBackground } from '@repo/design-system/components/animated-background'
@@ -36,32 +30,45 @@ import {
 	type SubNavItem,
 } from '../hooks/use-navigation'
 
-function MainNavigationSubItem({
+// Craft-style menu cards, icon inline with the title. A foreground overlay (not a fixed colour)
+// keeps them distinct from the panel in light and dark mode, whatever sits behind the menu
+const SUB_NAV_CARD_CLASS_NAME =
+	'bg-foreground/5 hover:bg-foreground/10! focus:bg-foreground/10! p-friends! gap-casual! flex h-full flex-col justify-between'
+
+function SubNavigationCard({
 	href,
 	label,
 	description,
-	className,
-	...props
-}: ComponentPropsWithoutRef<typeof Link> & SubNavItem) {
+	icon: Icon,
+}: Pick<SubNavItem, 'href' | 'label' | 'description' | 'icon'>) {
 	return (
-		<NavigationMenuItem className="w-full">
+		<li>
 			<NavigationMenuLink
+				className={SUB_NAV_CARD_CLASS_NAME}
 				render={
-					<Link
-						className={cn('p-0!', className)}
-						href={`/${stripPreSlash(href)}`}
-						{...props}
-					>
-						<Item className="p-best-friends!">
-							<ItemContent>
-								<ItemTitle>{label}</ItemTitle>
-								<ItemDescription>{description}</ItemDescription>
-							</ItemContent>
-						</Item>
+					<Link href={`/${stripPreSlash(href)}`}>
+						<span className="text-foreground gap-best-friends flex items-center font-semibold">
+							<Icon aria-hidden className="size-5" />
+							{label}
+						</span>
+						<span className="text-foreground-muted">{description}</span>
 					</Link>
 				}
 			/>
-		</NavigationMenuItem>
+		</li>
+	)
+}
+
+function SubNavigationContactCard() {
+	const t = useTranslations('global.navigation.main.expertise.contact')
+
+	return (
+		<SubNavigationCard
+			href="/contact"
+			label={t('prompt')}
+			description={t('action')}
+			icon={MessageCircleIcon}
+		/>
 	)
 }
 
@@ -143,15 +150,11 @@ function MainNavigationItem({
 						{label}
 					</NavigationMenuTrigger>
 					<NavigationMenuContent>
-						<ul className={cn('gap-best-friends p-bff flex flex-col lg:w-100')}>
-							{sub.map((subNavItem) => {
-								return (
-									<MainNavigationSubItem
-										key={subNavItem.label}
-										{...subNavItem}
-									/>
-								)
-							})}
+						<ul className="gap-best-friends grid grid-cols-3 lg:w-2xl">
+							{sub.map((subNavItem) => (
+								<SubNavigationCard key={subNavItem.label} {...subNavItem} />
+							))}
+							<SubNavigationContactCard />
 						</ul>
 					</NavigationMenuContent>
 				</span>
@@ -256,10 +259,9 @@ export function SiteNavigation() {
 						})}
 					</AnimatedBackground>
 				</NavigationMenuList>
-				<NavigationMenuPositioner>
-					<NavigationMenuPopup>
-						<NavigationMenuArrow />
-					</NavigationMenuPopup>
+				<NavigationMenuPositioner sideOffset={8}>
+					{/* The header pill's frosted surface, without the hairline outline. nest-* lets the cards' rounded-inner sit concentric inside the content's best-friends padding */}
+					<NavigationMenuPopup className="bg-surface/85 dark:bg-surface-muted/85 rounded-container nest-radius-container nest-inset-best-friends outline-0 backdrop-blur-md backdrop-saturate-150" />
 				</NavigationMenuPositioner>
 			</NavigationMenu>
 		</div>
