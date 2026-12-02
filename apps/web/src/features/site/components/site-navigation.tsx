@@ -165,10 +165,11 @@ function SocialLink({
 	return (
 		<li>
 			<Button
-				variant="secondary"
-				className="text-xs"
+				variant="outline"
+				size="sm"
+				className="rounded-full"
 				render={
-					<Link aria-label={label} href={href} target="_blank">
+					<Link aria-label={label} href={href}>
 						{children}
 					</Link>
 				}
@@ -182,7 +183,7 @@ export function SocialLinks() {
 
 	return (
 		<nav aria-label={t('label')}>
-			<ul className="gap-best-friends flex flex-row items-center">
+			<ul className="gap-best-friends flex flex-row flex-wrap items-center">
 				<SocialLink href={socials.twitter} label={t('twitter')}>
 					Twitter
 				</SocialLink>

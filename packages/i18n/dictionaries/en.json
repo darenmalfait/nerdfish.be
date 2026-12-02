@@ -646,7 +646,9 @@
 	},
 	"footer": {
 		"follow-us": "follow us",
-		"privacy": "Privacy policy"
+		"pages": "Pages",
+		"privacy": "Privacy policy",
+		"tagline": "Development with user experience in mind. The code of this website is <link>open-source</link>."
 	},
 	"global": {
 		"about": "about",
