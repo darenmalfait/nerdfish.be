@@ -1,7 +1,5 @@
 'use client'
 
-import dynamic from 'next/dynamic'
-
 import { Logo } from '@repo/design-system/icons'
 import { useTranslations } from '@repo/i18n/client'
 
@@ -11,12 +9,6 @@ import { LocaleSwitcher } from './locale-switcher'
 import { MobileNavigation } from './mobile-navigation'
 import { SiteNavigation } from './site-navigation'
 
-const Particles = dynamic(
-	() =>
-		import('@repo/design-system/components/particles').then((m) => m.Particles),
-	{ ssr: false },
-)
-
 function HeaderLogo() {
 	const t = useTranslations('global.navigation')
 
@@ -24,12 +16,9 @@ function HeaderLogo() {
 		<Link
 			href="/"
 			aria-label={t('home')}
-			className="group/header-logo px-best-friends text-foreground relative flex shrink-0 items-center"
+			className="px-best-friends text-foreground flex shrink-0 items-center"
 		>
 			<Logo className="h-6 w-auto" />
-			<div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/header-logo:opacity-100">
-				<Particles />
-			</div>
 		</Link>
 	)
 }
