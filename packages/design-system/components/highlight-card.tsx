@@ -172,9 +172,7 @@ export function HighlightCardCTA({
 	const LinkElement = as ?? Link
 
 	return (
-		<div
-			className={cn('mt-proximity-2 flex items-end justify-start', className)}
-		>
+		<div className={cn('mt-casual flex items-end justify-start', className)}>
 			<Button
 				variant="floating"
 				size="lg"
@@ -202,7 +200,7 @@ export function HighlightCard({
 	return (
 		<div
 			className={cn(
-				'rounded-page bg-background-muted shadow-floating p-casual gap-proximity-3 lg:p-proximity-3 grid w-full max-w-full items-start lg:grid-cols-12',
+				'rounded-page bg-background-muted shadow-floating p-casual gap-acquaintances lg:p-acquaintances grid w-full max-w-full items-start lg:grid-cols-12',
 				className,
 			)}
 			{...props}

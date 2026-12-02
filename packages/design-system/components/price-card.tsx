@@ -193,7 +193,7 @@ export function PriceCard({
 		>
 			<div
 				className={cn(
-					'rounded-container p-proximity-2 flex h-full flex-col',
+					'rounded-container p-casual flex h-full flex-col',
 					variant === 'featured'
 						? 'bg-inverse text-on-inverse shadow-floating'
 						: 'bg-background-muted text-foreground',

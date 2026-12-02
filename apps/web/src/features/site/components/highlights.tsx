@@ -24,7 +24,7 @@ export async function Highlights(props: HighlightsProps) {
 	const t = await getTranslations('global')
 
 	return (
-		<div className="gap-proximity-2 flex flex-col">
+		<div className="gap-acquaintances flex flex-col">
 			{items.map((item) => {
 				const { id, title, category, description, image, href } = item
 

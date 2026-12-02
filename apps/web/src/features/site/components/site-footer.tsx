@@ -126,7 +126,7 @@ function FooterBottom() {
 	const currentYear = new Date().getFullYear()
 
 	return (
-		<div className="mt-proximity-3 gap-casual lg:mt-acquaintances flex flex-col md:flex-row md:items-center md:justify-between">
+		<div className="mt-acquaintances gap-casual flex flex-col md:flex-row md:items-center md:justify-between">
 			<p className="text-foreground-muted gap-bff sm:gap-x-friends flex flex-col text-sm sm:flex-row sm:flex-wrap">
 				<span>
 					© {currentYear} {companyName}
@@ -177,8 +177,8 @@ export function SiteFooter({ className, ...props }: SiteFooterProps) {
 		>
 			{/* Scoping the dark token set keeps the panel dark in both themes, and the theme-aware controls inside it stay readable */}
 			<div className="dark rounded-container lg:rounded-page bg-background-muted text-foreground">
-				<div className="px-casual py-proximity-3 lg:px-proximity-2 lg:py-acquaintances">
-					<div className="gap-proximity-3 lg:gap-acquaintances grid lg:grid-cols-12">
+				<div className="px-casual py-acquaintances lg:px-acquaintances lg:py-acquaintances">
+					<div className="gap-acquaintances grid lg:grid-cols-12">
 						<FooterAbout />
 						<FooterNavigation />
 					</div>

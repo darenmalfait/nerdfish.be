@@ -19,7 +19,7 @@ export function Cta({ title, subtitle, link, className }: CtaProps) {
 	return (
 		<div
 			className={cn(
-				'rounded-page bg-info-container shadow-floating p-casual gap-proximity-2 lg:p-proximity-3 flex flex-col md:flex-row md:items-center md:justify-between',
+				'rounded-page bg-info-container shadow-floating p-casual gap-casual lg:p-acquaintances flex flex-col md:flex-row md:items-center md:justify-between',
 				className,
 			)}
 		>

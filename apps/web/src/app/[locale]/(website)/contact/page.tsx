@@ -52,7 +52,7 @@ async function ContactHero() {
 
 	return (
 		<Section>
-			<div className="rounded-page bg-info-container shadow-floating p-casual gap-proximity-3 lg:p-acquaintances grid items-center lg:grid-cols-12">
+			<div className="rounded-page bg-info-container shadow-floating p-casual gap-acquaintances lg:p-acquaintances grid items-center lg:grid-cols-12">
 				<div className="lg:col-span-7">
 					<SectionHeader eager align="start" className="mb-0">
 						<SectionHeaderLabel>{t('title')}</SectionHeaderLabel>
@@ -64,12 +64,12 @@ async function ContactHero() {
 						</SectionHeaderSubtitle>
 					</SectionHeader>
 
-					<div className="mt-proximity-2 gap-friends flex flex-col items-start md:flex-row md:items-center">
+					<div className="mt-casual gap-friends flex flex-col items-start md:flex-row md:items-center">
 						<ContactFormViaButton />
 						<ContactCopyEmailButton />
 					</div>
 
-					<ul className="mt-casual gap-x-casual gap-y-best-friends text-foreground-muted flex flex-wrap text-sm">
+					<ul className="mt-friends gap-x-casual gap-y-best-friends text-foreground-muted flex flex-wrap text-sm">
 						<li className="gap-best-friends flex items-center">
 							<Building2Icon aria-hidden className="size-4" />
 							{companyInfo.companyName}
