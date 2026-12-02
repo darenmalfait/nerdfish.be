@@ -1,6 +1,15 @@
 import { type ComponentProps, type ReactNode } from 'react'
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator,
+} from '@nerdfish/react/breadcrumb'
 import { Skeleton } from '@nerdfish/react/skeleton'
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { cn } from '@repo/lib/utils/class'
 
@@ -13,6 +22,30 @@ export function ArticleHeader({
 			className={cn('mb-casual mx-auto w-full max-w-3xl', className)}
 			{...props}
 		/>
+	)
+}
+
+export function ArticleBreadcrumb({
+	parent,
+	current,
+}: {
+	parent: { href: string; label: string }
+	current: string
+}) {
+	return (
+		<Breadcrumb className="mb-casual">
+			<BreadcrumbList className="text-foreground-muted text-sm">
+				<BreadcrumbItem>
+					<BreadcrumbLink
+						render={<Link href={parent.href}>{parent.label}</Link>}
+					/>
+				</BreadcrumbItem>
+				<BreadcrumbSeparator />
+				<BreadcrumbItem>
+					<BreadcrumbPage className="line-clamp-1">{current}</BreadcrumbPage>
+				</BreadcrumbItem>
+			</BreadcrumbList>
+		</Breadcrumb>
 	)
 }
 

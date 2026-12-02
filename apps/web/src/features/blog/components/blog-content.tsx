@@ -1,15 +1,6 @@
 import type * as React from 'react'
-import {
-	Breadcrumb,
-	BreadcrumbList,
-	BreadcrumbItem,
-	BreadcrumbLink,
-	BreadcrumbSeparator,
-	BreadcrumbPage,
-} from '@nerdfish/react/breadcrumb'
 import { type Post } from 'content-collections'
 import { env } from 'env'
-import Link from 'next/link'
 
 import { Section } from '@repo/design-system/components/section'
 import { type Locale } from '@repo/i18n/types'
@@ -18,6 +9,7 @@ import { author } from '@repo/seo/metadata'
 
 import {
 	ArticleBody,
+	ArticleBreadcrumb,
 	ArticleDescription,
 	ArticleHeader,
 	ArticleImage,
@@ -75,19 +67,10 @@ function BlogContent({
 			<article>
 				<Section>
 					<ArticleHeader>
-						<Breadcrumb className="mb-casual">
-							<BreadcrumbList className="text-foreground-muted text-sm">
-								<BreadcrumbItem>
-									<BreadcrumbLink render={<Link href="/blog">Blog</Link>} />
-								</BreadcrumbItem>
-								<BreadcrumbSeparator />
-								<BreadcrumbItem>
-									<BreadcrumbPage className="line-clamp-1">
-										{title}
-									</BreadcrumbPage>
-								</BreadcrumbItem>
-							</BreadcrumbList>
-						</Breadcrumb>
+						<ArticleBreadcrumb
+							parent={{ href: '/blog', label: 'Blog' }}
+							current={title}
+						/>
 						<ArticleTitle>{title}</ArticleTitle>
 						<ArticleDescription>{excerpt}</ArticleDescription>
 						<ArticleMeta>

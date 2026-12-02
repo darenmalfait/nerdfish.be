@@ -1,63 +1,50 @@
-import { Badge } from '@nerdfish/react/badge'
-import {
-	Breadcrumb,
-	BreadcrumbList,
-	BreadcrumbItem,
-	BreadcrumbLink,
-	BreadcrumbSeparator,
-	BreadcrumbPage,
-} from '@nerdfish/react/breadcrumb'
-import { Separator } from '@nerdfish/react/separator'
 import { type Wiki } from 'content-collections'
-import Link from 'next/link'
 
-import { DateFormatter } from '@repo/calendar/components/date-formatter'
 import { Section } from '@repo/design-system/components/section'
-import { TextBalancer } from '@repo/design-system/components/text-balancer'
-import { cn } from '@repo/lib/utils/class'
+import { getLocale } from '@repo/i18n/server'
 
+import {
+	ArticleBody,
+	ArticleBreadcrumb,
+	ArticleDescription,
+	ArticleHeader,
+	ArticleMeta,
+	ArticleMetaItem,
+	ArticleTitle,
+} from '~/components/article'
 import { Body } from '~/components/body'
+import { formatArticleDate } from '~/utils/format-article-date'
 
-function WikiContent({ data }: { data: Wiki }) {
-	const { title, date, body } = data
+async function WikiContent({ data }: { data: Wiki }) {
+	const { title, excerpt, date, body } = data
+	const locale = await getLocale()
 
 	return (
-		<Section className="max-w-4xl">
-			<div className="mb-casual">
-				<Breadcrumb>
-					<BreadcrumbList>
-						<BreadcrumbItem>
-							<BreadcrumbLink render={<Link href="/">Nerdfish</Link>} />
-						</BreadcrumbItem>
-						<BreadcrumbSeparator />
-						<BreadcrumbItem>
-							<BreadcrumbLink render={<Link href="/wiki">Wiki</Link>} />
-						</BreadcrumbItem>
-						<BreadcrumbSeparator />
-						<BreadcrumbItem>
-							<BreadcrumbPage>{title}</BreadcrumbPage>
-						</BreadcrumbItem>
-					</BreadcrumbList>
-				</Breadcrumb>
-			</div>
-			<header className={cn('mx-auto flex max-w-4xl flex-col')}>
-				{date ? (
-					<div className="mb-best-friends">
-						<Badge variant="muted">
-							<DateFormatter dateString={date} format="dd MMMM yyyy" />
-						</Badge>
-					</div>
-				) : null}
-				<h1 className="typography-heading mt-0! w-auto">
-					<TextBalancer>{title}</TextBalancer>
-				</h1>
-			</header>
+		<article>
+			<Section>
+				<ArticleHeader>
+					<ArticleBreadcrumb
+						parent={{ href: '/wiki', label: 'Wiki' }}
+						current={title}
+					/>
+					<ArticleTitle>{title}</ArticleTitle>
+					<ArticleDescription>{excerpt}</ArticleDescription>
+					{date ? (
+						<ArticleMeta>
+							<ArticleMetaItem>
+								<time dateTime={date}>{formatArticleDate(date, locale)}</time>
+							</ArticleMetaItem>
+						</ArticleMeta>
+					) : null}
+				</ArticleHeader>
 
-			<Separator className="my-casual container max-w-4xl" />
-			<div className="typography mx-auto max-w-4xl">
-				{body ? <Body content={body} /> : null}
-			</div>
-		</Section>
+				{body ? (
+					<ArticleBody>
+						<Body content={body} />
+					</ArticleBody>
+				) : null}
+			</Section>
+		</article>
 	)
 }
 
