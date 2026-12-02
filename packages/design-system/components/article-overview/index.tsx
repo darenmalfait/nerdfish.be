@@ -116,6 +116,7 @@ export function ArticleOverviewTopics({
 	const {
 		state: { filter },
 		actions: { resetFilter },
+		meta: { formatTag },
 	} = useArticleOverview()
 	const { searchEnabled, tags, enabledTags, selectedTags, toggleFilter } =
 		useArticleOverviewTags()
@@ -149,7 +150,7 @@ export function ArticleOverviewTopics({
 						onPressedChange={() => toggleFilter(tag)}
 						className={TOPIC_CLASS_NAME}
 					>
-						{tag}
+						{formatTag ? formatTag(tag) : tag}
 					</Toggle>
 				)
 			})}

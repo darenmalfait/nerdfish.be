@@ -35,6 +35,7 @@ interface ArticleOverviewContextProps {
 		featuredArticleEnabled: boolean
 		readMoreLabel: string
 		formatDate?: (date: string) => string
+		formatTag?: (tag: string) => string
 	}
 }
 
@@ -64,6 +65,7 @@ export interface ArticleOverviewProviderProps {
 	customFilterFunction?: (articles: Article[], filter: string) => Article[]
 	readMoreLabel?: string
 	formatDate?: (date: string) => string
+	formatTag?: (tag: string) => string
 }
 
 type ArticleOverviewSourceProps = Omit<
@@ -85,6 +87,7 @@ function useArticleOverviewValue({
 	customFilterFunction,
 	readMoreLabel = 'Read more',
 	formatDate,
+	formatTag,
 	searchEnabled,
 	filter,
 	setFilter,
@@ -126,6 +129,7 @@ function useArticleOverviewValue({
 				featuredArticleEnabled,
 				readMoreLabel,
 				formatDate,
+				formatTag,
 			},
 		}
 	}, [
@@ -134,6 +138,7 @@ function useArticleOverviewValue({
 		featuredArticleEnabled,
 		filter,
 		formatDate,
+		formatTag,
 		itemsToShow,
 		readMoreLabel,
 		searchEnabled,

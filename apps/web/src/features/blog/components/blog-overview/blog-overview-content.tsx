@@ -19,6 +19,7 @@ import {
 import { useLocale, useTranslations } from '@repo/i18n/client'
 
 import { formatArticleDate } from '~/utils/format-article-date'
+import { formatTag } from '~/utils/format-tag'
 
 export interface BlogOverviewContentProps {
 	searchEnabled?: boolean
@@ -58,6 +59,7 @@ export function BlogOverviewContent({
 			searchEnabled={searchEnabled}
 			featuredArticleEnabled={featuredEnabled}
 			customFilterFunction={customFilterFunction}
+			formatTag={formatTag}
 			formatDate={formatDate}
 			readMoreLabel={t('readMore')}
 		>

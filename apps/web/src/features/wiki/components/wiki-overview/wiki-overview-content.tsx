@@ -29,6 +29,7 @@ import { useTranslations } from '@repo/i18n/client'
 import { cn } from '@repo/lib/utils/class'
 
 import { Link } from '~/components/link'
+import { formatTag } from '~/utils/format-tag'
 
 function Tag({ tag }: { tag: string }) {
 	const pathname = usePathname()
@@ -36,10 +37,10 @@ function Tag({ tag }: { tag: string }) {
 	return (
 		<Link href={`${pathname}?search=${tag}`}>
 			<Badge
-				className="hover:bg-foreground hover:text-background"
+				className="hover:bg-foreground hover:text-background capitalize"
 				variant="muted"
 			>
-				{tag}
+				{formatTag(tag)}
 			</Badge>
 		</Link>
 	)
@@ -146,6 +147,7 @@ export function WikiOverviewContent({
 			searchEnabled={searchEnabled}
 			featuredArticleEnabled={featuredEnabled}
 			customFilterFunction={customFilterFunction}
+			formatTag={formatTag}
 			readMoreLabel={t('readMore')}
 		>
 			{searchEnabled ? (
