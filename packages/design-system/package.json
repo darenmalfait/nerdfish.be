@@ -15,8 +15,6 @@
     "@repo/lib": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "@uidotdev/usehooks": "^2.4.1",
-    "embla-carousel-class-names": "^8.6.0",
-    "embla-carousel-react": "^8.6.0",
     "fuse.js": "^7.5.0",
     "geist": "^1.7.2",
     "json-edit-react": "^1.30.2",
