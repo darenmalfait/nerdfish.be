@@ -7,7 +7,6 @@ import {
 	Suspense,
 	useState,
 } from 'react'
-import { Badge } from '@nerdfish/react/badge'
 import { Button } from '@nerdfish/react/button'
 import { Skeleton } from '@nerdfish/react/skeleton'
 import { ArrowRightIcon } from 'lucide-react'
@@ -16,11 +15,7 @@ import Link from 'next/link'
 
 import { cn } from '@repo/lib/utils/class'
 
-import {
-	getCategoryBackground,
-	getCategoryForeground,
-	getCategoryRing,
-} from './category-indicator'
+import { getCategoryBackground } from './category-indicator'
 
 const Cursor = lazy(() =>
 	import('motion-cursor').then((mod) => ({ default: mod.Cursor })),
@@ -66,38 +61,39 @@ export function ArticleCardImage({
 	src,
 	alt,
 	category,
-	readMoreLabel = 'Read More',
+	readMoreLabel,
 	base64Placeholder,
 }: ArticleCardImageProps) {
 	const [isHovering, setIsHovering] = useState(false)
-
-	if (!src) return null
 
 	return (
 		<div
 			onMouseLeave={() => setIsHovering(false)}
 			onMouseEnter={() => setIsHovering(true)}
 			className={cn(
-				'rounded-container border-border ring-offset-inverted relative aspect-3/4 w-full overflow-hidden ring-2 ring-transparent ring-offset-2 group-hover:ring-2 group-hover:ring-current group-focus-visible:ring-current',
-				category &&
-					cn(getCategoryForeground(category), getCategoryRing(category)),
+				'rounded-page bg-background-muted p-friends shadow-floating ring-ring ring-offset-background w-full ring-offset-2 group-focus-visible:ring-2',
+				getCategoryBackground(category ?? undefined),
 			)}
 		>
-			<Skeleton className="rounded-container absolute inset-0 size-full object-cover" />
+			<div className="rounded-container relative aspect-4/3 w-full overflow-hidden">
+				<Skeleton className="rounded-container absolute inset-0 size-full" />
 
-			{src ? (
-				<Image
-					className="rounded-container absolute inset-0 size-full object-cover"
-					src={src}
-					width={550}
-					height={550}
-					alt={alt ?? ''}
-					placeholder={base64Placeholder ? 'blur' : undefined}
-					blurDataURL={base64Placeholder}
-				/>
+				{src ? (
+					<Image
+						className="rounded-container absolute inset-0 size-full object-cover"
+						src={src}
+						width={640}
+						height={480}
+						alt={alt ?? ''}
+						placeholder={base64Placeholder ? 'blur' : undefined}
+						blurDataURL={base64Placeholder}
+					/>
+				) : null}
+			</div>
+
+			{readMoreLabel ? (
+				<ReadMoreCursor active={isHovering} readMoreLabel={readMoreLabel} />
 			) : null}
-
-			<ReadMoreCursor active={isHovering} readMoreLabel={readMoreLabel} />
 		</div>
 	)
 }
@@ -129,7 +125,7 @@ export function ArticleCardTitle({
 		<h3
 			{...props}
 			className={cn(
-				'mb-best-friends typography-title mt-bff line-clamp-2',
+				'text-foreground mb-friends line-clamp-2 text-xl leading-snug font-semibold tracking-tight lg:text-2xl',
 				className,
 			)}
 		>
@@ -172,7 +168,10 @@ export function ArticleCardDescription({
 	return (
 		<div
 			{...props}
-			className={cn('text-foreground-muted mt-0 line-clamp-2', className)}
+			className={cn(
+				'text-foreground-muted line-clamp-2 leading-relaxed',
+				className,
+			)}
 		>
 			{children}
 		</div>
@@ -188,22 +187,16 @@ export function ArticleCardCategory({
 }: ArticleCardCategoryProps) {
 	if (!children) return null
 
-	const value = typeof children === 'string' ? children : undefined
-
 	return (
-		<Badge
-			variant="default"
+		<div
 			{...props}
 			className={cn(
-				'mb-best-friends px-best-friends py-best-friends relative text-sm',
-				getCategoryBackground(value),
-				getCategoryForeground(value),
+				'typography-body-small text-foreground-muted mb-best-friends leading-none font-medium tracking-wide uppercase',
 				className,
 			)}
 		>
-			<span className="sr-only">Category: </span>
 			{children}
-		</Badge>
+		</div>
 	)
 }
 

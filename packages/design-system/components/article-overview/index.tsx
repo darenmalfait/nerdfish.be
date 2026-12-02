@@ -282,7 +282,7 @@ export function ArticleOverviewContentGrid({
 
 			<ul
 				className={cn(
-					'gap-x-acquaintances gap-y-acquaintances grid grid-cols-1',
+					'gap-x-casual gap-y-proximity-3 grid grid-cols-1',
 					maxColumns > 1 && 'md:grid-cols-2',
 					maxColumns > 2 && 'lg:grid-cols-3',
 					maxColumns > 3 && 'xl:grid-cols-4',
