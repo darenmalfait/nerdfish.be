@@ -12,6 +12,7 @@ import { InViewBackground } from '@repo/design-system/components/in-view-backgro
 import {
 	Section,
 	SectionHeader,
+	SectionHeaderLabel,
 	SectionHeaderSubtitle,
 	SectionHeaderTitle,
 } from '@repo/design-system/components/section'
@@ -59,6 +60,7 @@ async function HomeFeaturesSection() {
 	return (
 		<Section>
 			<SectionHeader>
+				<SectionHeaderLabel>{t('features.label')}</SectionHeaderLabel>
 				<SectionHeaderTitle>{t('features.title')}</SectionHeaderTitle>
 				<SectionHeaderSubtitle>{t('features.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
@@ -167,6 +169,7 @@ async function HomeBlogSection() {
 	return (
 		<Section>
 			<SectionHeader>
+				<SectionHeaderLabel>{t('blog.label')}</SectionHeaderLabel>
 				<SectionHeaderTitle>{t('blog.title')}</SectionHeaderTitle>
 				<SectionHeaderSubtitle>{t('blog.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
@@ -181,6 +184,7 @@ async function HomeCaseStudySection() {
 	return (
 		<Section>
 			<SectionHeader>
+				<SectionHeaderLabel>{t('caseStudy.label')}</SectionHeaderLabel>
 				<SectionHeaderTitle>{t('caseStudy.title')}</SectionHeaderTitle>
 				<SectionHeaderSubtitle>{t('caseStudy.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>

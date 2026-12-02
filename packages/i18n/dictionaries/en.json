@@ -713,10 +713,12 @@
 				"title": "Freelance web developer & designer | Harelbeke"
 			},
 			"blog": {
+				"label": "Writing",
 				"subtitle": "Read my latest blog posts",
 				"title": "Blog"
 			},
 			"caseStudy": {
+				"label": "Case study",
 				"subtitle": "The website for Carline Deseyn's massage therapy practice.",
 				"title": "The Equilibra website"
 			},
@@ -737,6 +739,7 @@
 					"description": "React and TypeScript for web applications.",
 					"title": "Javascript Consulting"
 				},
+				"label": "Services",
 				"subtitle": "Web design, UX/UI, branding, and React.",
 				"title": "What I build",
 				"uxui-design": {

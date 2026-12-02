@@ -78,6 +78,26 @@ export function SectionHeaderSubtitle({
 	)
 }
 
+export function SectionHeaderLabel({
+	children,
+	className,
+	...props
+}: ComponentProps<'div'>) {
+	if (!children) return null
+
+	return (
+		<div
+			className={cn('border-border mb-casual flex border-b', className)}
+			{...props}
+		>
+			<span className="border-border gap-best-friends px-best-friends py-bff text-foreground flex items-center border border-b-0 font-mono text-xs tracking-wide uppercase">
+				<span aria-hidden className="bg-accent size-1.5 rounded-full" />
+				{children}
+			</span>
+		</div>
+	)
+}
+
 export interface SectionHeaderProps extends ComponentProps<'header'> {
 	cta?: {
 		title: string
