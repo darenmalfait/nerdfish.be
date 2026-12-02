@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactNode, useCallback } from 'react'
+import { type ReactNode } from 'react'
 
 import {
 	type Article,
@@ -16,9 +16,8 @@ import {
 	SectionHeaderSubtitle,
 	SectionHeaderTitle,
 } from '@repo/design-system/components/section'
-import { useLocale, useTranslations } from '@repo/i18n/client'
+import { useTranslations } from '@repo/i18n/client'
 
-import { formatArticleDate } from '~/utils/format-article-date'
 import { formatTag } from '~/utils/format-tag'
 
 export interface WorkOverviewContentProps {
@@ -47,12 +46,6 @@ export function WorkOverviewContent({
 }: WorkOverviewContentProps) {
 	const t = useTranslations('work.overview')
 
-	const locale = useLocale()
-	const formatDate = useCallback(
-		(date: string) => formatArticleDate(date, locale),
-		[locale],
-	)
-
 	return (
 		<ArticleOverview
 			allArticles={items}
@@ -61,7 +54,6 @@ export function WorkOverviewContent({
 			customFilterFunction={customFilterFunction}
 			formatTag={formatTag}
 			cardImageVariant="framed"
-			formatDate={formatDate}
 			readMoreLabel={t('readMore')}
 		>
 			{searchEnabled ? (

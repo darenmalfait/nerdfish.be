@@ -10,7 +10,7 @@ import {
 	ArticleCardTitle,
 } from '@repo/design-system/components/article-card'
 import { ArticleOverviewContentGrid } from '@repo/design-system/components/article-overview'
-import { getLocale } from '@repo/i18n/server'
+import { getLocale, getTranslations } from '@repo/i18n/server'
 import { type PartialDeep } from '@repo/lib/types'
 
 import { NuqsProvider } from '~/providers/nuqs-provider'
@@ -49,7 +49,10 @@ export async function WorkOverviewData({
 	tags,
 	...props
 }: WorkOverviewProps) {
-	const locale = await getLocale()
+	const [locale, tCategories] = await Promise.all([
+		getLocale(),
+		getTranslations('global.categories'),
+	])
 	const localizedItems = await getProjects({ locale })
 
 	const relatedItems =
@@ -88,7 +91,11 @@ export async function WorkOverviewData({
 	const items = relatedTo ? works : filterWork(works, tags?.join(' ') ?? '')
 
 	const limitedItems = count ? items.slice(0, count) : items
-	const overviewItems = limitedItems.map(toArticleFromWork)
+	// Cards lead with the category instead of the date: older projects shouldn't look dated
+	const overviewItems = limitedItems.map((item) => ({
+		...toArticleFromWork(item),
+		category: tCategories(item.category),
+	}))
 
 	return props.searchEnabled ? (
 		<WorkOverviewContentSearchable {...props} items={overviewItems} />

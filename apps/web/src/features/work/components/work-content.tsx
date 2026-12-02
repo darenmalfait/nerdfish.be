@@ -4,7 +4,7 @@ import { type Project } from 'content-collections'
 import { ArrowUpRightIcon } from 'lucide-react'
 
 import { Section } from '@repo/design-system/components/section'
-import { getLocale, getTranslations } from '@repo/i18n/server'
+import { getTranslations } from '@repo/i18n/server'
 
 import {
 	ArticleBody,
@@ -17,7 +17,6 @@ import {
 	ArticleTitle,
 } from '~/components/article'
 import { Link } from '~/components/link'
-import { formatArticleDate } from '~/utils/format-article-date'
 
 import { getWorkLayout } from '../utils/get-work-layout'
 
@@ -35,9 +34,8 @@ async function WorkContent({
 	bodyComponents,
 	children,
 }: WorkContentProps) {
-	const { title, excerpt, category, date, url, heroImg, summary, body } = data
-	const [locale, t, tNavigation, tCategories] = await Promise.all([
-		getLocale(),
+	const { title, excerpt, category, url, heroImg, summary, body } = data
+	const [t, tNavigation, tCategories] = await Promise.all([
 		getTranslations('work.content'),
 		getTranslations('global.navigation.main'),
 		getTranslations('global.categories'),
@@ -57,9 +55,6 @@ async function WorkContent({
 					<ArticleTitle>{title}</ArticleTitle>
 					<ArticleDescription>{excerpt}</ArticleDescription>
 					<ArticleMeta>
-						<ArticleMetaItem>
-							<time dateTime={date}>{formatArticleDate(date, locale)}</time>
-						</ArticleMetaItem>
 						<ArticleMetaItem>{tCategories(category)}</ArticleMetaItem>
 						{url ? (
 							<Button

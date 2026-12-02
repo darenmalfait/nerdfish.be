@@ -34,6 +34,7 @@ import {
 	ArticleOverviewProvider,
 	useArticleOverview,
 } from './article-overview-provider'
+import { type Article } from './types'
 
 export { useArticleOverview }
 
@@ -225,10 +226,29 @@ export function getCardHeadingLevel(searchEnabled: boolean) {
 	return searchEnabled ? 'h2' : 'h3'
 }
 
+// Overviews that format dates (blog) lead with the date; the rest (work) with the category
+function ArticleCardKicker({ article }: { article: Article }) {
+	const {
+		meta: { formatDate },
+	} = useArticleOverview()
+
+	if (formatDate && article.date) {
+		return (
+			<ArticleCardDate>
+				<time dateTime={article.date}>{formatDate(article.date)}</time>
+			</ArticleCardDate>
+		)
+	}
+
+	if (!article.category) return null
+
+	return <ArticleCardDate>{article.category}</ArticleCardDate>
+}
+
 function FeaturedArticle() {
 	const {
 		state: { featuredArticle: article },
-		meta: { readMoreLabel, formatDate, searchEnabled, cardImageVariant },
+		meta: { readMoreLabel, searchEnabled, cardImageVariant },
 	} = useArticleOverview()
 
 	if (!article) return null
@@ -244,11 +264,7 @@ function FeaturedArticle() {
 				className="aspect-video md:aspect-21/9"
 			/>
 			<ArticleCardContent>
-				{article.date && formatDate ? (
-					<ArticleCardDate>
-						<time dateTime={article.date}>{formatDate(article.date)}</time>
-					</ArticleCardDate>
-				) : null}
+				<ArticleCardKicker article={article} />
 				<ArticleCardTitle
 					as={getCardHeadingLevel(searchEnabled)}
 					className="line-clamp-none max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-4xl"
@@ -293,7 +309,7 @@ export function ArticleOverviewContentGrid({
 export function ArticleOverviewArticleCards() {
 	const {
 		state: { visibleArticles },
-		meta: { readMoreLabel, formatDate, searchEnabled, cardImageVariant },
+		meta: { readMoreLabel, searchEnabled, cardImageVariant },
 	} = useArticleOverview()
 
 	return visibleArticles.map((article) => (
@@ -307,11 +323,7 @@ export function ArticleOverviewArticleCards() {
 					variant={cardImageVariant}
 				/>
 				<ArticleCardContent>
-					{article.date && formatDate ? (
-						<ArticleCardDate>
-							<time dateTime={article.date}>{formatDate(article.date)}</time>
-						</ArticleCardDate>
-					) : null}
+					<ArticleCardKicker article={article} />
 					<ArticleCardTitle as={getCardHeadingLevel(searchEnabled)}>
 						{article.title}
 					</ArticleCardTitle>
