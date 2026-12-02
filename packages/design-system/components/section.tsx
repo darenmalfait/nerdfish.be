@@ -47,7 +47,7 @@ export function SectionHeaderTitle({
 	return (
 		<Component
 			className={cn(
-				'typography-heading-sm mb-friends font-title max-w-7xl leading-[1.1]',
+				'text-foreground mb-friends font-title max-w-7xl text-4xl leading-[1.1] font-semibold tracking-tight lg:text-5xl',
 				className,
 			)}
 			{...props}
@@ -57,9 +57,7 @@ export function SectionHeaderTitle({
 	)
 }
 
-export interface SectionHeaderSubtitleProps extends ComponentProps<'h2'> {
-	as?: ElementType
-}
+export type SectionHeaderSubtitleProps = ComponentProps<'div'>
 
 export function SectionHeaderSubtitle({
 	children,
@@ -70,7 +68,10 @@ export function SectionHeaderSubtitle({
 
 	return (
 		<div
-			className={cn('text-foreground-muted typography-title', className)}
+			className={cn(
+				'text-foreground-muted text-lg leading-relaxed text-pretty',
+				className,
+			)}
 			{...props}
 		>
 			<TextBalancer>{children}</TextBalancer>
@@ -98,7 +99,10 @@ export function SectionHeaderLabel({
 	)
 }
 
+export type SectionHeaderAlign = 'center' | 'start'
+
 export interface SectionHeaderProps extends ComponentProps<'header'> {
+	align?: SectionHeaderAlign
 	cta?: {
 		title: string
 		url: string
@@ -112,6 +116,7 @@ export interface SectionHeaderProps extends ComponentProps<'header'> {
 export function SectionHeader({
 	children,
 	className,
+	align = 'center',
 	cta,
 	as,
 	eager,
@@ -121,33 +126,40 @@ export function SectionHeader({
 	if (!children) return null
 
 	const Element = as ?? 'header'
+	const isCentered = align === 'center'
 
-	if (skipAnimation) {
-		return (
-			<Element className={cn('mb-acquaintances', className)} {...props}>
-				{children}
-				{cta?.url ? (
-					<div className="mt-casual flex justify-start">
-						<ArrowLink as={cta.as} href={cta.url} direction="right">
-							{cta.title}
-						</ArrowLink>
-					</div>
-				) : null}
-			</Element>
-		)
-	}
+	const content = (
+		<>
+			{children}
+			{cta?.url ? (
+				<div
+					className={cn(
+						'mt-casual flex',
+						isCentered ? 'justify-center' : 'justify-start',
+					)}
+				>
+					<ArrowLink as={cta.as} href={cta.url} direction="right">
+						{cta.title}
+					</ArrowLink>
+				</div>
+			) : null}
+		</>
+	)
+
 	return (
-		<Element className={cn('mb-acquaintances', className)} {...props}>
-			<TextSlideUp eager={eager}>
-				{children}
-				{cta?.url ? (
-					<div className="mt-casual flex justify-start">
-						<ArrowLink as={cta.as} href={cta.url} direction="right">
-							{cta.title}
-						</ArrowLink>
-					</div>
-				) : null}
-			</TextSlideUp>
+		<Element
+			className={cn(
+				'mb-acquaintances',
+				isCentered && 'mx-auto max-w-3xl text-center',
+				className,
+			)}
+			{...props}
+		>
+			{skipAnimation ? (
+				content
+			) : (
+				<TextSlideUp eager={eager}>{content}</TextSlideUp>
+			)}
 		</Element>
 	)
 }

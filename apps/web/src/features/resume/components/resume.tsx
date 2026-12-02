@@ -105,6 +105,7 @@ function ResumePageLayout({
 		<Section className="print:pt-casual print:px-casual max-w-5xl break-before-page print:font-mono">
 			<SectionHeader
 				skipAnimation
+				align="start"
 				className={cn('print:mb-casual', !showHeader && 'hidden print:block!')}
 			>
 				{name ? (

@@ -25,7 +25,10 @@ export function HeroSubtitle({
 
 	return (
 		<SectionHeaderSubtitle
-			className={cn('typography mt-friends [&_strong]:font-black', className)}
+			className={cn(
+				'typography mt-friends text-xl font-semibold lg:text-3xl [&_strong]:font-black',
+				className,
+			)}
 		>
 			{children}
 		</SectionHeaderSubtitle>
@@ -43,7 +46,11 @@ export function HeroTitle({
 	if (!title) return null
 
 	return (
-		<SectionHeaderTitle {...props} as={as ?? 'h1'} className={className}>
+		<SectionHeaderTitle
+			{...props}
+			as={as ?? 'h1'}
+			className={cn('text-4xl font-bold lg:text-6xl', className)}
+		>
 			{capitalize(title)}
 		</SectionHeaderTitle>
 	)
@@ -100,11 +107,15 @@ export interface HeroContentProps extends ComponentProps<'div'> {
 	children?: ReactNode
 }
 
-export function HeroContent({ children, ...props }: HeroContentProps) {
+export function HeroContent({
+	children,
+	className,
+	...props
+}: HeroContentProps) {
 	if (!children) return null
 
 	return (
-		<SectionHeader eager {...props}>
+		<SectionHeader eager align="start" className={className} {...props}>
 			{children}
 		</SectionHeader>
 	)
