@@ -300,15 +300,6 @@ export default async function ThreeDPrintingPage(props: PageProps) {
 				<ThreeDPrintingFeaturesSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<ThreeDPrintingCtaSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<ThreeDPrintingFaqSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<ThreeDPrintingPricingSection />
-			</Suspense>
-			<Suspense fallback={null}>
 				<ThreeDPrintingDeskStorageSection />
 			</Suspense>
 			<Suspense fallback={null}>
@@ -316,6 +307,15 @@ export default async function ThreeDPrintingPage(props: PageProps) {
 			</Suspense>
 			<Suspense fallback={null}>
 				<ThreeDPrintingMiscSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<ThreeDPrintingPricingSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<ThreeDPrintingFaqSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<ThreeDPrintingCtaSection />
 			</Suspense>
 		</>
 	)

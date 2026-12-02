@@ -25,7 +25,6 @@ import {
 	HeroSubtitle,
 	HeroTitle,
 } from '~/features/site/components/hero'
-import { Keyword, KeywordList } from '~/features/site/components/keyword-list'
 import { Pricing } from '~/features/site/components/pricing'
 
 type PageProps = {
@@ -114,20 +113,6 @@ async function UxUiDesignBlogSection() {
 				<SectionHeaderSubtitle>{t('blog.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
 			<BlogOverview count={2} tags={['ux', 'ui']} />
-		</Section>
-	)
-}
-
-function UxUiDesignKeywordsSection() {
-	return (
-		<Section>
-			<KeywordList>
-				<Keyword>UX</Keyword>
-				<Keyword>UI</Keyword>
-				<Keyword>Design</Keyword>
-				<Keyword>Usability</Keyword>
-				<Keyword>Interface</Keyword>
-			</KeywordList>
 		</Section>
 	)
 }
@@ -248,19 +233,16 @@ export default async function UXUIDesignPage(props: PageProps) {
 				<UxUiDesignFeaturesSection />
 			</Suspense>
 			<Suspense fallback={null}>
-				<UxUiDesignBlogSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<UxUiDesignKeywordsSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<UxUiDesignCtaSection />
-			</Suspense>
-			<Suspense fallback={null}>
 				<UxUiDesignPricingSection />
 			</Suspense>
 			<Suspense fallback={null}>
 				<UxUiDesignFaqSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<UxUiDesignBlogSection />
+			</Suspense>
+			<Suspense fallback={null}>
+				<UxUiDesignCtaSection />
 			</Suspense>
 		</>
 	)
