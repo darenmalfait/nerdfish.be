@@ -52,7 +52,7 @@ async function ContactHero() {
 
 	return (
 		<Section>
-			<div className="rounded-page bg-info-container shadow-floating p-casual gap-acquaintances lg:p-acquaintances grid items-center lg:grid-cols-12">
+			<div className="gap-acquaintances grid items-center lg:grid-cols-12">
 				<div className="lg:col-span-7">
 					<SectionHeader eager align="start" className="mb-0">
 						<SectionHeaderLabel>{t('title')}</SectionHeaderLabel>
@@ -84,7 +84,7 @@ async function ContactHero() {
 				<SplitImage
 					src="/images/about/avatar.jpg"
 					alt={t('image.alt')}
-					className="bg-surface lg:col-span-5"
+					className="lg:col-span-5"
 				/>
 			</div>
 		</Section>
