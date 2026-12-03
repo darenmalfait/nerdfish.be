@@ -890,25 +890,6 @@
 			"caption": "Loading animation example"
 		}
 	},
-	"wiki": {
-		"overview": {
-			"allTopics": "All",
-			"backToWiki": "All articles",
-			"filterByTopic": "Filter knowledge base by topic",
-			"loadMore": "Load more articles",
-			"readMore": "Read article",
-			"search": "Search knowledge base",
-			"seeAll": "See knowledge base"
-		},
-		"page": {
-			"_meta": {
-				"description": "Web development wiki: React, TypeScript, UX/UI and performance. Practical articles from a freelance developer in Harelbeke, Belgium.",
-				"title": "Web development knowledge base"
-			},
-			"subtitle": "Articles on web development.",
-			"title": "Knowledge Base"
-		}
-	},
 	"work": {
 		"content": {
 			"related": {

@@ -191,28 +191,6 @@ export function ArticleCardDescription({
 	)
 }
 
-export type ArticleCardCategoryProps = ComponentProps<'div'>
-
-export function ArticleCardCategory({
-	children,
-	className,
-	...props
-}: ArticleCardCategoryProps) {
-	if (!children) return null
-
-	return (
-		<div
-			{...props}
-			className={cn(
-				'typography-body-small text-foreground-muted mb-best-friends leading-none font-medium tracking-wide uppercase',
-				className,
-			)}
-		>
-			{children}
-		</div>
-	)
-}
-
 export interface ArticleCardProps extends ComponentProps<'article'> {
 	href?: string
 }

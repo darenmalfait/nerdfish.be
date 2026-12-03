@@ -890,25 +890,6 @@
 			"caption": "Voorbeeld van laadanimatie"
 		}
 	},
-	"wiki": {
-		"overview": {
-			"allTopics": "Alles",
-			"backToWiki": "Alle artikelen",
-			"filterByTopic": "Filter wiki per topic",
-			"loadMore": "Laad meer artikelen",
-			"readMore": "Lees artikel",
-			"search": "Zoek knowledge base",
-			"seeAll": "Bekijk knowledge base"
-		},
-		"page": {
-			"_meta": {
-				"description": "Wiki over webdevelopment: React, TypeScript, UX/UI en performance. Praktische artikelen van een freelance developer uit Harelbeke.",
-				"title": "Kennisbank webdevelopment"
-			},
-			"subtitle": "Artikelen over webdevelopment.",
-			"title": "Kennisbank"
-		}
-	},
 	"work": {
 		"content": {
 			"related": {

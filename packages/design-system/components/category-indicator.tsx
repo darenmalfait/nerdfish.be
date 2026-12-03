@@ -15,11 +15,6 @@ const CATEGORY_COLOR_MAP: Record<string, CategoryColors> = {
 		foreground: 'text-blog-unknown',
 		ring: 'group-hover:ring-current',
 	},
-	wiki: {
-		background: 'bg-warning-container',
-		foreground: 'text-blog-wiki',
-		ring: 'group-hover:ring-current',
-	},
 	technical: {
 		background: 'bg-success-container',
 		foreground: 'text-blog-technical',

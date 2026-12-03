@@ -1,13 +1,6 @@
 'use client'
 
 import { type ComponentProps, type ReactNode } from 'react'
-import { Button } from '@nerdfish/react/button'
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from '@nerdfish/react/tooltip'
-import { LibrarySquareIcon } from 'lucide-react'
 
 import { Logo } from '@repo/design-system/icons'
 import { companyInfo } from '@repo/global-settings/company-info'
@@ -121,7 +114,6 @@ function FooterNavigation() {
 
 function FooterBottom() {
 	const t = useTranslations('footer')
-	const wikiT = useTranslations('wiki.page')
 	const { companyName, email, vat } = companyInfo
 	const currentYear = new Date().getFullYear()
 
@@ -142,22 +134,6 @@ function FooterBottom() {
 			</p>
 			<div className="gap-best-friends flex flex-wrap items-center">
 				<LocaleSwitcher />
-				<Tooltip>
-					<TooltipTrigger
-						render={
-							<Button
-								variant="outline"
-								icon
-								className="h-11.5 w-auto!"
-								aria-label={wikiT('title')}
-								render={<Link href="/wiki" />}
-							>
-								<LibrarySquareIcon />
-							</Button>
-						}
-					/>
-					<TooltipContent>{wikiT('title')}</TooltipContent>
-				</Tooltip>
 				<ThemeToggle />
 			</div>
 		</div>

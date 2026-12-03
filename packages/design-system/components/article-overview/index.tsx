@@ -279,27 +279,17 @@ function FeaturedArticle() {
 	)
 }
 
-export interface ArticleOverviewContentGridProps extends ComponentProps<'div'> {
-	maxColumns?: number
-}
+export type ArticleOverviewContentGridProps = ComponentProps<'div'>
 
 export function ArticleOverviewContentGrid({
 	children,
-	maxColumns = 2,
 	...props
 }: ArticleOverviewContentGridProps) {
 	return (
 		<div {...props}>
 			<FeaturedArticle />
 
-			<ul
-				className={cn(
-					'gap-x-casual gap-y-acquaintances grid grid-cols-1',
-					maxColumns > 1 && 'md:grid-cols-2',
-					maxColumns > 2 && 'lg:grid-cols-3',
-					maxColumns > 3 && 'xl:grid-cols-4',
-				)}
-			>
+			<ul className="gap-x-casual gap-y-acquaintances grid grid-cols-1 md:grid-cols-2">
 				{children}
 			</ul>
 		</div>

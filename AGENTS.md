@@ -124,7 +124,7 @@ apps/web/                         # Next.js 16 App Router site
   src/app/[locale]/(website)/     # Routes + metadata + page __tests__/
   src/app/[locale]/app/           # Authenticated app routes (thin)
   src/features/                   # Domain blocks: api/ components/ utils/ … per feature
-    site/  blog/  work/  wiki/  contact/  about/
+    site/  blog/  work/  contact/  about/
     product/  testimonials/  app-shell/  resume/
   src/components/                 # App-wide UI (Body, Link, ImageGrid, ThemeToggle)
   src/providers/                  # AppProviders, ThemeProvider, NuqsProvider
@@ -132,7 +132,7 @@ apps/web/                         # Next.js 16 App Router site
   src/styles/                     # global.css
   src/routing.ts                  # Localized pathnames (next-intl)
   content/                        # MDX/MD CMS source
-    blog/  wiki/  projects/  products/  testimonials/
+    blog/  projects/  products/  testimonials/
 apps/email/                       # react-email preview (:3003)
 apps/og-image/                    # OG image app (:4200)
 packages/
@@ -258,8 +258,7 @@ Shared list helpers live one per file in `src/utils`
 (`~/utils/filter-by-locale`, `~/utils/by-date-desc`).
 
 Blog/projects/products/testimonials are locale-prefixed under
-`apps/web/content/<type>/<locale>/`. Wiki is not multilingual
-(`apps/web/content/wiki/`, slug = path). After schema changes run
+`apps/web/content/<type>/<locale>/`. After schema changes run
 `pnpm build:content-collections`.
 
 ### Server actions

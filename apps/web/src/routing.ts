@@ -22,7 +22,6 @@ export const basePathNames = {
 	'/expertise/branding': '/expertise/branding',
 	'/expertise/uxui-design': '/expertise/uxui-design',
 	'/expertise/webdesign': '/expertise/webdesign',
-	'/wiki': '/wiki',
 	'/work': {
 		en: '/work',
 		nl: '/werk',

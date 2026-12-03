@@ -19,10 +19,6 @@ function toAbsolute(pathname: string) {
 	return `${BASE_URL}${pathname}`
 }
 
-const SITEMAP_PATH_PRIORITY: Partial<Record<Pathnames, number>> = {
-	'/wiki': 0.3,
-}
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const [posts, works, products] = await Promise.all([
 		getPosts(),
@@ -42,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 				url,
 				lastModified: new Date(),
 				changeFrequency: 'monthly' as const,
-				priority: SITEMAP_PATH_PRIORITY[path] ?? 1,
+				priority: 1,
 				alternates: { languages },
 			}
 		},

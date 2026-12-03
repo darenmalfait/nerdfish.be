@@ -40,11 +40,6 @@ const STATIC_PAGES: LlmsEntry[] = [
 		href: '/contact',
 	},
 	{
-		title: 'Wiki',
-		summary: 'Knowledge base articles on web development topics.',
-		href: '/wiki',
-	},
-	{
 		title: 'Privacy policy',
 		summary: 'How personal data is collected and processed on this site.',
 		href: '/privacy',

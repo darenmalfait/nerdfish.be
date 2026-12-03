@@ -6,7 +6,6 @@
 	--blog-unknown: var(--foreground-muted);
 	--blog-technical: var(--success);
 	--blog-project: var(--foreground);
-	--blog-wiki: var(--warning);
 	--blog-coaching: var(--destructive);
 	--blog: var(--info);
 
@@ -24,7 +23,6 @@
 	--color-blog-unknown: var(--blog-unknown);
 	--color-blog-technical: var(--blog-technical);
 	--color-blog-project: var(--blog-project);
-	--color-blog-wiki: var(--blog-wiki);
 	--color-blog-coaching: var(--blog-coaching);
 	--color-blog: var(--blog);
 
