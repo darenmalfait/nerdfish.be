@@ -309,23 +309,23 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Snelle, nauwkeurige prints.",
+							"description": "Eenvoudige ontwerpen zijn op een paar uur geprint. Je krijgt een schatting voor ik start.",
 							"title": "Snelheid en nauwkeurigheid"
 						},
 						"1": {
-							"description": "PLA, ABS, PETG, en meer.",
+							"description": "PLA en PETG in huis. ASA en ABS kan ook.",
 							"title": "Materialen"
 						},
 						"2": {
-							"description": "Prints in kleur.",
+							"description": "Multi-material, dus één print kan meerdere kleuren combineren.",
 							"title": "Kleur"
 						},
 						"3": {
-							"description": "Duurzamere materiaalopties.",
-							"title": "Milieuvriendelijke opties"
+							"description": "PLA wordt gemaakt van planten, niet van olie.",
+							"title": "Plantaardig PLA"
 						}
 					},
-					"subtitle": "Bambu Lab X1C. PLA, PETG, en meer.",
+					"subtitle": "Een Bambu Lab X1 Carbon.",
 					"title": "De printer"
 				},
 				"hero": {

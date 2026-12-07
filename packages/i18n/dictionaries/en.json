@@ -309,23 +309,23 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Fast, accurate prints.",
+							"description": "Simple designs print in a few hours. You get an estimate before I start.",
 							"title": "Speed and accuracy"
 						},
 						"1": {
-							"description": "PLA, ABS, PETG, and more.",
+							"description": "PLA and PETG in stock. ASA and ABS are also possible.",
 							"title": "Materials"
 						},
 						"2": {
-							"description": "Prints in color.",
+							"description": "Multi-material, so one print can combine several colors.",
 							"title": "Color"
 						},
 						"3": {
-							"description": "Sustainable material options.",
-							"title": "Eco-friendly options"
+							"description": "PLA is made from plants rather than oil.",
+							"title": "Plant-based PLA"
 						}
 					},
-					"subtitle": "Bambu Lab X1C. PLA, PETG, and more.",
+					"subtitle": "A Bambu Lab X1 Carbon.",
 					"title": "The printer"
 				},
 				"hero": {
