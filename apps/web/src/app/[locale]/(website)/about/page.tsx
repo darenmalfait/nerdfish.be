@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Code, Handshake, Monitor, Rocket } from 'lucide-react'
+import { Handshake, LifeBuoy } from 'lucide-react'
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
@@ -107,26 +107,17 @@ async function AboutFeaturesSection() {
 				<SectionHeaderTitle>{t('features.title')}</SectionHeaderTitle>
 			</SectionHeader>
 			<Features
+				layout={{ maxCols: '2' }}
 				items={[
 					{
 						title: t('features.items.0.title'),
 						description: t('features.items.0.description'),
-						icon: <Code />,
+						icon: <Handshake />,
 					},
 					{
 						title: t('features.items.1.title'),
 						description: t('features.items.1.description'),
-						icon: <Monitor />,
-					},
-					{
-						title: t('features.items.2.title'),
-						description: t('features.items.2.description'),
-						icon: <Handshake />,
-					},
-					{
-						title: t('features.items.3.title'),
-						description: t('features.items.3.description'),
-						icon: <Rocket />,
+						icon: <LifeBuoy />,
 					},
 				]}
 			/>

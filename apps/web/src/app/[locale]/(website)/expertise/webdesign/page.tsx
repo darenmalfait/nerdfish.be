@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { EyeIcon, MessageSquare, Smartphone, Zap } from 'lucide-react'
+import { PencilLine, Smartphone } from 'lucide-react'
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
@@ -77,29 +77,19 @@ async function WebDesignFeaturesSection() {
 		<Section>
 			<SectionHeader>
 				<SectionHeaderTitle>{t('features.title')}</SectionHeaderTitle>
-				<SectionHeaderSubtitle>{t('features.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
 			<Features
+				layout={{ maxCols: '2' }}
 				items={[
 					{
 						title: t('features.items.0.title'),
 						description: t('features.items.0.description'),
-						icon: <EyeIcon />,
+						icon: <PencilLine />,
 					},
 					{
 						title: t('features.items.1.title'),
 						description: t('features.items.1.description'),
 						icon: <Smartphone />,
-					},
-					{
-						title: t('features.items.2.title'),
-						description: t('features.items.2.description'),
-						icon: <MessageSquare />,
-					},
-					{
-						title: t('features.items.3.title'),
-						description: t('features.items.3.description'),
-						icon: <Zap />,
 					},
 				]}
 			/>

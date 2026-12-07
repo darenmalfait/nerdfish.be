@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Layers, Palette, Users } from 'lucide-react'
+import { BookOpen, Palette } from 'lucide-react'
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
@@ -74,21 +74,17 @@ async function BrandingFeaturesSection() {
 				<SectionHeaderSubtitle>{t('features.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
 			<Features
+				layout={{ maxCols: '2' }}
 				items={[
 					{
 						title: t('features.items.0.title'),
 						description: t('features.items.0.description'),
-						icon: <Palette />,
+						icon: <BookOpen />,
 					},
 					{
 						title: t('features.items.1.title'),
 						description: t('features.items.1.description'),
-						icon: <Layers />,
-					},
-					{
-						title: t('features.items.2.title'),
-						description: t('features.items.2.description'),
-						icon: <Users />,
+						icon: <Palette />,
 					},
 				]}
 			/>

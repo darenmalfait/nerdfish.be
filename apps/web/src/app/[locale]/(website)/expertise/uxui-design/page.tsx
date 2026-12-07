@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Layout, Lightbulb, LineChart } from 'lucide-react'
+import { CalendarDays, Code } from 'lucide-react'
 import { type Metadata } from 'next'
 import { getAlternateLanguages, getPathname } from 'routing'
 
@@ -78,24 +78,17 @@ async function UxUiDesignFeaturesSection() {
 				<SectionHeaderSubtitle>{t('features.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
 			<Features
-				layout={{
-					maxCols: '3',
-				}}
+				layout={{ maxCols: '2' }}
 				items={[
-					{
-						title: t('features.items.3.title'),
-						description: t('features.items.3.description'),
-						icon: <Lightbulb />,
-					},
 					{
 						title: t('features.items.0.title'),
 						description: t('features.items.0.description'),
-						icon: <Layout />,
+						icon: <Code />,
 					},
 					{
-						title: t('features.items.2.title'),
-						description: t('features.items.2.description'),
-						icon: <LineChart />,
+						title: t('features.items.1.title'),
+						description: t('features.items.1.description'),
+						icon: <CalendarDays />,
 					},
 				]}
 			/>
@@ -146,9 +139,9 @@ async function UxUiDesignPricingSection() {
 						title: t('pricing.items.0.title'),
 						description: t('pricing.items.0.description'),
 						features: [
+							t('pricing.items.0.features.0'),
 							t('pricing.items.0.features.1'),
 							t('pricing.items.0.features.2'),
-							t('pricing.items.0.features.3'),
 						],
 						href: '/contact',
 						buttonText: t('pricing.items.0.cta'),
@@ -158,10 +151,10 @@ async function UxUiDesignPricingSection() {
 						isPopular: true,
 						description: t('pricing.items.1.description'),
 						features: [
+							t('pricing.items.1.features.0'),
 							t('pricing.items.1.features.1'),
 							t('pricing.items.1.features.2'),
 							t('pricing.items.1.features.3'),
-							t('pricing.items.1.features.4'),
 						],
 						href: '/contact',
 						buttonText: t('pricing.items.1.cta'),

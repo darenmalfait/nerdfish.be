@@ -52,20 +52,12 @@
 			"features": {
 				"items": {
 					"0": {
-						"description": "Ik design en bouw voor dat specifieke project.",
-						"title": "Maatwerk"
+						"description": "Je praat met de persoon die je site ontwerpt en bouwt. Geen accountmanagers ertussen.",
+						"title": "Eén aanspreekpunt"
 					},
 					"1": {
-						"description": "React en moderne front-end. Responsieve sites die mensen kunnen gebruiken.",
-						"title": "Front-end"
-					},
-					"2": {
-						"description": "Duidelijke communicatie, oplevering, en support na livegang.",
-						"title": "Lopend werk"
-					},
-					"3": {
-						"description": "Snelle laadtijden en navigatie die klopt.",
-						"title": "Performance"
+						"description": "Na de lancering los ik bugs op en doe ik kleine aanpassingen, per uur gefactureerd.",
+						"title": "Hulp na de lancering"
 					}
 				},
 				"title": "Hoe ik werk"
@@ -400,20 +392,16 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Branding die bij het bedrijf past.",
-							"title": "Branding op maat"
+							"description": "Een korte gids voor je kleuren, typografie en logogebruik, zodat anderen ze juist toepassen.",
+							"title": "Huisstijlgids"
 						},
 						"1": {
-							"description": "Dezelfde uitstraling op de plekken waar je verschijnt.",
-							"title": "Consistentie over platforms"
-						},
-						"2": {
-							"description": "Ik design het samen met jou, niet in het luchtledige.",
-							"title": "Samen ontwerpen"
+							"description": "Kleuren en typografie aangeleverd in een vorm die je website meteen kan gebruiken.",
+							"title": "Klaar voor je website"
 						}
 					},
 					"subtitle": "Identiteit die je kunt hergebruiken.",
-					"title": "Hoe ik werk"
+					"title": "Wat je krijgt"
 				},
 				"hero": {
 					"subtitle": "Logo's, huisstijl en digitale assets.",
@@ -451,7 +439,7 @@
 							"question": "Hoe lang duurt het designproces?"
 						},
 						"3": {
-							"answer": "Gebruikersonderzoek, wireframes, interface-ontwerp, en interactieve prototypes om te testen.",
+							"answer": "Wireframes, interface-ontwerp en interactieve prototypes om te testen.",
 							"question": "Wat is er inbegrepen in het designproces?"
 						},
 						"4": {
@@ -465,23 +453,15 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Layouts en flows als wireframes en interactieve prototypes.",
-							"title": "Wireframing en prototyping"
+							"description": "Ontwerpen die echt te bouwen zijn, omdat ik ze zelf ook bouw.",
+							"title": "Ontworpen door een developer"
 						},
 						"1": {
-							"description": "Ontwerpkeuzes op basis van hoe mensen het product gebruiken.",
-							"title": "Gebruikersonderzoek"
-						},
-						"2": {
-							"description": "Elke actie moet soepel aanvoelen.",
-							"title": "Interactie-ontwerp"
-						},
-						"3": {
-							"description": "UI in Figma.",
-							"title": "Webdesign"
+							"description": "Een basisontwerp duurt 2–3 weken, een groter project 4–8.",
+							"title": "2–8 weken"
 						}
 					},
-					"subtitle": "Onderzoek, wireframes, UI.",
+					"subtitle": "Wireframes, prototypes, UI.",
 					"title": "UX/UI"
 				},
 				"hero": {
@@ -492,24 +472,22 @@
 					"items": {
 						"0": {
 							"cta": "Begin nu",
-							"description": "Onderzoek, wireframes, basis-UI, één revisie.",
+							"description": "Wireframes, basis-UI, één revisie.",
 							"features": {
-								"0": "Gebruikersonderzoek",
-								"1": "Wireframes",
-								"2": "Basis UI Design",
-								"3": "Één revisieronde"
+								"0": "Wireframes",
+								"1": "Basis UI Design",
+								"2": "Één revisieronde"
 							},
 							"title": "Basis"
 						},
 						"1": {
 							"cta": "Neem contact op",
-							"description": "Onderzoek, prototypes, volledige UI, design system.",
+							"description": "Prototypes, volledige UI, design system.",
 							"features": {
-								"0": "Uitgebreid gebruikersonderzoek",
-								"1": "Wireframes & Prototypes",
-								"2": "Volledig UI Design",
-								"3": "Meerdere revisies",
-								"4": "Design System"
+								"0": "Wireframes & Prototypes",
+								"1": "Volledig UI Design",
+								"2": "Meerdere revisies",
+								"3": "Design System"
 							},
 							"title": "Professional"
 						},
@@ -573,23 +551,14 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Ontwerpen die bij je merk passen.",
-							"title": "Laat het opvallen"
+							"description": "Pagina's en berichten staan in Sanity, zodat je tekst en foto's zelf kunt wijzigen.",
+							"title": "Zelf aanpassen"
 						},
 						"1": {
-							"description": "Werkt op telefoon en desktop.",
-							"title": "Responsief ontwerp"
-						},
-						"2": {
-							"description": "Layouts en calls-to-action gericht op leads, verkoop, of waar de site voor is.",
-							"title": "Conversiegericht ontwerp"
-						},
-						"3": {
-							"description": "Snelle laadtijden.",
-							"title": "Performance"
+							"description": "Elke pagina is ontworpen en gecontroleerd op smartphone-, tablet- en desktopformaat.",
+							"title": "Getest op elk scherm"
 						}
 					},
-					"subtitle": "Responsief, en gebouwd om te converteren.",
 					"title": "Wat je krijgt"
 				},
 				"hero": {

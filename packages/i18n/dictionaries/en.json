@@ -52,20 +52,12 @@
 			"features": {
 				"items": {
 					"0": {
-						"description": "I design and build for that specific project.",
-						"title": "Custom work"
+						"description": "You talk to the person who designs and builds your site. No account managers in between.",
+						"title": "One person, start to finish"
 					},
 					"1": {
-						"description": "React and modern front-end. Responsive sites people can use.",
-						"title": "Front-end"
-					},
-					"2": {
-						"description": "Clear communication, delivery, and support after launch.",
-						"title": "Ongoing work"
-					},
-					"3": {
-						"description": "Fast load times and navigation that makes sense.",
-						"title": "Performance"
+						"description": "After launch I fix bugs and make small changes, billed per hour.",
+						"title": "Help after launch"
 					}
 				},
 				"title": "How I work"
@@ -400,20 +392,16 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Branding that matches the business.",
-							"title": "Custom branding"
+							"description": "A short guide to your colors, type and logo use, so others apply them correctly.",
+							"title": "Brand guidelines"
 						},
 						"1": {
-							"description": "The same look across the places you show up.",
-							"title": "Consistency across platforms"
-						},
-						"2": {
-							"description": "I design it with you, not in a vacuum.",
-							"title": "Collaborative process"
+							"description": "Colors and type delivered in a form your website can use directly.",
+							"title": "Ready for your website"
 						}
 					},
 					"subtitle": "Identity you can reuse.",
-					"title": "How I work"
+					"title": "What you get"
 				},
 				"hero": {
 					"subtitle": "Logos, guidelines, and digital assets.",
@@ -424,7 +412,7 @@
 		"uxui-design": {
 			"page": {
 				"_meta": {
-					"description": "Freelance UX/UI design in Harelbeke (and remote). User-centred interfaces for web and apps — research, wireframes and UI aligned with your business goals.",
+					"description": "Freelance UX/UI design in Harelbeke (and remote). User-centred interfaces for web and apps — wireframes, prototypes and UI aligned with your business goals.",
 					"title": "UX/UI design in Harelbeke"
 				},
 				"blog": {
@@ -451,7 +439,7 @@
 							"question": "How long does the design process take?"
 						},
 						"3": {
-							"answer": "User research, wireframes, interface design, and interactive prototypes for testing.",
+							"answer": "Wireframes, interface design, and interactive prototypes for testing.",
 							"question": "What's included in the design process?"
 						},
 						"4": {
@@ -465,23 +453,15 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Interfaces that guide people through the task they came for.",
-							"title": "User-centered design"
+							"description": "Designs that can actually be built, because I build them too.",
+							"title": "Designed by a developer"
 						},
 						"1": {
-							"description": "Design decisions based on how people use the product.",
-							"title": "User research"
-						},
-						"2": {
-							"description": "Design that helps people take the next step.",
-							"title": "Conversion"
-						},
-						"3": {
-							"description": "UI in Figma.",
-							"title": "Web design"
+							"description": "A basic design takes 2–3 weeks, a larger project 4–8.",
+							"title": "2–8 weeks"
 						}
 					},
-					"subtitle": "Research, wireframes, UI.",
+					"subtitle": "Wireframes, prototypes, UI.",
 					"title": "UX/UI"
 				},
 				"hero": {
@@ -492,24 +472,22 @@
 					"items": {
 						"0": {
 							"cta": "Get started",
-							"description": "Research, wireframes, basic UI, one revision.",
+							"description": "Wireframes, basic UI, one revision.",
 							"features": {
-								"0": "User Research",
-								"1": "Wireframes",
-								"2": "Basic UI Design",
-								"3": "One revision round"
+								"0": "Wireframes",
+								"1": "Basic UI Design",
+								"2": "One revision round"
 							},
 							"title": "Basic"
 						},
 						"1": {
 							"cta": "Contact me",
-							"description": "Research, prototypes, full UI, design system.",
+							"description": "Prototypes, full UI, design system.",
 							"features": {
-								"0": "In-depth User Research",
-								"1": "Wireframes & Prototypes",
-								"2": "Complete UI Design",
-								"3": "Multiple revisions",
-								"4": "Design System"
+								"0": "Wireframes & Prototypes",
+								"1": "Complete UI Design",
+								"2": "Multiple revisions",
+								"3": "Design System"
 							},
 							"title": "Professional"
 						},
@@ -573,23 +551,14 @@
 				"features": {
 					"items": {
 						"0": {
-							"description": "Custom designs that match your brand.",
-							"title": "Make it stand out"
+							"description": "Pages and posts live in Sanity, so you can change text and photos without me.",
+							"title": "Edit it yourself"
 						},
 						"1": {
-							"description": "Works on phones and desktops.",
-							"title": "Responsive design"
-						},
-						"2": {
-							"description": "Layouts and calls-to-action aimed at leads, sales, or whatever the site is for.",
-							"title": "Conversion-focused design"
-						},
-						"3": {
-							"description": "Fast load times.",
-							"title": "Performance"
+							"description": "Every page is designed and checked at phone, tablet and desktop width.",
+							"title": "Tested on every screen"
 						}
 					},
-					"subtitle": "Responsive, and built to convert.",
 					"title": "What you get"
 				},
 				"hero": {
