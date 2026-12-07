@@ -68,7 +68,6 @@
 						"title": "Performance"
 					}
 				},
-				"subtitle": "Maatwerk, React, communicatie, performance.",
 				"title": "Hoe ik werk"
 			},
 			"hero": {
@@ -251,7 +250,7 @@
 				},
 				"cta": {
 					"label": "Neem contact op",
-					"subtitle": "Laten we praten.",
+					"subtitle": "Ik antwoord meestal binnen een dag.",
 					"title": "Heb je een project in gedachten?"
 				},
 				"desk-storage": {
@@ -414,10 +413,10 @@
 						}
 					},
 					"subtitle": "Identiteit die je kunt hergebruiken.",
-					"title": "Logo's, richtlijnen, assets"
+					"title": "Hoe ik werk"
 				},
 				"hero": {
-					"subtitle": "Breng je online aanwezigheid offline",
+					"subtitle": "Logo's, huisstijl en digitale assets.",
 					"title": "Branding"
 				}
 			}
@@ -434,7 +433,7 @@
 				},
 				"cta": {
 					"label": "Neem contact op",
-					"subtitle": "Laten we praten",
+					"subtitle": "Ik antwoord meestal binnen een dag.",
 					"title": "UX/UI-werk nodig?"
 				},
 				"faq": {
@@ -542,7 +541,7 @@
 				},
 				"cta": {
 					"label": "Neem contact op",
-					"subtitle": "Laten we praten",
+					"subtitle": "Ik antwoord meestal binnen een dag.",
 					"title": "Heb je een website in gedachten?"
 				},
 				"faq": {
@@ -648,7 +647,7 @@
 		"readMoreAbout": "Lees meer over {subject}"
 	},
 	"footer": {
-		"follow-us": "volg ons",
+		"follow-us": "Volg mij",
 		"pages": "Pagina's",
 		"privacy": "Privacybeleid",
 		"tagline": "Development met de gebruikerservaring in gedachten. De code van deze website is <link>open source</link>."
@@ -762,7 +761,7 @@
 			},
 			"cta": {
 				"action": "Neem contact op",
-				"subtitle": "Laten we praten.",
+				"subtitle": "Ik antwoord meestal binnen een dag.",
 				"title": "Heb je een project in gedachten?"
 			},
 			"features": {
@@ -772,9 +771,8 @@
 				},
 				"freelance": {
 					"description": "React en TypeScript voor webapplicaties.",
-					"title": "Javascript Consultancy"
+					"title": "JavaScript Consultancy"
 				},
-				"subtitle": "Webdesign, UX/UI, branding en React.",
 				"title": "Wat ik bouw",
 				"uxui-design": {
 					"description": "Interfaces die duidelijk zijn om te gebruiken.",
@@ -888,7 +886,7 @@
 			},
 			"contact": {
 				"cta": {
-					"subtitle": "Neem contact op.",
+					"subtitle": "Ik antwoord meestal binnen een dag.",
 					"title": "Heb je een project?"
 				}
 			},
@@ -903,7 +901,7 @@
 			"webdesign": {
 				"cta": {
 					"label": "Contact",
-					"subtitle": "Laten we praten.",
+					"subtitle": "Ik antwoord meestal binnen een dag.",
 					"title": "Heb je een website in gedachten?"
 				},
 				"subtitle": "Sites die ik heb gebouwd.",

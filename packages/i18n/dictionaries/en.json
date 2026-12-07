@@ -68,7 +68,6 @@
 						"title": "Performance"
 					}
 				},
-				"subtitle": "Custom work, React, communication, performance.",
 				"title": "How I work"
 			},
 			"hero": {
@@ -251,7 +250,7 @@
 				},
 				"cta": {
 					"label": "Contact me",
-					"subtitle": "Let's talk.",
+					"subtitle": "I usually reply within a day.",
 					"title": "Got a project in mind?"
 				},
 				"desk-storage": {
@@ -414,10 +413,10 @@
 						}
 					},
 					"subtitle": "Identity you can reuse.",
-					"title": "Logos, guidelines, assets"
+					"title": "How I work"
 				},
 				"hero": {
-					"subtitle": "Take your online presence offline",
+					"subtitle": "Logos, guidelines, and digital assets.",
 					"title": "Branding"
 				}
 			}
@@ -434,7 +433,7 @@
 				},
 				"cta": {
 					"label": "Get in touch",
-					"subtitle": "Let's talk",
+					"subtitle": "I usually reply within a day.",
 					"title": "Need UX/UI work?"
 				},
 				"faq": {
@@ -542,7 +541,7 @@
 				},
 				"cta": {
 					"label": "Get in touch",
-					"subtitle": "Let's talk",
+					"subtitle": "I usually reply within a day.",
 					"title": "Got a website in mind?"
 				},
 				"faq": {
@@ -648,7 +647,7 @@
 		"readMoreAbout": "Read more about {subject}"
 	},
 	"footer": {
-		"follow-us": "follow us",
+		"follow-us": "Follow me",
 		"pages": "Pages",
 		"privacy": "Privacy policy",
 		"tagline": "Development with user experience in mind. The code of this website is <link>open-source</link>."
@@ -762,7 +761,7 @@
 			},
 			"cta": {
 				"action": "Contact me",
-				"subtitle": "Let's talk.",
+				"subtitle": "I usually reply within a day.",
 				"title": "Have you got a project in mind?"
 			},
 			"features": {
@@ -772,9 +771,8 @@
 				},
 				"freelance": {
 					"description": "React and TypeScript for web applications.",
-					"title": "Javascript Consulting"
+					"title": "JavaScript Consulting"
 				},
-				"subtitle": "Web design, UX/UI, branding, and React.",
 				"title": "What I build",
 				"uxui-design": {
 					"description": "Interfaces that are clear to use.",
@@ -888,7 +886,7 @@
 			},
 			"contact": {
 				"cta": {
-					"subtitle": "Get in touch.",
+					"subtitle": "I usually reply within a day.",
 					"title": "Got a project?"
 				}
 			},
@@ -903,7 +901,7 @@
 			"webdesign": {
 				"cta": {
 					"label": "Contact",
-					"subtitle": "Let's talk.",
+					"subtitle": "I usually reply within a day.",
 					"title": "Got a website in mind?"
 				},
 				"subtitle": "Sites I've built.",

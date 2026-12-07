@@ -105,7 +105,6 @@ async function AboutFeaturesSection() {
 		<Section>
 			<SectionHeader>
 				<SectionHeaderTitle>{t('features.title')}</SectionHeaderTitle>
-				<SectionHeaderSubtitle>{t('features.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
 			<Features
 				items={[
