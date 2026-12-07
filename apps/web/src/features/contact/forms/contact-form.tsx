@@ -202,13 +202,7 @@ function FormSubmitSection({
 	if (isSubmitted) {
 		return (
 			<Alert variant="success" className="mt-casual">
-				<AlertTitle>Success</AlertTitle>
-				<AlertDescription>
-					{t('success')}
-					<span role="img" aria-label="party popper">
-						🎉
-					</span>
-				</AlertDescription>
+				<AlertDescription>{t('success')}</AlertDescription>
 			</Alert>
 		)
 	}

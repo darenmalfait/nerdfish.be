@@ -5,7 +5,6 @@ import { getCategoryBackground } from '@repo/design-system/components/category-i
 import {
 	HighlightCard,
 	HighlightCardCTA,
-	HighlightCardCategory,
 	HighlightCardContent,
 	HighlightCardDescription,
 	HighlightCardImage,
@@ -26,16 +25,15 @@ export async function Highlights(props: HighlightsProps) {
 	return (
 		<div className="gap-acquaintances flex flex-col">
 			{items.map((item) => {
-				const { id, title, category, description, image, href } = item
+				const { id, title, description, image, href } = item
 
 				return (
 					<HighlightCard
 						key={title}
-						// Expertise items share one category label, so tint by topic id instead
+						// Expertise items have no category to tint by, so use the topic id
 						className={getCategoryBackground(id)}
 					>
 						<HighlightCardContent>
-							<HighlightCardCategory value={category} />
 							<HighlightCardTitle>{title}</HighlightCardTitle>
 							<HighlightCardDescription>{description}</HighlightCardDescription>
 							{href ? (

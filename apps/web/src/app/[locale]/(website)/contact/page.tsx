@@ -6,7 +6,6 @@ import { getAlternateLanguages, getPathname } from 'routing'
 import {
 	Section,
 	SectionHeader,
-	SectionHeaderLabel,
 	SectionHeaderSubtitle,
 	SectionHeaderTitle,
 } from '@repo/design-system/components/section'
@@ -55,7 +54,6 @@ async function ContactHero() {
 			<div className="gap-acquaintances grid items-center lg:grid-cols-12">
 				<div className="lg:col-span-7">
 					<SectionHeader eager align="start" className="mb-0">
-						<SectionHeaderLabel>{t('title')}</SectionHeaderLabel>
 						<SectionHeaderTitle as="h1" className="lg:text-6xl">
 							{t('contact.title')}
 						</SectionHeaderTitle>

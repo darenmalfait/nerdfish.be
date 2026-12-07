@@ -750,7 +750,6 @@
 				"title": "Freelance web developer & designer | Harelbeke"
 			},
 			"blog": {
-				"label": "Writing",
 				"subtitle": "Read my latest blog posts",
 				"title": "Blog"
 			},
@@ -776,7 +775,6 @@
 					"description": "React and TypeScript for web applications.",
 					"title": "Javascript Consulting"
 				},
-				"label": "Services",
 				"subtitle": "Web design, UX/UI, branding, and React.",
 				"title": "What I build",
 				"uxui-design": {
@@ -810,7 +808,6 @@
 					},
 					"title": "Branding"
 				},
-				"category": "Expertise",
 				"freelance": {
 					"description": "React and TypeScript consulting for web applications.",
 					"image": {

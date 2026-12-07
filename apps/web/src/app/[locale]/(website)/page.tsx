@@ -59,7 +59,6 @@ async function HomeFeaturesSection() {
 	return (
 		<Section>
 			<SectionHeader>
-				<SectionHeaderLabel>{t('features.label')}</SectionHeaderLabel>
 				<SectionHeaderTitle>{t('features.title')}</SectionHeaderTitle>
 				<SectionHeaderSubtitle>{t('features.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
@@ -129,7 +128,6 @@ async function HomeHighlightsSection() {
 							src: '/images/blog/remix-impressions.jpg',
 							alt: t('highlights.webdesign.image.alt'),
 						},
-						category: t('highlights.category'),
 						title: t('highlights.webdesign.title'),
 						description: t('highlights.webdesign.description'),
 						href: '/expertise/webdesign',
@@ -140,7 +138,6 @@ async function HomeHighlightsSection() {
 							src: '/images/blog/clean-desk-freelance.jpg',
 							alt: t('highlights.freelance.image.alt'),
 						},
-						category: t('highlights.category'),
 						title: t('highlights.freelance.title'),
 						description: t('highlights.freelance.description'),
 						href: '/about',
@@ -151,7 +148,6 @@ async function HomeHighlightsSection() {
 							src: '/images/blog/branding-highlight.jpg',
 							alt: t('highlights.branding.image.alt'),
 						},
-						category: t('highlights.category'),
 						title: t('highlights.branding.title'),
 						description: t('highlights.branding.description'),
 						href: '/expertise/branding',
@@ -168,7 +164,6 @@ async function HomeBlogSection() {
 	return (
 		<Section>
 			<SectionHeader>
-				<SectionHeaderLabel>{t('blog.label')}</SectionHeaderLabel>
 				<SectionHeaderTitle>{t('blog.title')}</SectionHeaderTitle>
 				<SectionHeaderSubtitle>{t('blog.subtitle')}</SectionHeaderSubtitle>
 			</SectionHeader>
