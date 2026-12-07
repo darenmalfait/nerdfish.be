@@ -798,31 +798,6 @@
 					"region": "West-Vlaanderen"
 				},
 				"jobTitle": "Freelance webdeveloper & designer"
-			},
-			"highlights": {
-				"branding": {
-					"description": "Van logo's tot digitale graphics.",
-					"image": {
-						"alt": "Kleurenstalen en brandingmateriaal"
-					},
-					"title": "Branding"
-				},
-				"freelance": {
-					"description": "React- en TypeScript-consultancy voor webapplicaties.",
-					"image": {
-						"alt": "Persoon werkt op een laptop aan een net bureau"
-					},
-					"title": "React & TypeScript"
-				},
-				"subtitle": "Websites, React en branding.",
-				"title": "Expertise",
-				"webdesign": {
-					"description": "Websites die je merk laten zien en die bezoekers kunnen gebruiken.",
-					"image": {
-						"alt": "Laptop met code op een houten bureau"
-					},
-					"title": "Webdesign"
-				}
 			}
 		}
 	},

@@ -798,31 +798,6 @@
 					"region": "West Flanders"
 				},
 				"jobTitle": "Freelance web developer & designer"
-			},
-			"highlights": {
-				"branding": {
-					"description": "From logos to digital graphics.",
-					"image": {
-						"alt": "Color swatches and branding design materials"
-					},
-					"title": "Branding"
-				},
-				"freelance": {
-					"description": "React and TypeScript consulting for web applications.",
-					"image": {
-						"alt": "Person working on a laptop at a clean desk"
-					},
-					"title": "React & TypeScript"
-				},
-				"subtitle": "Websites, React, and branding.",
-				"title": "Expertise",
-				"webdesign": {
-					"description": "Websites that show your brand and that visitors can use.",
-					"image": {
-						"alt": "Laptop with code on a wooden desk"
-					},
-					"title": "Web design"
-				}
 			}
 		}
 	},

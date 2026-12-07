@@ -22,7 +22,6 @@ import { createMetadata } from '@repo/seo/metadata'
 import { BlogOverview } from '~/features/blog/components/blog-overview'
 import { Cta } from '~/features/site/components/cta'
 import { Features } from '~/features/site/components/features'
-import { Highlights } from '~/features/site/components/highlights'
 import { HomeJsonLd } from '~/features/site/components/home-json-ld'
 import { WelcomeHero } from '~/features/site/components/welcome-hero/welcome-hero'
 import { Testimonials } from '~/features/testimonials/components/testimonials'
@@ -108,56 +107,6 @@ async function HomeCtaSection() {
 	)
 }
 
-async function HomeHighlightsSection() {
-	const t = await getTranslations('home.page')
-
-	return (
-		<Section>
-			<SectionHeader>
-				<SectionHeaderTitle>{t('highlights.title')}</SectionHeaderTitle>
-				<SectionHeaderSubtitle>
-					{t('highlights.subtitle')}
-				</SectionHeaderSubtitle>
-			</SectionHeader>
-
-			<Highlights
-				items={[
-					{
-						id: 'webdesign',
-						image: {
-							src: '/images/blog/remix-impressions.jpg',
-							alt: t('highlights.webdesign.image.alt'),
-						},
-						title: t('highlights.webdesign.title'),
-						description: t('highlights.webdesign.description'),
-						href: '/expertise/webdesign',
-					},
-					{
-						id: 'freelance',
-						image: {
-							src: '/images/blog/clean-desk-freelance.jpg',
-							alt: t('highlights.freelance.image.alt'),
-						},
-						title: t('highlights.freelance.title'),
-						description: t('highlights.freelance.description'),
-						href: '/about',
-					},
-					{
-						id: 'branding',
-						image: {
-							src: '/images/blog/branding-highlight.jpg',
-							alt: t('highlights.branding.image.alt'),
-						},
-						title: t('highlights.branding.title'),
-						description: t('highlights.branding.description'),
-						href: '/expertise/branding',
-					},
-				]}
-			/>
-		</Section>
-	)
-}
-
 async function HomeBlogSection() {
 	const t = await getTranslations('home.page')
 
@@ -205,9 +154,6 @@ export default async function HomePage(props: PageProps) {
 
 			<Suspense fallback={null}>
 				<HomeFeaturesSection />
-			</Suspense>
-			<Suspense fallback={null}>
-				<HomeHighlightsSection />
 			</Suspense>
 			<Suspense fallback={null}>
 				<Section>
