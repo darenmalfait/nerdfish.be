@@ -70,7 +70,7 @@ async function ContactHero() {
 						<ContactCopyEmailButton />
 					</div>
 
-					<ul className="mt-friends gap-x-casual gap-y-best-friends text-foreground-muted flex flex-wrap text-sm">
+					<ul className="mt-casual gap-x-casual gap-y-best-friends text-foreground-muted flex flex-wrap text-sm">
 						<li className="gap-best-friends flex items-center">
 							<Building2Icon aria-hidden className="size-4" />
 							{companyInfo.companyName}
