@@ -1,12 +1,12 @@
 'use client'
 
 import { useState } from 'react'
+import { Button } from '@nerdfish/react/button'
 import { Drawer, DrawerContent, DrawerTitle } from '@nerdfish/react/drawer'
 import { Skeleton } from '@nerdfish/react/skeleton'
 import { ArrowRightIcon } from 'lucide-react'
 import dynamic from 'next/dynamic'
 
-import { MagnetButton } from '@repo/design-system/components/magnet'
 import {
 	SectionHeader,
 	SectionHeaderSubtitle,
@@ -28,14 +28,14 @@ export function ContactFormViaButton() {
 
 	return (
 		<>
-			<MagnetButton
+			<Button
 				size="xl"
 				className="group flex items-center"
 				onClick={() => setContactFormOpen(true)}
 			>
 				{t('openFormLabel')}
 				<ArrowRightIcon className="ml-best-friends group-hover:translate-x-bff size-6 transition-transform motion-reduce:transition-none" />
-			</MagnetButton>
+			</Button>
 
 			<Drawer
 				repositionInputs={false}

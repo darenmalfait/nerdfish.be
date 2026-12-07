@@ -1,7 +1,7 @@
 import { type ComponentProps, type ElementType, type ReactNode } from 'react'
+import { Button } from '@nerdfish/react/button'
 import { ArrowRightIcon } from 'lucide-react'
 
-import { MagnetButton } from '@repo/design-system/components/magnet'
 import {
 	Section,
 	SectionHeader,
@@ -60,7 +60,7 @@ export function HeroCTA({
 	...props
 }: ComponentProps<typeof Link>) {
 	return (
-		<MagnetButton
+		<Button
 			size="lg"
 			className="mt-casual group rounded-full"
 			render={

@@ -1,7 +1,6 @@
-import { type ButtonProps } from '@nerdfish/react/button'
+import { Button, type ButtonProps } from '@nerdfish/react/button'
 import Link from 'next/link'
 
-import { MagnetButton } from '@repo/design-system/components/magnet'
 import { stripPreSlash } from '@repo/lib/utils/string'
 
 function PortableButton({
@@ -17,7 +16,7 @@ function PortableButton({
 
 	return (
 		<div className="inline-block w-auto">
-			<MagnetButton
+			<Button
 				variant={variant}
 				className="cursor-pointer no-underline"
 				size="lg"
