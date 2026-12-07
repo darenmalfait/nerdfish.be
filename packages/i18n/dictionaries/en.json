@@ -521,7 +521,7 @@
 								"1": "Full Design Process",
 								"2": "Ongoing Support"
 							},
-							"title": "Enterprise"
+							"title": "Custom"
 						}
 					},
 					"subtitle": "Pick a package, or I scope it with you.",
@@ -604,10 +604,10 @@
 							"features": {
 								"0": "1-5 pages",
 								"1": "Responsive website",
-								"2": "SSL Secure",
-								"3": "SEO optimized"
+								"2": "SEO basics"
 							},
-							"title": "Starter"
+							"title": "Starter",
+							"price": "From €500"
 						},
 						"1": {
 							"cta": "Ask for a quote",
@@ -615,9 +615,8 @@
 							"features": {
 								"0": "1-10 pages",
 								"1": "Content Management System",
-								"2": "SSL Secure",
-								"3": "Responsive website",
-								"4": "Webshop/Ecommerce"
+								"2": "Responsive website",
+								"3": "Webshop/Ecommerce"
 							},
 							"title": "Business"
 						},

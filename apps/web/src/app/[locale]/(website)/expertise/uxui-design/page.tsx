@@ -145,7 +145,6 @@ async function UxUiDesignPricingSection() {
 					{
 						title: t('pricing.items.0.title'),
 						description: t('pricing.items.0.description'),
-						price: 'TBD',
 						features: [
 							t('pricing.items.0.features.1'),
 							t('pricing.items.0.features.2'),
@@ -158,7 +157,6 @@ async function UxUiDesignPricingSection() {
 						title: t('pricing.items.1.title'),
 						isPopular: true,
 						description: t('pricing.items.1.description'),
-						price: 'TBD',
 						features: [
 							t('pricing.items.1.features.1'),
 							t('pricing.items.1.features.2'),
@@ -171,7 +169,6 @@ async function UxUiDesignPricingSection() {
 					{
 						title: t('pricing.items.2.title'),
 						description: t('pricing.items.2.description'),
-						price: 'TBD',
 						features: [
 							t('pricing.items.2.features.0'),
 							t('pricing.items.2.features.1'),

@@ -149,12 +149,11 @@ async function WebDesignPricingSection() {
 					{
 						title: t('pricing.items.0.title'),
 						description: t('pricing.items.0.description'),
-						price: 'TBD',
+						price: t('pricing.items.0.price'),
 						features: [
 							t('pricing.items.0.features.0'),
 							t('pricing.items.0.features.1'),
 							t('pricing.items.0.features.2'),
-							t('pricing.items.0.features.3'),
 						],
 						href: '/contact',
 						buttonText: t('pricing.items.0.cta'),
@@ -163,13 +162,11 @@ async function WebDesignPricingSection() {
 						title: t('pricing.items.1.title'),
 						isPopular: true,
 						description: t('pricing.items.1.description'),
-						price: 'TBD',
 						features: [
 							t('pricing.items.1.features.0'),
 							t('pricing.items.1.features.1'),
 							t('pricing.items.1.features.2'),
 							t('pricing.items.1.features.3'),
-							t('pricing.items.1.features.4'),
 						],
 						href: '/contact',
 						buttonText: t('pricing.items.1.cta'),
@@ -177,7 +174,6 @@ async function WebDesignPricingSection() {
 					{
 						title: t('pricing.items.2.title'),
 						description: t('pricing.items.2.description'),
-						price: 'TBD',
 						features: [
 							t('pricing.items.2.features.0'),
 							t('pricing.items.2.features.1'),

@@ -7,6 +7,7 @@ import {
 	PriceCardFeature,
 	PriceCardFeatures,
 	PriceCardHeader,
+	PriceCardPrice,
 	PriceCardTitle,
 } from '@repo/design-system/components/price-card'
 import { useTranslations } from '@repo/i18n/client'
@@ -49,6 +50,7 @@ export function Pricing(props: PricingProps) {
 					>
 						<PriceCardHeader>
 							<PriceCardTitle>{item.title}</PriceCardTitle>
+							<PriceCardPrice />
 							<PriceCardDescription>{item.description}</PriceCardDescription>
 						</PriceCardHeader>
 						<PriceCardFeatures>
