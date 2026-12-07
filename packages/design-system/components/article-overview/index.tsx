@@ -248,7 +248,7 @@ function ArticleCardKicker({ article }: { article: Article }) {
 function FeaturedArticle() {
 	const {
 		state: { featuredArticle: article },
-		meta: { readMoreLabel, searchEnabled, cardImageVariant },
+		meta: { searchEnabled, cardImageVariant },
 	} = useArticleOverview()
 
 	if (!article) return null
@@ -258,7 +258,6 @@ function FeaturedArticle() {
 			<ArticleCardImage
 				alt=""
 				src={article.image?.src}
-				readMoreLabel={readMoreLabel}
 				base64Placeholder={article.base64Placeholder}
 				variant={cardImageVariant}
 				className="aspect-video md:aspect-21/9"
@@ -299,7 +298,7 @@ export function ArticleOverviewContentGrid({
 export function ArticleOverviewArticleCards() {
 	const {
 		state: { visibleArticles },
-		meta: { readMoreLabel, searchEnabled, cardImageVariant },
+		meta: { searchEnabled, cardImageVariant },
 	} = useArticleOverview()
 
 	return visibleArticles.map((article) => (
@@ -308,7 +307,6 @@ export function ArticleOverviewArticleCards() {
 				<ArticleCardImage
 					alt=""
 					src={article.image?.src}
-					readMoreLabel={readMoreLabel}
 					base64Placeholder={article.base64Placeholder}
 					variant={cardImageVariant}
 				/>

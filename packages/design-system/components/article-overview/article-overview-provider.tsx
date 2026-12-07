@@ -35,7 +35,6 @@ interface ArticleOverviewContextProps {
 	meta: {
 		searchEnabled: boolean
 		featuredArticleEnabled: boolean
-		readMoreLabel: string
 		formatDate?: (date: string) => string
 		formatTag?: (tag: string) => string
 		cardImageVariant: ArticleCardImageVariant
@@ -66,7 +65,6 @@ export interface ArticleOverviewProviderProps {
 	searchEnabled?: boolean
 	featuredArticleEnabled?: boolean
 	customFilterFunction?: (articles: Article[], filter: string) => Article[]
-	readMoreLabel?: string
 	formatDate?: (date: string) => string
 	formatTag?: (tag: string) => string
 	cardImageVariant?: ArticleCardImageVariant
@@ -89,7 +87,6 @@ function useArticleOverviewValue({
 	allArticles,
 	featuredArticleEnabled = false,
 	customFilterFunction,
-	readMoreLabel = 'Read more',
 	formatDate,
 	formatTag,
 	cardImageVariant = 'plain',
@@ -132,7 +129,6 @@ function useArticleOverviewValue({
 			meta: {
 				searchEnabled,
 				featuredArticleEnabled,
-				readMoreLabel,
 				formatDate,
 				formatTag,
 				cardImageVariant,
@@ -147,7 +143,6 @@ function useArticleOverviewValue({
 		formatTag,
 		cardImageVariant,
 		itemsToShow,
-		readMoreLabel,
 		searchEnabled,
 		setFilter,
 	])

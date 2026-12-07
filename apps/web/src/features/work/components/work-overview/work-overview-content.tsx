@@ -54,7 +54,6 @@ export function WorkOverviewContent({
 			customFilterFunction={customFilterFunction}
 			formatTag={formatTag}
 			cardImageVariant="framed"
-			readMoreLabel={t('readMore')}
 		>
 			{searchEnabled ? (
 				<ArticleOverviewIndexHeader

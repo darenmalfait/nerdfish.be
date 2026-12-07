@@ -61,7 +61,6 @@ export function BlogOverviewContent({
 			customFilterFunction={customFilterFunction}
 			formatTag={formatTag}
 			formatDate={formatDate}
-			readMoreLabel={t('readMore')}
 		>
 			{searchEnabled ? (
 				<ArticleOverviewIndexHeader
