@@ -5,7 +5,6 @@ import { cn } from '@repo/lib/utils/class'
 import { ArrowLink } from './arrow-link'
 import { Slot } from './slot'
 import { TextBalancer } from './text-balancer'
-import { TextSlideUp } from './text-slide-up'
 
 export interface SectionProps extends ComponentProps<'section'> {
 	asChild?: boolean
@@ -109,8 +108,6 @@ export interface SectionHeaderProps extends ComponentProps<'header'> {
 		as?: ElementType
 	}
 	as?: ElementType
-	eager?: boolean
-	skipAnimation?: boolean
 }
 
 export function SectionHeader({
@@ -119,8 +116,6 @@ export function SectionHeader({
 	align = 'center',
 	cta,
 	as,
-	eager,
-	skipAnimation,
 	...props
 }: SectionHeaderProps) {
 	if (!children) return null
@@ -128,8 +123,15 @@ export function SectionHeader({
 	const Element = as ?? 'header'
 	const isCentered = align === 'center'
 
-	const content = (
-		<>
+	return (
+		<Element
+			className={cn(
+				'mb-acquaintances',
+				isCentered && 'mx-auto max-w-3xl text-center',
+				className,
+			)}
+			{...props}
+		>
 			{children}
 			{cta?.url ? (
 				<div
@@ -143,23 +145,6 @@ export function SectionHeader({
 					</ArrowLink>
 				</div>
 			) : null}
-		</>
-	)
-
-	return (
-		<Element
-			className={cn(
-				'mb-acquaintances',
-				isCentered && 'mx-auto max-w-3xl text-center',
-				className,
-			)}
-			{...props}
-		>
-			{skipAnimation ? (
-				content
-			) : (
-				<TextSlideUp eager={eager}>{content}</TextSlideUp>
-			)}
 		</Element>
 	)
 }

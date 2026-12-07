@@ -72,15 +72,11 @@ export async function Features({ items, layout }: FeaturesProps) {
 				'lg:grid-cols-4': maxCols === '4',
 			})}
 		>
-			{items.map(({ href, ...item }, i) => {
+			{items.map(({ href, ...item }) => {
 				const title = item.title ?? ''
 
 				return (
-					<li
-						key={title}
-						style={{ animationDelay: `${i * 0.2}s` }}
-						className="animate-slide-left-in motion-reduce:animate-none"
-					>
+					<li key={title}>
 						{href ? (
 							<Link
 								href={href}

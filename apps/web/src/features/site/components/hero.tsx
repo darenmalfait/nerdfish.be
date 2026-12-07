@@ -8,6 +8,7 @@ import {
 	SectionHeaderSubtitle,
 	SectionHeaderTitle,
 } from '@repo/design-system/components/section'
+import { TextSlideUp } from '@repo/design-system/components/text-slide-up'
 import { cn } from '@repo/lib/utils/class'
 
 import { Link } from '~/components/link'
@@ -85,8 +86,10 @@ export function HeroContent({
 	if (!children) return null
 
 	return (
-		<SectionHeader eager className={cn('mb-0', className)} {...props}>
-			{children}
+		<SectionHeader className={cn('mb-0', className)} {...props}>
+			<TextSlideUp eager staggerDelay={0}>
+				{children}
+			</TextSlideUp>
 		</SectionHeader>
 	)
 }

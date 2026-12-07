@@ -9,6 +9,7 @@ import {
 	SectionHeaderSubtitle,
 	SectionHeaderTitle,
 } from '@repo/design-system/components/section'
+import { TextSlideUp } from '@repo/design-system/components/text-slide-up'
 import { companyInfo } from '@repo/global-settings/company-info'
 import { getTranslations } from '@repo/i18n/server'
 import { type WithLocale } from '@repo/i18n/types'
@@ -53,13 +54,15 @@ async function ContactHero() {
 		<Section>
 			<div className="gap-acquaintances grid items-center lg:grid-cols-12">
 				<div className="lg:col-span-7">
-					<SectionHeader eager align="start" className="mb-0">
-						<SectionHeaderTitle as="h1" className="lg:text-6xl">
-							{t('contact.title')}
-						</SectionHeaderTitle>
-						<SectionHeaderSubtitle className="text-xl lg:text-2xl">
-							{t('contact.subtitle')}
-						</SectionHeaderSubtitle>
+					<SectionHeader align="start" className="mb-0">
+						<TextSlideUp eager staggerDelay={0}>
+							<SectionHeaderTitle as="h1" className="lg:text-6xl">
+								{t('contact.title')}
+							</SectionHeaderTitle>
+							<SectionHeaderSubtitle className="text-xl lg:text-2xl">
+								{t('contact.subtitle')}
+							</SectionHeaderSubtitle>
+						</TextSlideUp>
 					</SectionHeader>
 
 					<div className="mt-casual gap-friends flex flex-col items-start md:flex-row md:items-center">
