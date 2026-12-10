@@ -115,6 +115,43 @@
 			"title": "Chat"
 		}
 	},
+	"aiUse": {
+		"page": {
+			"_meta": {
+				"title": "Hoe ik AI gebruik",
+				"description": "Welke AI-tools Daren Malfait gebruikt om websites te ontwerpen en te bouwen, waarvoor, hoe het werk gecontroleerd wordt en wat er met je gegevens gebeurt."
+			},
+			"title": "Hoe ik AI gebruik",
+			"intro": "Ik gebruik AI-tools om websites te bouwen. Hier lees je welke, waarvoor ik ze gebruik en wat ik zelf blijf doen.",
+			"updated": "Laatst bijgewerkt: december 2026.",
+			"sections": {
+				"tools": {
+					"title": "Welke tools",
+					"body": "Claude Code en Cursor om code te schrijven en aan te passen. Claude om problemen te doordenken en voor opzoekwerk."
+				},
+				"mine": {
+					"title": "Wat ik zelf doe",
+					"body": "Het ontwerp, de beslissingen over je project en het contact met jou. AI schrijft code volgens mijn plan; het beslist niet wat er gebouwd wordt of hoe het eruitziet."
+				},
+				"checks": {
+					"title": "Hoe het werk gecontroleerd wordt",
+					"body": "Code die met AI geschreven is, doorloopt dezelfde automatische controles en tests als code die ik zelf schrijf, en ik bekijk elke wijziging voor ze bij jou terechtkomt. Ik ben verantwoordelijk voor alles wat ik oplever, met welke tool het ook gemaakt is."
+				},
+				"data": {
+					"title": "Je gegevens",
+					"body": "Ik stop geen vertrouwelijk materiaal in AI-tools: wachtwoorden, API-sleutels, contracten of persoonsgegevens van je klanten. De AI-tools draaien in een sandbox die beperkt tot welke bestanden en diensten ze toegang hebben."
+				},
+				"withoutAi": {
+					"title": "Werken zonder AI",
+					"body": "Wil je liever dat ik geen AI gebruik voor je project? Zeg het bij de start en dan doe ik dat niet."
+				},
+				"questions": {
+					"title": "Vragen",
+					"body": "Wil je weten hoe een bepaald deel van je project gemaakt is? Vraag het me:"
+				}
+			}
+		}
+	},
 	"blog": {
 		"content": {
 			"backToBlog": "Alle artikelen",
@@ -615,6 +652,7 @@
 		"readMoreAbout": "Lees meer over {subject}"
 	},
 	"footer": {
+		"aiUse": "Hoe ik AI gebruik",
 		"follow-us": "Volg mij",
 		"pages": "Pagina's",
 		"privacy": "Privacybeleid",

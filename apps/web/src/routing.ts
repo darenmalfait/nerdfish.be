@@ -12,6 +12,7 @@ export const basePathNames = {
 		en: '/about',
 		nl: '/over-mij',
 	},
+	'/ai': '/ai',
 	'/blog': '/blog',
 	'/contact': '/contact',
 	'/privacy': {

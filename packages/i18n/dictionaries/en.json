@@ -115,6 +115,43 @@
 			"title": "Chat"
 		}
 	},
+	"aiUse": {
+		"page": {
+			"_meta": {
+				"title": "How I use AI",
+				"description": "Which AI tools Daren Malfait uses to design and build websites, what they're used for, how the work is checked, and how your data is handled."
+			},
+			"title": "How I use AI",
+			"intro": "I use AI tools to build websites. This page lists which ones, what I use them for, and what I keep doing myself.",
+			"updated": "Last updated: December 2026.",
+			"sections": {
+				"tools": {
+					"title": "Which tools",
+					"body": "Claude Code and Cursor for writing and changing code. Claude for thinking through problems and research."
+				},
+				"mine": {
+					"title": "What I do myself",
+					"body": "The design, the decisions about your project, and talking with you. AI writes code to my plan; it doesn't decide what gets built or how it looks."
+				},
+				"checks": {
+					"title": "How the work is checked",
+					"body": "Code written with AI goes through the same automated checks and tests as code I write by hand, and I review every change before it reaches you. I'm responsible for everything I deliver, whichever tool helped make it."
+				},
+				"data": {
+					"title": "Your data",
+					"body": "I don't put confidential material into AI tools: passwords, API keys, contracts or your customers' personal data. The AI tools run in a sandbox that limits which files and services they can reach."
+				},
+				"withoutAi": {
+					"title": "Working without AI",
+					"body": "If you'd rather I don't use AI on your project, tell me at the start and I won't."
+				},
+				"questions": {
+					"title": "Questions",
+					"body": "Want to know how a specific part of your project was made? Ask me:"
+				}
+			}
+		}
+	},
 	"blog": {
 		"content": {
 			"backToBlog": "All articles",
@@ -615,6 +652,7 @@
 		"readMoreAbout": "Read more about {subject}"
 	},
 	"footer": {
+		"aiUse": "How I use AI",
 		"follow-us": "Follow me",
 		"pages": "Pages",
 		"privacy": "Privacy policy",

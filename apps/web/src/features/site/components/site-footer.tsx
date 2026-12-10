@@ -129,6 +129,9 @@ function FooterBottom() {
 				>
 					{t('privacy')}
 				</Link>
+				<Link href="/ai" className="hover:text-foreground transition-colors">
+					{t('aiUse')}
+				</Link>
 				<span>{email}</span>
 				<span>{vat}</span>
 			</p>

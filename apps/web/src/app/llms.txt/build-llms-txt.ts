@@ -45,6 +45,12 @@ const STATIC_PAGES: LlmsEntry[] = [
 		href: '/privacy',
 	},
 	{
+		title: 'How I use AI',
+		summary:
+			'Which AI tools are used to build websites, how the work is checked, and how client data is handled.',
+		href: '/ai',
+	},
+	{
 		title: 'Websites',
 		summary: 'Freelance website design and development services.',
 		href: '/expertise/webdesign',
