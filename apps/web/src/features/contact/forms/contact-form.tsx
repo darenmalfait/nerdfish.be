@@ -371,7 +371,7 @@ export function ContactForm() {
 													</FieldLabel>
 													<PhoneInput
 														id={field.name}
-														defaultCountry="BE"
+														defaultCountry="be"
 														size="lg"
 														className="w-full"
 														{...field}

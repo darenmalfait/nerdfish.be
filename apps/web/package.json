@@ -20,7 +20,7 @@
     "@axe-core/playwright": "^4.13.0",
     "@content-collections/core": "^0.15.3",
     "@hookform/resolvers": "^5.9.2",
-    "@nerdfish/react": "^2.0.0",
+    "@nerdfish/react": "^3.0.0",
     "@next/env": "16.3.5",
     "@playwright/test": "^1.63.0",
     "@react-aria/i18n": "^3.13.1",
