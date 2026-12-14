@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test'
+import { type Locator, type Page, test } from '@playwright/test'
 
 /** Contract for Playwright page objects used in e2e tests. */
 export interface PageObject {
@@ -21,4 +21,16 @@ export interface PageComponent {
 /** Base class for page components. Subclasses must implement {@link PageComponent.root}. */
 export abstract class BaseComponent implements PageComponent {
 	constructor(public readonly root: Locator) {}
+}
+
+// Boxed so a failure points at the spec line that called the method, not at a
+// line inside the page object.
+export function step(title: string) {
+	return function decorate<This, Args extends unknown[], Return>(
+		target: (this: This, ...args: Args) => Promise<Return>,
+	) {
+		return function replacement(this: This, ...args: Args) {
+			return test.step(title, () => target.call(this, ...args), { box: true })
+		}
+	}
 }
