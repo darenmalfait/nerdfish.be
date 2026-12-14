@@ -1,4 +1,4 @@
-import { BasePage } from 'playwright/utils/page-object'
+import { BasePage, step } from 'playwright/utils/page-object'
 
 export class BlogPage extends BasePage {
 	getPageHeading = () =>
@@ -11,14 +11,17 @@ export class BlogPage extends BasePage {
 	getEmptyState = () =>
 		this.page.getByRole('heading', { name: 'No articles found' })
 
+	@step('Go to the blog page')
 	async goto() {
 		await this.page.goto('/blog')
 	}
 
+	@step('Search the blog')
 	async search(query: string) {
 		await this.getSearchInput().fill(query)
 	}
 
+	@step('Open the first blog post')
 	async openFirstPost() {
 		await this.getPostLinks().first().click()
 	}

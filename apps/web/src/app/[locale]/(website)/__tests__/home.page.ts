@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page } from '@playwright/test'
-import { BaseComponent, BasePage } from 'playwright/utils/page-object'
+import { BaseComponent, BasePage, step } from 'playwright/utils/page-object'
 
 import { A11Y_TAGS, AXE_DISABLED_RULES } from './home.builders'
 
@@ -20,10 +20,12 @@ class ThemeSwitcherComponent extends BaseComponent {
 		}
 	}
 
+	@step('Select the light theme')
 	async selectLightTheme() {
 		await this.selectTheme(this.getLightThemeOption())
 	}
 
+	@step('Select the dark theme')
 	async selectDarkTheme() {
 		await this.selectTheme(this.getDarkThemeOption())
 	}
@@ -37,16 +39,19 @@ class MobileNavigationComponent extends BaseComponent {
 	getNavLink = (name: string) =>
 		this.getDrawer().getByRole('link', { name, exact: true })
 
+	@step('Open the mobile menu')
 	async openMenu() {
 		await this.getHamburgerMenuButton().click()
 		await this.getDrawer().waitFor({ state: 'visible' })
 	}
 
+	@step('Click a link in the mobile menu')
 	async clickNavLink(name: string) {
 		await this.openMenu()
 		await this.getNavLink(name).click()
 	}
 
+	@step('Click an expertise link in the mobile menu')
 	async clickExpertiseLink(name: string) {
 		await this.openMenu()
 		await this.getNavLink(name).click()
@@ -66,6 +71,7 @@ class MainNavigationComponent extends BaseComponent {
 	getExpertiseLink = (name: string) =>
 		this.getSubMenuPanel().getByRole('link', { name })
 
+	@step('Open the expertise menu')
 	async openExpertiseMenu() {
 		const trigger = this.getExpertiseTrigger()
 		const panel = this.getSubMenuPanel()
@@ -79,10 +85,12 @@ class MainNavigationComponent extends BaseComponent {
 		await panel.waitFor({ state: 'visible' })
 	}
 
+	@step('Click a link in the main navigation')
 	async clickNavLink(name: string) {
 		await this.getNavLink(name).click()
 	}
 
+	@step('Click an expertise link in the main navigation')
 	async clickExpertiseLink(name: string) {
 		await this.getExpertiseLink(name).click()
 	}
@@ -116,10 +124,12 @@ export class HomePage extends BasePage {
 			name: /web\s?developer/i,
 		})
 
+	@step('Go to the home page')
 	async goto() {
 		await this.page.goto('/')
 	}
 
+	@step('Run the accessibility scan')
 	async getA11yViolations() {
 		const a11yScanResults = await new AxeBuilder({ page: this.page })
 			.withTags([...A11Y_TAGS])

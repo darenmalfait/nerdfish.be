@@ -1,5 +1,5 @@
 import { type Page } from '@playwright/test'
-import { BasePage } from 'playwright/utils/page-object'
+import { BasePage, step } from 'playwright/utils/page-object'
 
 import { type ContactFormTestData } from './contact-form.builders'
 
@@ -16,6 +16,7 @@ class ContactFormComponent {
 	getBudgetField = () => this.getForm().getByRole('slider').first()
 	getSubmitButton = () => this.getForm().getByRole('button', { name: 'Submit' })
 
+	@step('Fill in the contact form')
 	async fill(data: ContactFormTestData) {
 		await this.getNameInput().fill(data.name)
 		await this.getCompanyInput().fill(data.company)
@@ -23,6 +24,7 @@ class ContactFormComponent {
 		await this.getMessageInput().fill(data.message)
 	}
 
+	@step('Submit the contact form')
 	async submit() {
 		await this.getSubmitButton().click()
 	}
@@ -41,10 +43,12 @@ export class ContactPage extends BasePage {
 	getSuccessAlert = () =>
 		this.page.getByRole('alert').filter({ hasText: 'Success' })
 
+	@step('Go to the contact page')
 	async goto() {
 		await this.page.goto('/contact')
 	}
 
+	@step('Open the contact form')
 	async openForm() {
 		await this.getOpenFormButton().click()
 	}
