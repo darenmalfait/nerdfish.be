@@ -11,11 +11,14 @@
   "scripts": {
     "build": "dotenv -- turbo build",
     "build:content-collections": "dotenv -- turbo build:content-collections",
+    "build:content-collections:op": "op run --env-file=.env.tpl -- pnpm build:content-collections",
+    "build:op": "op run --env-file=.env.tpl -- pnpm build",
     "checks": "npm-run-all2 format lint typecheck",
     "checks:fix": "npm-run-all2 format:fix lint:fix typecheck",
     "clean": "turbo clean && rm -rf pnpm-lock.yaml && rm -rf node_modules && rm -rf .turbo",
     "create-package": "turbo gen",
     "dev": "dotenv -- turbo dev",
+    "dev:op": "op run --env-file=.env.tpl -- pnpm dev",
     "format": "prettier . --check --cache --cache-location=\"node_modules/.cache/prettiercache\"",
     "format:fix": "prettier . --write --cache --cache-location=\"node_modules/.cache/prettiercache\" --log-level=warn",
     "preinstall": "npx only-allow pnpm",
@@ -27,6 +30,7 @@
     "test:e2e": "dotenv -- turbo test:e2e --force",
     "test:e2e:inspector": "dotenv -- turbo test:e2e:inspector",
     "test:e2e:install": "dotenv -- playwright install",
+    "test:e2e:op": "op run --env-file=.env.tpl -- pnpm test:e2e",
     "test:e2e:ui": "dotenv -- turbo test:e2e:ui",
     "typecheck": "turbo typecheck",
     "vercel-build": "dotenv -- turbo build"
